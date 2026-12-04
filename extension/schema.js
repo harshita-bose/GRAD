@@ -46,6 +46,7 @@ GF.SECTIONS = [
     { k: "city", label: "City" },
     { k: "country", label: "Country" },
     { k: "state", label: "State / province" },
+    { k: "postal_code", label: "Postal / PIN code" },
     { k: "degree", label: "Degree", hint: "e.g. B.Tech" },
     { k: "major", label: "Major / field" },
     { k: "start_date", label: "Start date", type: "date" },
@@ -178,7 +179,8 @@ GF.RULES = [
   ["employment.*.employer", /employer|company|organi[sz]ation( name)?$|^employment .*\bname\b/i, "high"],
   ["employment.*.title", /job title|\bposition\b|\brole\b|designation|^employment .*\btitle\b/i, "high"],
 
-  ["education.*.has_degree", rx(`^${EDU}.*((receive|receiving|earn|earned|awarded|conferr|complet)\\w*.*\\bdegree\\b|\\bdegree\\b.*(received|awarded|conferred|expected|completed))`), "high"],
+  // a yes/no question ("Did you / will you receive a degree…?"), not "Degree expected or received" (the degree's name)
+  ["education.*.has_degree", rx(`^${EDU}.*\\b(did|do|will|have|has|are|is|whether)\\b.*(receive|receiving|earn|earned|awarded|conferr|complet)\\w*.*\\bdegree\\b`), "high"],
   ["education.*.degree", rx(`^${EDU}.*(level of study|degree level|level of (education|degree)|type of degree|degree type|program level)`), "high"],
   ["education.*.start_date", rx(`^${EDU}.*(start|from|begin|entr(y|ance)|attended from)`), "high"],
   ["education.*.end_date", rx(`^${EDU}.*(\\bend\\b|\\bto\\b|until|graduat|completion|conferr|award)`), "high"],
@@ -191,6 +193,8 @@ GF.RULES = [
   ["education.*.degree", /degree (earned|received|type|awarded|name|title)|^(education )?degree$|qualification/i, "low"],
   ["education.*.gpa_scale", /gpa.*scale|grading scale|\bscale\b|out of|maximum (gpa|grade)/i, "high"],
   ["education.*.gpa", /\bgpa\b|grade point|\bcgpa\b|cumulative average|percentage|marks obtained/i, "high"],
+  ["education.*.postal_code", rx(`^${EDU}.*(postal|\\bzip\\b|pin ?code)`), "high"],
+  ["education.*.degree", rx(`^${EDU}.*\\b(degree|qualification)\\b`), "high"],
 
   ["citizenship.passport_expiry", /passport.*(expir|valid until|validity)/i, "high"],
   ["citizenship.passport_number", /passport (number|no\.?|#)|^passport$/i, "high"],

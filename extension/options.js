@@ -161,6 +161,24 @@ auto.addEventListener("change", async () => {
 });
 chrome.storage.local.get("settings").then(got => { auto.checked = (got.settings || {}).autoFill !== false; });
 
+// Is there a newer GradFill? (Reads the public version number only; nothing about you is sent.)
+const SOURCE = "https://raw.githubusercontent.com/harshita-bose/GRAD/claude/eager-dirac-ujzvs0/extension/manifest.json";
+const ZIP = "https://github.com/harshita-bose/GRAD/archive/refs/heads/claude/eager-dirac-ujzvs0.zip";
+const mine = chrome.runtime.getManifest().version;
+document.getElementById("ver").textContent = mine;
+const newer = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number);
+  for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+fetch(SOURCE, { cache: "no-store", credentials: "omit" }).then(r => r.ok ? r.json() : null).then(m => {
+  if (!m || !newer(m.version, mine)) return;
+  document.getElementById("update").hidden = false;
+  document.getElementById("update").replaceChildren(
+    h("h2", {}, `GradFill ${m.version} is available (you have ${mine})`),
+    h("ol", {},
+      h("li", {}, "Click Export backup below, just in case."),
+      h("li", {}, "Download ", h("a", { href: ZIP }, "the new version"), " and copy its extension folder's files over your current GradFill folder."),
+      h("li", {}, "On chrome://extensions click the reload ↻ button on GradFill — not Remove.")));
+}).catch(() => {});
+
 const isEmpty = p => !Object.values(p.personal).some(Boolean) && !Object.values(p.contact).some(Boolean);
 document.getElementById("restoreBtn").addEventListener("click", () => document.getElementById("import").click());
 

@@ -403,7 +403,7 @@
       row.option = c.opt;
       value = c.opt.text;
       const cur = f.group ? f.options.find(o => o.el.checked) : null;
-      if (cur && cur !== c.opt) notes.push(`Currently "${cur.text}" — will be changed`);
+      if (cur && cur !== c.opt) soft.push(`Changed from "${cur.text}"`);
     } else if (f.combo || (/^education\.\d+\.institution$/.test(row.key) && f.tag === "input")) {
       f.combo = true; // institution boxes usually suggest names as you type: pick the matching one, else keep the text
       soft.push("Type-to-search list — GradFill types your value and picks the matching option");
@@ -418,8 +418,7 @@
     const curOpt = f.tag === "select" && f.current ? f.options.find(o => o.value === f.current) : null;
     if (curOpt && !GF.isPlaceholder(curOpt.text) && row.option && row.option.value !== f.current && !S.ours.has(f.el)) {
       // the page's own preset (e.g. "United States") may be replaced; something you picked may not
-      if (f.current === f.preset || f.fresh) soft.push(`Replaces the page's preset "${curOpt.text}"`);
-      else notes.push(`Currently "${curOpt.text}" — will be changed`);
+      soft.push(f.current === f.preset || f.fresh ? `Replaces the page's preset "${curOpt.text}"` : `Changed from "${curOpt.text}"`);
     }
 
     Object.assign(row, { value, notes, soft, status: notes.length ? "flag" : soft.length ? "verify" : "ok" });
@@ -500,8 +499,9 @@
       el.dispatchEvent(new KeyboardEvent("keydown", { key: "a", bubbles: true }));
       el.dispatchEvent(new KeyboardEvent("keyup", { key: "a", bubbles: true }));
     } else press(el);
-    let opts = await waitFor(() => listOptions(el, before), 2500);
-    if (!opts.length && isInput) { press(el); opts = await waitFor(() => listOptions(el, before), 1500); }
+    // a box that suggests names shows them within a moment; don't keep you waiting when it doesn't
+    let opts = await waitFor(() => listOptions(el, before), isInput ? 1500 : 2500);
+    if (!opts.length && !isInput) { press(el); opts = await waitFor(() => listOptions(el, before), 1500); }
     const c = GF.chooseOption(opts, variants);
     if ((!c.opt || !c.sure) && isInput && !el.closest("[role=combobox]:not(input)") && el.getAttribute("aria-autocomplete") !== "none") {
       // a search box that also takes typed text ("if your school is not listed, enter it manually")
@@ -683,7 +683,11 @@
     .card.flag { border-left-color: #e8a400; border-left-style: dashed; }
     .soft { font-size: 12px; margin: 4px 0 0; color: #5b6475; }
     .where { font-weight: 400; color: #5b6475; }
-    .bar label.pick { grid-template-columns: 1fr; font-weight: 600; background: #eef4ff; color: #1d2433; padding: 8px; border-radius: 8px; }
+    .quick { margin: 0 0 12px; padding: 10px; border-radius: 8px; background: #eef4ff; color: #1d2433; display: grid; gap: 8px; }
+    .qrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .qlabel { font-weight: 600; font-size: 13px; flex-basis: 100%; }
+    .chip { border: 1px solid #2a5bd7; background: #fff; color: #2a5bd7; border-radius: 16px; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+    .chip.on { background: #2a5bd7; color: #fff; }
     .teach { margin-top: 6px; font-size: 12px; } .teach summary { cursor: pointer; color: #2a5bd7; }
     .teach select { margin-top: 4px; font-size: 13px; }
     .card.manual, .card.upload { border-left-color: #6b4fbb; } .card.none { border-left-color: #9aa3b2; }
@@ -707,7 +711,7 @@
 
   function render(message) {
     panel.replaceChildren();
-    panel.append(h("header", {}, h("b", {}, "GradFill — review this page"),
+    panel.append(h("header", {}, h("b", {}, `GradFill ${chrome.runtime.getManifest().version}`),
       h("button", { title: "Close", "aria-label": "Close", onclick: () => host.remove() }, "×")));
     const body = h("div", { class: "body" });
     panel.append(body);
@@ -732,17 +736,20 @@
         h("button", { class: "act sec", onclick: linkSite }, "Link this site")));
     const lists = [...new Set(S.rows.map(r => r.list).filter(Boolean))];
     const needsActive = S.rows.some(r => r.key && r.key.startsWith("*") && r.notes.some(n => n.startsWith("Date field")));
+    // One click fills the whole form from the entry you pick (your institution, recommender, paper…)
+    const quick = h("div", { class: "quick" });
     for (const sec of GF.LIST_SECTIONS) {
       if (!lists.includes(sec) && !(needsActive && sec !== "recommenders")) continue;
-      // rows whose entry comes from a numbered heading ("Recommender 2") don't follow the picker
+      // rows whose entry comes from a numbered heading ("Recommender 2") don't follow the choice
       if (S.rows.filter(r => r.list === sec).every(r => r.f.section && r.f.section.sec === sec && r.f.section.index != null)) continue;
-      const entries = S.profile[sec] || [];
-      const sel = h("select", { "aria-label": `Which ${title(sec).toLowerCase()} entry`, onchange: e => switchEntry(sec, Number(e.target.value)) },
-        entries.map((e, i) => Object.values(e).some(Boolean) || i === S.ctx[sec]
-          ? h("option", { value: i, selected: i === S.ctx[sec] }, `#${i + 1} ${entryName(sec, e)}`) : null));
-      const ask = { recommenders: "Which recommender?", education: "Which education?", employment: "Which job?", publications: "Which publication?" }[sec];
-      bar.append(h("label", { class: "pick" }, ask, sel));
+      const entries = (S.profile[sec] || []).map((e, i) => [e, i]).filter(([e]) => Object.values(e).some(Boolean));
+      if (!entries.length) continue;
+      const ask = { recommenders: "Fill with recommender", education: "Fill with institution", employment: "Fill with job", publications: "Fill with publication" }[sec];
+      quick.append(h("div", { class: "qrow", "data-sec": sec }, h("span", { class: "qlabel" }, ask),
+        entries.map(([e, i]) => h("button", { type: "button", class: i === S.ctx[sec] ? "chip on" : "chip",
+          "aria-pressed": String(i === S.ctx[sec]), onclick: () => switchEntry(sec, i) }, entryName(sec, e)))));
     }
+    if (quick.children.length) body.insertBefore(quick, body.firstChild);
     if (needsActive) {
       const sel = h("select", { onchange: e => { S.active = e.target.value || null; replan(); } },
         h("option", { value: "" }, "— choose —"),
@@ -893,7 +900,10 @@
     S.rows.forEach(r => mark(elOf(r), ""));
     plan();
     show();
-    if (S.autoFill && hasProfile()) await doFill(); else render();
+    if (S.autoFill && hasProfile()) {
+      render(h("div", { class: "msg" }, "Filling the fields GradFill is sure about…"));
+      await doFill();
+    } else render();
   }
   window.__gradfill = { show: start, state: S, fill: doFill, render };
   start();

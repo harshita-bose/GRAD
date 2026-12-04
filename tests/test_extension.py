@@ -24,7 +24,7 @@ PROFILE = {
     "address": {"line1": "1 Main Rd", "line2": "", "city": "Delhi", "state": "Delhi", "postal_code": "110042", "country": "India"},
     "citizenship": {"country_of_citizenship": "India", "us_citizen": "No"},
     "education": [{"institution": "Delhi Technological University", "major": "Engineering Physics", "degree": "B.Tech",
-                   "city": "Delhi", "state": "Delhi", "country": "India",
+                   "city": "Delhi", "state": "Delhi", "country": "India", "postal_code": "110089",
                    "start_date": "2023-08-01", "end_date": "2027-05-31", "gpa": "8.75", "gpa_scale": "10"},
                   {"institution": "Delhi Public School", "degree": "Class XII (CBSE)", "end_date": "2023-05-31"}, {}],
     "employment": [{}, {}, {}],
@@ -149,8 +149,12 @@ def main():
         expect(ucsb.locator(".chip.warn", has_text="unconfirmed")).to_have_text("9 unconfirmed")
         ucsb.locator("details.check li", has_text="CV / résumé").locator("input").check()  # tick off on the card
         expect(ucsb.locator(".chip", has_text="Checklist")).to_have_text("Checklist 1/10")
-        apps = sw.evaluate("async () => (await chrome.storage.local.get('tracker')).tracker.applications")
-        cv = next(i for i in apps[1]["checklist"] if i["text"] == "CV / résumé")
+        for _ in range(30):  # the tracker saves in the background; wait for it
+            apps = sw.evaluate("async () => (await chrome.storage.local.get('tracker')).tracker.applications")
+            cv = next(i for i in apps[1]["checklist"] if i["text"] == "CV / résumé")
+            if cv["state"] == "Done":
+                break
+            page.wait_for_timeout(100)
         assert cv["state"] == "Done" and not cv["confirmed"] and apps[1]["checklist"][0]["confirmed"], apps[1]
         # older data with the fixed "docs" map is converted into checklist items
         sw.evaluate("""async () => { const { tracker } = await chrome.storage.local.get('tracker');
@@ -231,7 +235,7 @@ def main():
         assert page.get_attribute("#inst", "data-chosen") == "Delhi Technological University"  # picked from the suggestions
         assert page.is_checked("[name=deg_yes]") and not page.is_checked("[name=deg_no]")
         assert page.evaluate("document.body.dataset.nav") is None  # the site menu was never clicked
-        expect(panel(page).locator("label.pick", has_text="Which education?").locator("select")).to_have_value("0")
+        expect(panel(page).locator(".qrow[data-sec=education] .chip.on")).to_contain_text("Delhi Technological University")
         assert panel(page).locator(".card.flag").count() == 0, panel(page).locator(".card.flag").all_inner_texts()
 
         # --- publications: #1 straight away, the panel's dropdown switches to another paper
@@ -242,28 +246,49 @@ def main():
                "m": "[name=pm]", "y": "[name=py]", "auth": "#pauth"}.items()}
         assert got == {"type": "Conference Proceedings", "title": "Low-loss silicon nitride waveguides", "venue": "CLEO 2025",
                        "m": "5", "y": "2025", "auth": "H. Bose, S. Das"}, got
-        pubs = panel(page).locator("label.pick", has_text="Which publication?").locator("select")
-        pubs.select_option("1")
+        panel(page).locator(".qrow[data-sec=publications] .chip", has_text="Inverse-designed").click()
         expect(panel(page).locator(".msg")).to_contain_text("Filled and checked 6 field(s)")
         got = {k: page.input_value(sel) for k, sel in {"type": "#ptype", "title": "#ptitle", "venue": "#pvenue",
                "m": "[name=pm]", "y": "[name=py]", "auth": "#pauth"}.items()}
         assert got == {"type": "Journal Article", "title": "Inverse-designed grating couplers", "venue": "Optics Letters",
                        "m": "2", "y": "2026", "auth": "H. Bose"}, got
 
+        # --- "Previous Institutions Widget": every field in one click; your home postcode never goes in
+        page.goto(base + "/practice/institutions-widget.html")
+        page.fill("[name=ft]", "6")  # something typed on the page before opening GradFill
+        open_gradfill(sw)
+        expect(panel(page).locator(".msg")).to_contain_text("Filled and checked", timeout=15000)
+        page.wait_for_timeout(500)
+        want = {"#inst": "Delhi Technological University", "#country": "IN", "#city": "Delhi", "#state": "Delhi",
+                "#postal": "110089", "#major": "Engineering Physics", "#deg": "Bachelor of Technology (B.Tech)",
+                "[name=from_m]": "8", "[name=from_y]": "2023", "[name=to_m]": "5", "[name=to_y]": "2027"}
+        got = {k: page.input_value(k) for k in want}
+        assert got == want, got
+        assert panel(page).locator(".card.flag").count() == 0, panel(page).locator(".card.flag").all_inner_texts()
+        if os.environ.get("GF_SHOTS"):
+            page.screenshot(path=os.path.join(os.environ["GF_SHOTS"], "widget.png"))
+        # one click on another institution refills; one click back restores
+        panel(page).locator(".qrow[data-sec=education] .chip", has_text="Delhi Public School").click()
+        expect(panel(page).locator(".qrow[data-sec=education] .chip.on")).to_contain_text("Delhi Public School")
+        assert page.input_value("#inst") == "Delhi Public School" and page.input_value("#city") == "" and page.input_value("#postal") == ""
+        panel(page).locator(".qrow[data-sec=education] .chip", has_text="Delhi Technological University").click()
+        expect(panel(page).locator(".qrow[data-sec=education] .chip.on")).to_contain_text("Delhi Technological University")
+        page.wait_for_timeout(800)
+        assert {k: page.input_value(k) for k in want} == want
+
         # --- a recommender pop-up (like Princeton's): never the applicant's name; you choose the recommender
         page.goto(base + "/practice/recommender.html")
         open_gradfill(sw)
         expect(panel(page)).to_be_visible()
-        picker = panel(page).locator("label.pick", has_text="Which recommender?").locator("select")
         expect(panel(page).locator(".msg")).to_contain_text("Filled and checked 8 field(s)")  # recommender #1 straight away
-        expect(picker).to_have_value("0")
+        expect(panel(page).locator(".qrow[data-sec=recommenders] .chip.on")).to_contain_text("Asha")
         assert "manual" in card(page, "waive your right").get_attribute("class")
         got = {k: page.input_value(f"#{k}") for k in ["prefix", "rf", "rl", "org", "pos", "rel", "tel", "em"]}
         assert got == {"prefix": "Dr.", "rf": "Asha", "rl": "Rao", "org": "Delhi Technological University", "pos": "Professor",
                        "rel": "Thesis supervisor", "tel": "+91 98991 30814", "em": "asha@dtu.ac.in"}, got
         if os.environ.get("GF_SHOTS"):
             page.screenshot(path=os.path.join(os.environ["GF_SHOTS"], "recommender.png"))
-        picker.select_option("1")  # switch to recommender #2
+        panel(page).locator(".qrow[data-sec=recommenders] .chip", has_text="Tim").click()  # switch to recommender #2
         expect(panel(page).locator(".msg")).to_contain_text("Filled and checked 3 field(s)")  # "Professor" stays as is
         got = {k: page.input_value(f"#{k}") for k in ["prefix", "rf", "rl", "org", "pos", "rel", "tel", "em"]}
         assert got == {"prefix": "", "rf": "Tim", "rl": "Schroeder", "org": "Humboldt University of Berlin", "pos": "Professor",

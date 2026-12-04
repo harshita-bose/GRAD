@@ -77,6 +77,7 @@ there is sent anywhere:
 - https://harshita-bose.github.io/GRAD/practice/apply.html (application page with tricky cases)
 - https://harshita-bose.github.io/GRAD/practice/tricky.html (different wordings, other formats, type-to-search dropdowns)
 - https://harshita-bose.github.io/GRAD/practice/recommender.html (built like Princeton's "Add Recommender" pop-up)
+- https://harshita-bose.github.io/GRAD/practice/institutions-widget.html (a "Previous Institutions Widget" / "Add New Institution" pop-up)
 - https://harshita-bose.github.io/GRAD/practice/institution.html (an "Add Institution" pop-up: school search, preset country, 3-part dates, Level of Study, Yes/No boxes)
 - https://harshita-bose.github.io/GRAD/practice/publications.html (an "Add Publication" pop-up: type, title, conference, month / year)
 - https://harshita-bose.github.io/GRAD/practice/address.html (an "Add Address" pop-up: preset country, one Street box, Region that loads after Country)
@@ -97,6 +98,11 @@ there is sent anywhere:
 - **Questions that depend on earlier answers** (Region after Country, extra questions that appear)
   are filled in follow-up rounds right after, when "fill straight away" is on. A dropdown still on the
   page's own preset (e.g. "United States") is replaced; a choice you made is never overwritten without asking.
+- **One click per entry:** buttons at the very top of the panel ("Fill with institution:
+  **Delhi Technological University** · Delhi Public School") fill the whole form from that entry.
+  Click another to refill.
+- **Your own address, phone and name never go into a school, job, recommender or publication
+  section.** There, "Postal Code" means the institution's.
 - **Lists of entries (education, jobs, recommenders, publications)** never make you wait. GradFill
   fills an entry straight away: your most recent degree for education, otherwise the first one you
   saved. The panel's **"Which education? / Which recommender? / Which publication?"** dropdown

@@ -26,7 +26,7 @@ var GF = globalThis.GF;
       "address.city": "city", "address.state": "state", "address.postal_code": "postal_code", "address.country": "country",
       "employment.*.employer": "institution", "employment.*.title": "title" },
     employment: { "address.city": "city", "address.country": "country" },
-    education: { "address.city": "city", "address.country": "country" },
+    education: { "address.city": "city", "address.country": "country", "address.state": "state", "address.postal_code": "postal_code" },
   };
 
   // Common short internal names → words, so name="fname" reads as "first name".
@@ -58,7 +58,17 @@ var GF = globalThis.GF;
   // Decide which detail a field wants. Returns { key, conf: "high" | "verify" | "low", why }.
   // A field is filled automatically only when the evidence is strong: a specific label, the page's
   // own autofill hint, or two independent clues that agree.
+  // In a school / job / recommender / publication section, your own address, phone or name never belong:
+  // they become that entry's detail (address city → the institution's city) or nothing at all.
+  const ENTRY_SECTIONS = new Set(["education", "employment", "recommenders", "publications"]);
   GF.pickKey = function (f, ctxLabel) {
+    const r = pickRaw(f, ctxLabel);
+    if (!r || !f.section || !ENTRY_SECTIONS.has(f.section.sec)) return r;
+    const key = inSection(r.key, f);
+    if (/^(personal|contact|address|citizenship|tests)\./.test(key)) return null;
+    return { ...r, key };
+  };
+  function pickRaw(f, ctxLabel) {
     if ((f.section && f.section.sec === "other") || GF.OTHER_PERSON.test(f.label || "")) return null; // someone else's details
     const prefix = f.section ? f.section.word + " " : "";
     const fromLabel = rule(ctxLabel);
@@ -78,7 +88,7 @@ var GF = globalThis.GF;
     if (fromAttr) return { key: fromAttr.key, conf: fromAttr.conf === "high" && (!ctxLabel.trim() || typeKey === fromAttr.key) ? "verify" : "low", why: "the field's internal name" };
     if (typeKey) return { key: inSection(typeKey, f), conf: "verify", why: "the field type" };
     return null;
-  };
+  }
 
   // ---------- 2. writing a value the form's way ----------
 
