@@ -1,0 +1,37 @@
+==== Program 3: convergence and trajectory shaping ====
+Fig. 13: sudden start/stop, v = 100 m/s, exact 1-F = 2.470267e-06
+CHECK 1-F at dt = 20 fs: 3.935e-06 (expected 3.93e-06)
+CHECK 1-F at dt = 10 fs: 2.8e-06 (expected 2.8e-06)
+CHECK 1-F at dt = 5 fs: 2.55e-06 (expected 2.55e-06)
+CHECK 1-F at dt = 2 fs: 2.483e-06 (expected 2.48e-06)
+CHECK 1-F at dt = 1 fs: 2.473e-06 (expected 2.47e-06)
+  dt =   20 fs   relative error = 5.928e-01
+  dt =   10 fs   relative error = 1.334e-01
+  dt =    5 fs   relative error = 3.243e-02
+  dt =    2 fs   relative error = 5.140e-03
+  dt =    1 fs   relative error = 1.265e-03
+CHECK convergence slope (log-log fit): 2.046 (expected ~2 (second-order Strang))
+Exact (trapz, 200000 points) curves for 1000 velocities: 15.7 s
+CHECK sudden sim vs exact at 20 m/s: 1.5467e-07 vs 1.5767e-07 (expected Fig. 12 table)
+CHECK sudden sim vs exact at 50 m/s: 1.9122e-06 vs 1.9054e-06 (expected Fig. 12 table)
+CHECK sudden sim vs exact at 100 m/s: 2.4830e-06 vs 2.4703e-06 (expected Fig. 12 table)
+CHECK sudden sim vs exact at 200 m/s: 2.6449e-06 vs 2.6304e-06 (expected Fig. 12 table)
+CHECK sudden sim vs exact at 300 m/s: 5.7803e-05 vs 5.7849e-05 (expected Fig. 12 table)
+CHECK sim 1-F sin^2 ramps at 100 m/s: -1.443e-11 (expected |1-F| < 1e-10)
+CHECK sim 1-F minimum jerk at 100 m/s: -1.566e-11 (expected |1-F| < 1e-10)
+CHECK sim 1-F sin^2 ramps at 300 m/s: 1.574e-11 (expected |1-F| < 1e-10)
+CHECK sim 1-F minimum jerk at 300 m/s: 4.082e-12 (expected |1-F| < 1e-10)
+CHECK sudden exact 1-F at 20 m/s: 1.577e-07 (expected Fig. 12 table)
+CHECK sudden exact 1-F at 50 m/s: 1.905e-06 (expected Fig. 12 table)
+CHECK sudden exact 1-F at 100 m/s: 2.47e-06 (expected Fig. 12 table)
+CHECK sudden exact 1-F at 150 m/s: 2.343e-05 (expected Fig. 12 table)
+CHECK sudden exact 1-F at 200 m/s: 2.63e-06 (expected Fig. 12 table)
+CHECK sudden exact 1-F at 250 m/s: 2.65e-06 (expected Fig. 12 table)
+CHECK sudden exact 1-F at 300 m/s: 5.785e-05 (expected Fig. 12 table)
+CHECK sin^2 exact 1-F at 300 m/s (trapz): 1.288e-11 (expected ~1.3e-11)
+CHECK sin^2 envelope at 300 m/s: 4.964e-11 (expected ~1.3e-11)
+CHECK min-jerk exact 1-F at 300 m/s (trapz): 1.502e-12 (expected ~1.5e-12)
+CHECK min-jerk envelope at 300 m/s: 2.437e-12 (expected ~1.5e-12)
+CHECK min-jerk exact 1-F at 300 m/s (closed form): 1.502e-12 (expected same as trapz)
+  (fig14_simulation_points.csv: trajectory 0 = sudden, 1 = sin^2 ramps, 2 = minimum jerk)
+Program 3 done.

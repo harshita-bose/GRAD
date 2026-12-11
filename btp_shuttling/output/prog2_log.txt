@@ -1,0 +1,29 @@
+==== Program 2: electron in the moving dot ====
+Main run: Nt = 600000 steps, dt = 1 fs, 91.2 s
+CHECK E(0) (meV): 1.000000 (expected 1.0000 meV)
+CHECK peak |psi(x,0)|^2 (1/m): 3.984e+07 (expected 3.984e7 1/m)
+CHECK max |N(t) - 1|: 5.109e-11 (expected < 1e-9 throughout)
+CHECK max |dx| (nm): 0.03291 (expected 0.0329 nm (v/w0 = 0.0329 nm))
+CHECK oscillation period of dx (ps): 2.068 (expected 2.07 ps)
+CHECK max |dx_sim - dx_exact| (nm): 2.299e-05 (expected << 0.0329 nm)
+CHECK drift of dx - dx_exact (nm per 600 ps): -6.984e-08 (expected no drift (~0))
+CHECK max (1 - P0): 1.08e-05 (expected 1.08e-5 (exact 2a = 1.08e-05))
+CHECK max (E - E0) (meV): 2.161e-05 (expected 2.16e-5 meV (exact 2 m*v^2 = 2.161e-05))
+CHECK final 1 - F at 100 m/s, dt = 1 fs: 2.473e-06 (expected 2.47e-6 (exact 2.47e-06))
+Fig. 12 runs (dt = 2 fs):
+  v (m/s)  T (ps)   1-F sim      1-F exact    spec        rel.diff
+      20   3000.0   1.5467e-07   1.5767e-07   1.577e-07   -1.91%
+CHECK Fig12 1-F sim at 20 m/s: 1.547e-07 (expected 1.577e-07 (within ~2%))
+      50   1200.0   1.9122e-06   1.9054e-06   1.905e-06   +0.36%
+CHECK Fig12 1-F sim at 50 m/s: 1.912e-06 (expected 1.905e-06 (within ~2%))
+     100    600.0   2.4830e-06   2.4703e-06   2.470e-06   +0.51%
+CHECK Fig12 1-F sim at 100 m/s: 2.483e-06 (expected 2.47e-06 (within ~2%))
+     150    400.0   2.3436e-05   2.3428e-05   2.343e-05   +0.03%
+CHECK Fig12 1-F sim at 150 m/s: 2.344e-05 (expected 2.343e-05 (within ~2%))
+     200    300.0   2.6449e-06   2.6304e-06   2.630e-06   +0.55%
+CHECK Fig12 1-F sim at 200 m/s: 2.645e-06 (expected 2.63e-06 (within ~2%))
+     250    240.0   2.6648e-06   2.6501e-06   2.650e-06   +0.55%
+CHECK Fig12 1-F sim at 250 m/s: 2.665e-06 (expected 2.65e-06 (within ~2%))
+     300    200.0   5.7803e-05   5.7849e-05   5.785e-05   -0.08%
+CHECK Fig12 1-F sim at 300 m/s: 5.78e-05 (expected 5.785e-05 (within ~2%))
+Program 2 done.

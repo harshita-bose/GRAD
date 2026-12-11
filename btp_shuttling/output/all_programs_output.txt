@@ -1,0 +1,134 @@
+==== Program 1: moving harmonic potential ====
+CHECK f0 = w0/2pi (THz): 0.4836 (expected 0.4836 THz)
+CHECK oscillation period 2pi/w0 (ps): 2.068 (expected 2.068 ps)
+CHECK l0 (nm): 14.16 (expected 14.16 nm)
+CHECK E0 = hbar w0/2 (meV): 1.0000 (expected 1.0000 meV)
+CHECK V at 30 nm from dot centre (meV): 4.488 (expected 4.488 meV)
+CHECK max |v_num - 100| (m/s): 6.411e-11 (expected ~1e-10 m/s or smaller)
+Program 1 done.
+==== Program 2: electron in the moving dot ====
+Main run: Nt = 600000 steps, dt = 1 fs, 91.2 s
+CHECK E(0) (meV): 1.000000 (expected 1.0000 meV)
+CHECK peak |psi(x,0)|^2 (1/m): 3.984e+07 (expected 3.984e7 1/m)
+CHECK max |N(t) - 1|: 5.109e-11 (expected < 1e-9 throughout)
+CHECK max |dx| (nm): 0.03291 (expected 0.0329 nm (v/w0 = 0.0329 nm))
+CHECK oscillation period of dx (ps): 2.068 (expected 2.07 ps)
+CHECK max |dx_sim - dx_exact| (nm): 2.299e-05 (expected << 0.0329 nm)
+CHECK drift of dx - dx_exact (nm per 600 ps): -6.984e-08 (expected no drift (~0))
+CHECK max (1 - P0): 1.08e-05 (expected 1.08e-5 (exact 2a = 1.08e-05))
+CHECK max (E - E0) (meV): 2.161e-05 (expected 2.16e-5 meV (exact 2 m*v^2 = 2.161e-05))
+CHECK final 1 - F at 100 m/s, dt = 1 fs: 2.473e-06 (expected 2.47e-6 (exact 2.47e-06))
+Fig. 12 runs (dt = 2 fs):
+  v (m/s)  T (ps)   1-F sim      1-F exact    spec        rel.diff
+      20   3000.0   1.5467e-07   1.5767e-07   1.577e-07   -1.91%
+CHECK Fig12 1-F sim at 20 m/s: 1.547e-07 (expected 1.577e-07 (within ~2%))
+      50   1200.0   1.9122e-06   1.9054e-06   1.905e-06   +0.36%
+CHECK Fig12 1-F sim at 50 m/s: 1.912e-06 (expected 1.905e-06 (within ~2%))
+     100    600.0   2.4830e-06   2.4703e-06   2.470e-06   +0.51%
+CHECK Fig12 1-F sim at 100 m/s: 2.483e-06 (expected 2.47e-06 (within ~2%))
+     150    400.0   2.3436e-05   2.3428e-05   2.343e-05   +0.03%
+CHECK Fig12 1-F sim at 150 m/s: 2.344e-05 (expected 2.343e-05 (within ~2%))
+     200    300.0   2.6449e-06   2.6304e-06   2.630e-06   +0.55%
+CHECK Fig12 1-F sim at 200 m/s: 2.645e-06 (expected 2.63e-06 (within ~2%))
+     250    240.0   2.6648e-06   2.6501e-06   2.650e-06   +0.55%
+CHECK Fig12 1-F sim at 250 m/s: 2.665e-06 (expected 2.65e-06 (within ~2%))
+     300    200.0   5.7803e-05   5.7849e-05   5.785e-05   -0.08%
+CHECK Fig12 1-F sim at 300 m/s: 5.78e-05 (expected 5.785e-05 (within ~2%))
+Program 2 done.
+==== Program 3: convergence and trajectory shaping ====
+Fig. 13: sudden start/stop, v = 100 m/s, exact 1-F = 2.470267e-06
+CHECK 1-F at dt = 20 fs: 3.935e-06 (expected 3.93e-06)
+CHECK 1-F at dt = 10 fs: 2.8e-06 (expected 2.8e-06)
+CHECK 1-F at dt = 5 fs: 2.55e-06 (expected 2.55e-06)
+CHECK 1-F at dt = 2 fs: 2.483e-06 (expected 2.48e-06)
+CHECK 1-F at dt = 1 fs: 2.473e-06 (expected 2.47e-06)
+  dt =   20 fs   relative error = 5.928e-01
+  dt =   10 fs   relative error = 1.334e-01
+  dt =    5 fs   relative error = 3.243e-02
+  dt =    2 fs   relative error = 5.140e-03
+  dt =    1 fs   relative error = 1.265e-03
+CHECK convergence slope (log-log fit): 2.046 (expected ~2 (second-order Strang))
+Exact (trapz, 200000 points) curves for 1000 velocities: 15.7 s
+CHECK sudden sim vs exact at 20 m/s: 1.5467e-07 vs 1.5767e-07 (expected Fig. 12 table)
+CHECK sudden sim vs exact at 50 m/s: 1.9122e-06 vs 1.9054e-06 (expected Fig. 12 table)
+CHECK sudden sim vs exact at 100 m/s: 2.4830e-06 vs 2.4703e-06 (expected Fig. 12 table)
+CHECK sudden sim vs exact at 200 m/s: 2.6449e-06 vs 2.6304e-06 (expected Fig. 12 table)
+CHECK sudden sim vs exact at 300 m/s: 5.7803e-05 vs 5.7849e-05 (expected Fig. 12 table)
+CHECK sim 1-F sin^2 ramps at 100 m/s: -1.443e-11 (expected |1-F| < 1e-10)
+CHECK sim 1-F minimum jerk at 100 m/s: -1.566e-11 (expected |1-F| < 1e-10)
+CHECK sim 1-F sin^2 ramps at 300 m/s: 1.574e-11 (expected |1-F| < 1e-10)
+CHECK sim 1-F minimum jerk at 300 m/s: 4.082e-12 (expected |1-F| < 1e-10)
+CHECK sudden exact 1-F at 20 m/s: 1.577e-07 (expected Fig. 12 table)
+CHECK sudden exact 1-F at 50 m/s: 1.905e-06 (expected Fig. 12 table)
+CHECK sudden exact 1-F at 100 m/s: 2.47e-06 (expected Fig. 12 table)
+CHECK sudden exact 1-F at 150 m/s: 2.343e-05 (expected Fig. 12 table)
+CHECK sudden exact 1-F at 200 m/s: 2.63e-06 (expected Fig. 12 table)
+CHECK sudden exact 1-F at 250 m/s: 2.65e-06 (expected Fig. 12 table)
+CHECK sudden exact 1-F at 300 m/s: 5.785e-05 (expected Fig. 12 table)
+CHECK sin^2 exact 1-F at 300 m/s (trapz): 1.288e-11 (expected ~1.3e-11)
+CHECK sin^2 envelope at 300 m/s: 4.964e-11 (expected ~1.3e-11)
+CHECK min-jerk exact 1-F at 300 m/s (trapz): 1.502e-12 (expected ~1.5e-12)
+CHECK min-jerk envelope at 300 m/s: 2.437e-12 (expected ~1.5e-12)
+CHECK min-jerk exact 1-F at 300 m/s (closed form): 1.502e-12 (expected same as trapz)
+  (fig14_simulation_points.csv: trajectory 0 = sudden, 1 = sin^2 ramps, 2 = minimum jerk)
+Program 3 done.
+==== Program 4: bucket-brigade double dot ====
+xi = 0.2  : T =    65.6 ps, 1-F sudden = 7.960e-02, 1-F smoothed (T = 95.6 ps) = 4.707e-04  [4 s]
+CHECK T at xi = 0.2 (ps): 65.6 (expected 65.6 ps)
+CHECK 1-F sudden ends at xi = 0.2: 7.960e-02 (expected 0.0796)
+CHECK 1-F smoothed ends at xi = 0.2: 4.707e-04 (expected 0.000471)
+xi = 0.1  : T =   131.3 ps, 1-F sudden = 3.541e-02, 1-F smoothed (T = 161.3 ps) = 9.146e-05  [6 s]
+CHECK T at xi = 0.1 (ps): 131.3 (expected 131.3 ps)
+CHECK 1-F sudden ends at xi = 0.1: 3.541e-02 (expected 0.0354)
+CHECK 1-F smoothed ends at xi = 0.1: 9.146e-05 (expected 9.15e-05)
+xi = 0.05 : T =   262.6 ps, 1-F sudden = 4.376e-03, 1-F smoothed (T = 292.6 ps) = 1.206e-04  [11 s]
+CHECK T at xi = 0.05 (ps): 262.6 (expected 262.6 ps)
+CHECK 1-F sudden ends at xi = 0.05: 4.376e-03 (expected 0.00438)
+CHECK 1-F smoothed ends at xi = 0.05: 1.206e-04 (expected 0.000121)
+xi = 0.035: T =   375.1 ps, 1-F sudden = 1.733e-03, 1-F smoothed (T = 405.1 ps) = 3.643e-06  [15 s]
+CHECK T at xi = 0.035 (ps): 375.1 (expected 375.1 ps)
+CHECK 1-F sudden ends at xi = 0.035: 1.733e-03 (expected 0.00173)
+CHECK 1-F smoothed ends at xi = 0.035: 3.643e-06 (expected 3.64e-06)
+xi = 0.02 : T =   656.5 ps, 1-F sudden = 2.294e-04, 1-F smoothed (T = 686.5 ps) = 3.778e-06  [33 s]
+CHECK T at xi = 0.02 (ps): 656.5 (expected 656.5 ps)
+CHECK 1-F sudden ends at xi = 0.02: 2.294e-04 (expected 0.000229)
+CHECK 1-F smoothed ends at xi = 0.02: 3.778e-06 (expected 3.78e-06)
+xi = 0.01 : T =  1313.0 ps, 1-F sudden = 1.926e-04, 1-F smoothed (T = 1343.0 ps) = 8.707e-07  [55 s]
+CHECK T at xi = 0.01 (ps): 1313.0 (expected 1313.0 ps)
+CHECK 1-F sudden ends at xi = 0.01: 1.926e-04 (expected 0.000193)
+CHECK 1-F smoothed ends at xi = 0.01: 8.707e-07 (expected 8.71e-07)
+Bucket-brigade S integrals: 212 s
+  D (nm)  E (ueV)   v tc=10   v tc=25   v tc=50   v tc=100   v moving dot   (m/s)
+     20     14843       7.6      18.8      37.6      76.4       12301
+  spec:     14843       7.6      18.8      37.6      76.4   ~   12300
+CHECK E(D = 20 nm) (ueV): 14843 (expected 14843 ueV)
+CHECK v bucket brigade D = 20 nm, tc = 10 ueV (m/s): 7.6 (expected 7.6)
+CHECK v bucket brigade D = 20 nm, tc = 25 ueV (m/s): 18.8 (expected 18.8)
+CHECK v bucket brigade D = 20 nm, tc = 50 ueV (m/s): 37.6 (expected 37.6)
+CHECK v bucket brigade D = 20 nm, tc = 100 ueV (m/s): 76.4 (expected 76.4)
+CHECK v moving dot D = 20 nm (m/s): 12301 (expected ~12300)
+    100       594      19.7      48.8      96.3     187.0        1607
+  spec:       594      19.7      48.8      96.3     187.0   ~    1600
+CHECK E(D = 100 nm) (ueV): 594 (expected 594 ueV)
+CHECK v bucket brigade D = 100 nm, tc = 10 ueV (m/s): 19.7 (expected 19.7)
+CHECK v bucket brigade D = 100 nm, tc = 25 ueV (m/s): 48.8 (expected 48.8)
+CHECK v bucket brigade D = 100 nm, tc = 50 ueV (m/s): 96.3 (expected 96.3)
+CHECK v bucket brigade D = 100 nm, tc = 100 ueV (m/s): 187.0 (expected 187.0)
+CHECK v moving dot D = 100 nm (m/s): 1607 (expected ~1600)
+    200       148      34.3      78.2     127.0     216.9         718
+  spec:       148      34.3      78.2     127.0     216.9   ~     720
+CHECK E(D = 200 nm) (ueV): 148 (expected 148 ueV)
+CHECK v bucket brigade D = 200 nm, tc = 10 ueV (m/s): 34.3 (expected 34.3)
+CHECK v bucket brigade D = 200 nm, tc = 25 ueV (m/s): 78.2 (expected 78.2)
+CHECK v bucket brigade D = 200 nm, tc = 50 ueV (m/s): 127.0 (expected 127.0)
+CHECK v bucket brigade D = 200 nm, tc = 100 ueV (m/s): 216.9 (expected 216.9)
+CHECK v moving dot D = 200 nm (m/s): 718 (expected ~720)
+    300        66      45.7      83.4     125.3     297.1         494
+  spec:        66      45.7      83.4     125.3     297.1   ~     490
+CHECK E(D = 300 nm) (ueV): 66 (expected 66 ueV)
+CHECK v bucket brigade D = 300 nm, tc = 10 ueV (m/s): 45.7 (expected 45.7)
+CHECK v bucket brigade D = 300 nm, tc = 25 ueV (m/s): 83.4 (expected 83.4)
+CHECK v bucket brigade D = 300 nm, tc = 50 ueV (m/s): 125.3 (expected 125.3)
+CHECK v bucket brigade D = 300 nm, tc = 100 ueV (m/s): 297.1 (expected 297.1)
+CHECK v moving dot D = 300 nm (m/s): 494 (expected ~490)
+Program 4 done.
