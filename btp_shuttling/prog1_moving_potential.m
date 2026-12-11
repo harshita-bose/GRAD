@@ -29,7 +29,7 @@ print_check('V at 30 nm from dot centre (meV)', Vfun(30e-9, 0), '4.488 meV');
 % ---------- Fig 1: V(x,t) at five times ----------
 xp = linspace(-60e-9, 60e-9, 601)';
 tf = [0, T/4, T/2, 3*T/4, T];
-fig = figure('Visible', 'off');
+fig = figure('Visible', fig_visible());
 hold on; Vp = zeros(numel(xp), numel(tf)); lab = cell(1, numel(tf));
 for j = 1:numel(tf)
     Vp(:,j) = Vfun(xp, c.xstart + v*tf(j));
@@ -49,7 +49,7 @@ save_csv(fullfile(outdir, 'fig01_potential_snapshots.csv'), ...
 ts = t(1:20:end);                      % every 2 ps
 xs = linspace(-60e-9, 60e-9, 241)';
 Vmap = Vfun(xs, (c.xstart + v*ts)');   % rows x, columns t
-fig = figure('Visible', 'off');
+fig = figure('Visible', fig_visible());
 imagesc(ts*1e12, xs*1e9, Vmap); axis xy;
 caxis([0 10]); cb = colorbar; ylabel(cb, 'V (meV), colour capped at 10 meV');
 hold on; plot(t*1e12, x0*1e9, 'w-', 'LineWidth', 1.5); hold off;
@@ -61,7 +61,7 @@ save_csv(fullfile(outdir, 'fig02_potential_spacetime.csv'), {'t_ps','x_nm','V_me
     [TT(:), XX(:), Vmap(:)]);
 
 % ---------- Fig 3: x0(t) ----------
-fig = figure('Visible', 'off');
+fig = figure('Visible', fig_visible());
 plot(t*1e12, x0*1e9, 'LineWidth', 1.5); grid on;
 xlabel('t (ps)'); ylabel('x_0(t) (nm)'); title('Dot centre trajectory');
 save_fig(fig, fullfile(outdir, 'fig03_dot_trajectory.png'));
@@ -69,7 +69,7 @@ save_csv(fullfile(outdir, 'fig03_dot_trajectory.csv'), {'t_ps','x0_nm'}, [t*1e12
 
 % ---------- Fig 4: numerical velocity ----------
 vnum = gradient(x0, t);
-fig = figure('Visible', 'off');
+fig = figure('Visible', fig_visible());
 plot(t*1e12, vnum - v, 'LineWidth', 1); grid on;
 xlabel('t (ps)'); ylabel('v_{num} - 100 (m/s)');
 title('Numerical velocity minus 100 m/s (round-off only)');

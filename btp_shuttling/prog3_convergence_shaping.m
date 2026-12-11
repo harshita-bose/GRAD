@@ -26,7 +26,7 @@ for j = 1:numel(dts)
     fprintf('  dt = %4g fs   relative error = %.3e\n', dts(j)*1e15, relerr(j));
 end
 print_check('convergence slope (log-log fit)', p(1), '~2 (second-order Strang)', '%.3f');
-fig = figure('Visible', 'off');
+fig = figure('Visible', fig_visible());
 loglog(dts*1e15, relerr, 'bo-', 'LineWidth', 1.5, 'MarkerSize', 8); hold on;
 loglog(dts*1e15, relerr(end)*(dts/dts(end)).^2, 'k--'); hold off; grid on;
 xlabel('\Deltat (fs)'); ylabel('|(1-F)_{sim} - (1-F)_{exact}| / (1-F)_{exact}');
@@ -95,7 +95,7 @@ print_check('min-jerk envelope at 300 m/s', env_mj(end), '~1.5e-12', '%.3e');
 Ian = minjerk_ft(c.w0*L/300);
 print_check('min-jerk exact 1-F at 300 m/s (closed form)', -expm1(-pref*(300*abs(Ian))^2), 'same as trapz', '%.3e');
 
-fig = figure('Visible', 'off');
+fig = figure('Visible', fig_visible());
 ylo = 1e-22;
 patch([10 300 300 10], [ylo ylo 1e-10 1e-10], [0.88 0.88 0.88], 'EdgeColor', 'none'); hold on;
 semilogy(vbar, inf_sud, '-', 'Color', [1 0.7 0.7], 'LineWidth', 0.5);

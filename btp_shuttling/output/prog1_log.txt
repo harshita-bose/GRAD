@@ -4,5 +4,9 @@ CHECK oscillation period 2pi/w0 (ps): 2.068 (expected 2.068 ps)
 CHECK l0 (nm): 14.16 (expected 14.16 nm)
 CHECK E0 = hbar w0/2 (meV): 1.0000 (expected 1.0000 meV)
 CHECK V at 30 nm from dot centre (meV): 4.488 (expected 4.488 meV)
+  saved /home/user/GRAD/btp_shuttling/output/fig01_potential_snapshots.png
+  saved /home/user/GRAD/btp_shuttling/output/fig02_potential_spacetime.png
+  saved /home/user/GRAD/btp_shuttling/output/fig03_dot_trajectory.png
+  saved /home/user/GRAD/btp_shuttling/output/fig04_numerical_velocity.png
 CHECK max |v_num - 100| (m/s): 6.411e-11 (expected ~1e-10 m/s or smaller)
 Program 1 done.

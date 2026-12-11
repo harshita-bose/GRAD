@@ -33,7 +33,7 @@ for j = 1:numel(xis)
     print_check(sprintf('1-F sudden ends at xi = %g', xis(j)), fsud(j), sprintf('%.3g', fs_exp(j)), '%.3e');
     print_check(sprintf('1-F smoothed ends at xi = %g', xis(j)), fsm(j), sprintf('%.3g', fm_exp(j)), '%.3e');
 end
-fig = figure('Visible', 'off');
+fig = figure('Visible', fig_visible());
 loglog(Tsud*1e12, fsud, 'ro-', 'LineWidth', 1.5, 'MarkerSize', 7); hold on;
 loglog((Tsud + Tr)*1e12, fsm, 'bs-', 'LineWidth', 1.5, 'MarkerSize', 7); hold off; grid on;
 for j = 1:numel(xis)
@@ -90,7 +90,7 @@ for r = 1:numel(expD)
     end
     print_check(sprintf('v moving dot D = %g nm (m/s)', expD(r)), vmd(i), sprintf('~%g', expv(r,5)), '%.0f');
 end
-fig = figure('Visible', 'off');
+fig = figure('Visible', fig_visible());
 cols = lines(numel(tcs)); hold on; lab = cell(1, numel(tcs)+1);
 for j = 1:numel(tcs)
     plot(D*1e9, vbb(:,j), '-', 'Color', cols(j,:), 'LineWidth', 1.5);

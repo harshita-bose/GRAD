@@ -26,7 +26,7 @@ print_check('peak |psi(x,0)|^2 (1/m)', max(rho0), '3.984e7 1/m');
 print_check('max |N(t) - 1|', max(abs(out.norm - 1)), '< 1e-9 throughout');
 
 % ---------- Fig 5 ----------
-fig = figure('Visible', 'off');
+fig = figure('Visible', fig_visible());
 [ax, h1, h2] = plotyy(xnm, rho0, xnm, V0);
 set(h1, 'LineWidth', 1.5); set(h2, 'LineWidth', 1.5);
 xlabel(ax(1), 'x (nm)'); ylabel(ax(1), '|\psi(x,0)|^2 (m^{-1})'); ylabel(ax(2), 'V(x,0) (meV)');
@@ -37,7 +37,7 @@ save_csv(fullfile(outdir, 'fig05_initial_state.csv'), {'x_nm','rho_per_m','V_meV
 
 % ---------- Fig 6: |psi|^2 at five times ----------
 tf = [0, T/4, T/2, 3*T/4, T];
-fig = figure('Visible', 'off'); hold on;
+fig = figure('Visible', fig_visible()); hold on;
 R = zeros(c.N, numel(tf)); lab = cell(1, numel(tf));
 for j = 1:numel(tf)
     [~, idx] = min(abs(out.tsnap - tf(j)));
@@ -54,7 +54,7 @@ save_csv(fullfile(outdir, 'fig06_density_snapshots.csv'), ...
 
 % ---------- Fig 7: space-time map ----------
 sel = abs(xnm) <= 60;
-fig = figure('Visible', 'off');
+fig = figure('Visible', fig_visible());
 imagesc(out.tsnap*1e12, xnm(sel), out.snap(sel,:)); axis xy;
 cb = colorbar; ylabel(cb, '|\psi|^2 (m^{-1})');
 hold on; plot(tps, x0*1e9, 'w--', 'LineWidth', 1); hold off;
@@ -67,7 +67,7 @@ Rm = out.snap(xs, ks);
 save_csv(fullfile(outdir, 'fig07_density_spacetime.csv'), {'t_ps','x_nm','rho_per_m'}, [TT(:), XX(:), Rm(:)]);
 
 % ---------- Fig 8: <x>(t) and x0(t) ----------
-fig = figure('Visible', 'off');
+fig = figure('Visible', fig_visible());
 plot(tps, out.xmean*1e9, 'LineWidth', 2); hold on;
 plot(tps, x0*1e9, 'k--', 'LineWidth', 1); hold off; grid on;
 xlabel('t (ps)'); ylabel('position (nm)'); legend('<x>(t)', 'x_0(t)', 'Location', 'northwest');
@@ -83,7 +83,7 @@ ee  = @(tt) c.m*v^2*(1 - cos(c.w0*tt))/c.meV;
 
 % ---------- Fig 9: Delta x ----------
 dx = out.xmean - x0;
-fig = figure('Visible', 'off', 'Position', [100 100 700 850]);
+fig = figure('Visible', fig_visible(), 'Position', [100 100 700 850]);
 subplot(2,1,1);
 plot(tps, dx*1e12, 'b-', 'LineWidth', 0.5); hold on; plot(td*1e12, dxe(td)*1e12, 'r-', 'LineWidth', 0.3); hold off;
 grid on; xlabel('t (ps)'); ylabel('\Deltax (pm)'); legend('simulation', 'exact -(v/\omega_0)sin\omega_0t');
@@ -103,7 +103,7 @@ print_check('drift of dx - dx_exact (nm per 600 ps)', pfit(1)*T*1e9, 'no drift (
 
 % ---------- Fig 10: 1 - P0 ----------
 q = 1 - out.P0;
-fig = figure('Visible', 'off', 'Position', [100 100 700 850]);
+fig = figure('Visible', fig_visible(), 'Position', [100 100 700 850]);
 subplot(2,1,1);
 semilogy(td*1e12, pe(td), 'r-', 'LineWidth', 0.3); hold on;
 pos = q > 0; semilogy(tps(pos), q(pos), 'b.', 'MarkerSize', 3); hold off;
@@ -118,7 +118,7 @@ print_check('max (1 - P0)', max(q), sprintf('1.08e-5 (exact 2a = %.4g)', -expm1(
 
 % ---------- Fig 11: E - E0 ----------
 dE = out.E - E0;
-fig = figure('Visible', 'off', 'Position', [100 100 700 850]);
+fig = figure('Visible', fig_visible(), 'Position', [100 100 700 850]);
 subplot(2,1,1);
 plot(td*1e12, ee(td), 'r-', 'LineWidth', 0.3); hold on; plot(tps, dE, 'b.', 'MarkerSize', 3); hold off;
 grid on; xlabel('t (ps)'); ylabel('E(t) - E_0 (meV)'); legend('exact m^*v^2(1-cos\omega_0t)', 'simulation');
@@ -145,7 +145,7 @@ for j = 1:numel(vs)
 end
 vd = linspace(10, 300, 1000)';
 exd = infid_sudden_exact(c, vd, c.L);
-fig = figure('Visible', 'off');
+fig = figure('Visible', fig_visible());
 semilogy(vd, exd, 'r-', 'LineWidth', 1); hold on;
 semilogy(vs, sim, 'bo', 'MarkerSize', 8, 'LineWidth', 1.5); hold off; grid on;
 xlabel('v (m/s)'); ylabel('1 - F'); legend('exact', 'split-step simulation', 'Location', 'southeast');
