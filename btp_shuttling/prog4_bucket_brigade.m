@@ -36,7 +36,7 @@ end
 fig = figure('Visible', fig_visible());
 loglog(Tsud*1e12, fsud, 'ro-', 'LineWidth', 1.5, 'MarkerSize', 7); hold on;
 loglog((Tsud + Tr)*1e12, fsm, 'bs-', 'LineWidth', 1.5, 'MarkerSize', 7); hold off; grid on;
-ylim([1e-7 0.3]);
+ylim([1e-7 0.3]); xlim([50 2000]);
 for j = 1:numel(xis)
     text(Tsud(j)*1e12*1.05, fsud(j)*1.4, sprintf('\\xi=%g', xis(j)), 'FontSize', 8);
 end
