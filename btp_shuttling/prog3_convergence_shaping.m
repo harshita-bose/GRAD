@@ -89,9 +89,9 @@ for vv = [20 50 100 150 200 250 300]
     print_check(sprintf('sudden exact 1-F at %g m/s', vv), infid_sudden_exact(c, vv, L), 'Fig. 12 table');
 end
 print_check('sin^2 exact 1-F at 300 m/s (trapz)', inf_sin(end), '~1.3e-11', '%.3e');
-print_check('sin^2 envelope at 300 m/s', env_sin(end), '~1.3e-11', '%.3e');
+print_check('sin^2 upper envelope near 300 m/s (info)', env_sin(end), 'largest value in window, >= exact value', '%.3e');
 print_check('min-jerk exact 1-F at 300 m/s (trapz)', inf_mj(end), '~1.5e-12', '%.3e');
-print_check('min-jerk envelope at 300 m/s', env_mj(end), '~1.5e-12', '%.3e');
+print_check('min-jerk upper envelope near 300 m/s (info)', env_mj(end), 'largest value in window, >= exact value', '%.3e');
 Ian = minjerk_ft(c.w0*L/300);
 print_check('min-jerk exact 1-F at 300 m/s (closed form)', -expm1(-pref*(300*abs(Ian))^2), 'same as trapz', '%.3e');
 

@@ -5,9 +5,15 @@ function save_fig(fig, fname)
 %   The figure stays open on screen when figures are visible; it is closed only
 %   when running headless.
 isOctave = exist('OCTAVE_VERSION', 'builtin') ~= 0;
+if ~isOctave
+    try
+        theme(fig, 'light');           % R2025a+: force light theme for this figure
+    catch
+    end
+end
 drawnow;
 if ~isOctave && exist('exportgraphics', 'file')
-    exportgraphics(fig, fname, 'Resolution', 300);
+    exportgraphics(fig, fname, 'Resolution', 300, 'BackgroundColor', 'white');
 else
     set(fig, 'PaperPositionMode', 'auto');
     print(fig, fname, '-dpng', '-r300');

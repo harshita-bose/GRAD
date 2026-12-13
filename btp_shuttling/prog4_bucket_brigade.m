@@ -36,6 +36,7 @@ end
 fig = figure('Visible', fig_visible());
 loglog(Tsud*1e12, fsud, 'ro-', 'LineWidth', 1.5, 'MarkerSize', 7); hold on;
 loglog((Tsud + Tr)*1e12, fsm, 'bs-', 'LineWidth', 1.5, 'MarkerSize', 7); hold off; grid on;
+ylim([1e-7 0.3]);
 for j = 1:numel(xis)
     text(Tsud(j)*1e12*1.05, fsud(j)*1.4, sprintf('\\xi=%g', xis(j)), 'FontSize', 8);
 end
@@ -90,7 +91,7 @@ for r = 1:numel(expD)
     end
     print_check(sprintf('v moving dot D = %g nm (m/s)', expD(r)), vmd(i), sprintf('~%g', expv(r,5)), '%.0f');
 end
-fig = figure('Visible', fig_visible());
+fig = figure('Visible', fig_visible(), 'Position', [100 100 700 750]);
 cols = lines(numel(tcs)); hold on; lab = cell(1, numel(tcs)+1);
 for j = 1:numel(tcs)
     plot(D*1e9, vbb(:,j), '-', 'Color', cols(j,:), 'LineWidth', 1.5);
@@ -98,9 +99,9 @@ for j = 1:numel(tcs)
 end
 plot(D*1e9, vmd, 'k-', 'LineWidth', 2); lab{end} = 'moving dot (minimum jerk, 1-F < 10^{-6})';
 hold off; set(gca, 'YScale', 'log'); grid on; box on;
-xlim([20 300]); ylim([1 1e6]);
+xlim([20 300]); ylim([5 2e4]);
 xlabel('dot length D (nm)'); ylabel('shuttle velocity (m/s)');
-legend(lab, 'Location', 'northeast');
+legend(lab, 'Location', 'southoutside');
 title('Velocity vs dot length (particle-in-a-box orbital gap)');
 save_fig(fig, fullfile(outdir, 'fig16_velocity_vs_dot_length.png'));
 save_csv(fullfile(outdir, 'fig16_velocity_vs_dot_length.csv'), ...
