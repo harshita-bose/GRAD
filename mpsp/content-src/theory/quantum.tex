@@ -1,0 +1,162 @@
+\topic{photons}
+\subsection{Photoelectric effect}
+Light falls on a metal, and electrons come out. A classical wave cannot explain what is measured:
+\begin{itemize}
+\item Below a certain frequency no electron comes out, even with very strong light.
+\item More light gives more electrons, but not faster ones.
+\item The electrons come out at once.
+\end{itemize}
+Einstein’s answer: light comes in packets $h\nu$. One photon gives all its energy to one electron. The electron needs at least the work function $W$ to leave. What is left is kinetic energy: $K_{max}=h\nu-W$. A reverse voltage stops all electrons when $eV_s=K_{max}$. A graph of $V_s$ against $\nu$ is a straight line with the slope $h/e$. It crosses zero at $\nu_0=W/h$.
+
+\textbf{Example.} Light of $400\U{nm}$ on caesium ($W=2.1\U{eV}$): $h\nu=1240/400=3.1\U{eV}$, so $K_{max}=1.0\U{eV}$ and the stopping voltage is $1.0\U{V}$. The longest useful wavelength is $1240/2.1=590\U{nm}$.
+
+\subsection{Matter waves}
+An electron with the momentum $p$ has the wavelength $h/p$. From $\frac{p^2}{2m}=eV$ we get $\lambda=\dfrac h{\sqrt{2meV}}$, or
+\[\lambda(\mathrm{nm})=\frac{1.226}{\sqrt{V(\mathrm{volt})}}\quad\text{(electrons, not relativistic)}.\]
+At $100\U{V}$ this is $0.12\U{nm}$, about the distance of atoms in a crystal. So electrons are diffracted by crystals, and an electron microscope sees much finer details than a light microscope.
+
+\textbf{Careful:} $E=hc/\lambda$ is only for photons. For a particle with mass use $p=\sqrt{2mE}$ and then $\lambda=h/p$.
+
+\subsection{Uncertainty as an estimate}
+$\Delta x\,\Delta p\ge\hbar/2$ comes from the Fourier transform: a short wave packet needs many wavelengths. It gives quick estimates. An electron in a box of $\Delta x\approx0.1\U{nm}$ has $\Delta p\approx\hbar/\Delta x$ and at least $E\approx\dfrac{\hbar^2}{2m\,\Delta x^2}=3.8\U{eV}$. This is the right size for atoms. For time and energy $\Delta E\,\Delta t\gtrsim\hbar/2$: a state that lives for a short time has a wide line.
+
+\subsection{Black body}
+A hot body gives light of all colours. The peak moves to shorter wavelengths when it gets hotter: $\lambda_{max}=2.898\times10^{-3}\U{m\,K}/T$. The sun ($5800\U{K}$) has its peak at $500\U{nm}$, a human ($310\U{K}$) at $9.3\U{\mu m}$. The average number of photons in one mode is $\bar n=\dfrac1{e^{h\nu/k_BT}-1}$. For visible light at room temperature $h\nu/k_BT$ is about 80, so there are practically none.
+
+\topic{schrodinger}
+\subsection{What the wave function means}
+$|\psi(x)|^2\dd x$ is the probability to find the particle between $x$ and $x+\dd x$. The rules for $\psi$ are:
+\begin{itemize}
+\item $\psi$ is continuous. $\psi'$ is also continuous, except where the potential is infinite.
+\item The total probability is 1. This fixes the constant in front.
+\item Where $E>V$, $\psi$ is a wave with $k=\sqrt{2m(E-V)}/\hbar$. Where $E<V$, it falls off as $e^{-\kappa x}$ with $\kappa=\sqrt{2m(V-E)}/\hbar$.
+\end{itemize}
+
+\subsection{Infinite well, step by step}
+The particle is free for $0<x<L$. Outside $\psi=0$.
+\begin{enumerate}
+\item Inside: $\psi''=-k^2\psi$ with $k=\sqrt{2mE}/\hbar$. So $\psi=A\sin kx+B\cos kx$.
+\item $\psi(0)=0$ gives $B=0$.
+\item $\psi(L)=0$ gives $\sin kL=0$, so $k_n=n\pi/L$ with $n=1,2,3,\dots$ ($n=0$ would mean no particle.)
+\item The energy is
+\[E_n=\frac{\hbar^2k_n^2}{2m}=\frac{n^2\pi^2\hbar^2}{2mL^2}=\frac{n^2h^2}{8mL^2}.\]
+\item Normalise: $A^2\int_0^L\sin^2\frac{n\pi x}L\dd x=A^2\frac L2=1$, so $A=\sqrt{2/L}$.
+\end{enumerate}
+The energy is not zero in the lowest state. A smaller box has a higher energy. This is how the size of a quantum dot sets its colour. For an electron $E_1=0.376\U{eV}/L^2$ with $L$ in nm.
+
+\subsection{Averages and superpositions}
+The average of a quantity is $\langle A\rangle=\int\psi^*\hat A\psi\,\dd x$ with $\hat p=-i\hbar\,\dd/\dd x$. For the well $\langle x\rangle=L/2$ and $\langle p\rangle=0$, but $\langle p^2\rangle=2mE_n$.
+
+If $\psi=\sum c_n\phi_n$, a measurement of the energy gives $E_n$ with the probability $|c_n|^2$. After the measurement the state is $\phi_n$. In time each part gets the factor $e^{-iE_nt/\hbar}$. One state alone: $|\psi|^2$ does not change (stationary). Two states: $|\psi|^2$ swings with the frequency $(E_2-E_1)/h$. This is the frequency of the light that the atom sends out.
+
+\subsection{Tunnelling through a barrier}
+Let the barrier have height $V>E$ and lie between $x=0$ and $x=a$. Use $k=\sqrt{2mE}/\hbar$ and $\kappa=\sqrt{2m(V-E)}/\hbar$. The solutions are
+\[\text{left: }e^{ikx}+re^{-ikx},\qquad\text{inside: }Ce^{\kappa x}+De^{-\kappa x},\qquad\text{right: }te^{ikx}.\]
+\textbf{Match at $x=a$.} Write $u=te^{ika}$. Continuous $\psi$ and $\psi'$ give
+\[Ce^{\kappa a}+De^{-\kappa a}=u,\qquad Ce^{\kappa a}-De^{-\kappa a}=\frac{ik}\kappa u.\]
+Add and subtract:
+\[C=\frac u2\left(1+\frac{ik}\kappa\right)e^{-\kappa a},\qquad D=\frac u2\left(1-\frac{ik}\kappa\right)e^{\kappa a}.\]
+\textbf{Match at $x=0$.} The conditions are $1+r=C+D$ and $ik(1-r)=\kappa(C-D)$. Divide the second by $ik$ and add, so that $r$ drops out:
+\[2=C\left(1-\frac{i\kappa}k\right)+D\left(1+\frac{i\kappa}k\right).\]
+Put in $C$ and $D$. The products of the brackets are $2\pm i\left(\frac k\kappa-\frac\kappa k\right)$, so
+\[\frac1u=\cosh\kappa a-\frac i2\left(\frac k\kappa-\frac\kappa k\right)\sinh\kappa a.\]
+\textbf{Take the square.} With $T=|u|^2$ and $\cosh^2=1+\sinh^2$:
+\[\frac1T=1+\sinh^2\kappa a\left[1+\frac14\left(\frac k\kappa-\frac\kappa k\right)^2\right]=1+\frac14\left(\frac k\kappa+\frac\kappa k\right)^2\sinh^2\kappa a.\]
+Now $\left(\frac k\kappa+\frac\kappa k\right)^2=\dfrac{(k^2+\kappa^2)^2}{k^2\kappa^2}=\dfrac{V^2}{E(V-E)}$, so
+\[\boxed{T=\left[1+\frac{V^2\sinh^2\kappa a}{4E(V-E)}\right]^{-1}}\]
+For a thick barrier $\sinh\kappa a\approx\frac12e^{\kappa a}$. Then $T\approx\dfrac{16E(V-E)}{V^2}\,e^{-2\kappa a}$.
+
+\subsection{Finite well}
+In a well with finite walls $\psi$ leaks a little into the walls. The wave has more space, so the energies are lower than in the infinite well. Only a limited number of states fits. In one dimension there is always at least one. A quantum well laser uses such states in a layer a few nanometres thick.
+
+\topic{atoms}
+Two systems can be solved exactly and appear again and again: a particle in a parabola, and an electron near a proton.
+
+\subsection{Quantum harmonic oscillator}
+With $V=\frac12m\omega^2x^2$ the energies are equally spaced:
+\[E_n=\left(n+\tfrac12\right)\hbar\omega,\qquad n=0,1,2,\dots\]
+The lowest state is a Gaussian, $\psi_0\propto e^{-m\omega x^2/2\hbar}$. You can test this. Put $\psi=e^{-ax^2}$ in the Schrödinger equation. $\psi''=(4a^2x^2-2a)\psi$, so
+\[-\frac{\hbar^2}{2m}(4a^2x^2-2a)+\tfrac12m\omega^2x^2=E .\]
+This must be true for all $x$. The terms with $x^2$ give $a=\dfrac{m\omega}{2\hbar}$. The rest gives $E=\dfrac{\hbar^2a}m=\frac12\hbar\omega$. The width is $\Delta x=\sqrt{\hbar/2m\omega}$, and $\Delta x\,\Delta p=\hbar/2$: the smallest value that is possible. Molecules vibrate in this way. They absorb infrared light with $h\nu=\hbar\omega$.
+
+\subsection{Hydrogen atom}
+\[E_n=-\frac{13.6\U{eV}}{n^2},\qquad a_0=0.0529\U{nm}.\]
+A quick way to these numbers is Bohr’s model. The electric force holds the electron on a circle, $\dfrac{e^2}{4\pi\varepsilon_0r^2}=\dfrac{mv^2}r$, and a whole number of de Broglie waves fits: $2\pi r=n\lambda$, so $mvr=n\hbar$. Put $v=n\hbar/(mr)$ in the first equation:
+\[r_n=n^2\,\frac{4\pi\varepsilon_0\hbar^2}{me^2}=n^2a_0 .\]
+The energy is $E=\frac12mv^2-\dfrac{e^2}{4\pi\varepsilon_0r}=-\dfrac{e^2}{8\pi\varepsilon_0r_n}$, which gives $-13.6\U{eV}/n^2$.
+
+\textbf{Spectrum.} A jump from $n_i$ to $n_f$ gives $h\nu=13.6\U{eV}\left(\dfrac1{n_f^2}-\dfrac1{n_i^2}\right)$. Jumps to $n=2$ are visible (Balmer), for example $3\to2$: $1.89\U{eV}$, $656\U{nm}$, red. Jumps to $n=1$ are ultraviolet (Lyman). For an ion with nuclear charge $Z$ and one electron multiply the energies by $Z^2$.
+
+\subsection{Quantum numbers}
+A state has $n=1,2,\dots$, $l=0\dots n-1$, $m=-l\dots l$ and spin $\pm\frac12$. A level $n$ has $2n^2$ states. When an atom sends out a photon, $l$ changes by $\pm1$. The probability to find the electron at the distance $r$ is $4\pi r^2|\psi|^2$ for $l=0$. For the ground state it is largest at $r=a_0$.
+
+\topic{lasers}
+\subsection{How a laser starts}
+\begin{enumerate}
+\item The pump lifts atoms to the upper level. More atoms are up than down: inversion.
+\item Some atoms emit by chance, in all directions.
+\item A few of these photons run along the axis. They are reflected by the mirrors and pass the medium again and again.
+\item Each pass makes more photons by stimulated emission. If the gain is larger than the loss, the light grows.
+\item Strong light uses up the inversion. The gain falls until it is exactly equal to the loss. This is the steady state.
+\end{enumerate}
+So above threshold the gain stays fixed at its threshold value. All extra pump power goes into the beam. This is why the output power is a straight line above threshold.
+
+\subsection{Threshold, derived}
+Follow the light for one round trip in a cavity of length $L$ that is filled with the medium. It passes the medium twice and each mirror once:
+\[I_{after}=I\,R_1R_2\,e^{2(\gamma-\alpha)L}.\]
+At threshold $I_{after}=I$. Take the logarithm:
+\[\gamma_{th}=\alpha+\frac1{2L}\ln\frac1{R_1R_2}.\]
+\textbf{Example.} $L=10\U{cm}$, $R_1=1$, $R_2=0.95$, $\alpha=0$: $\gamma_{th}=\ln(1/0.95)/0.2=0.26\U{m^{-1}}$. With $\sigma=2.8\times10^{-23}\U{m^2}$ the inversion must be $9\times10^{21}\U{m^{-3}}$.
+
+\subsection{Three or four levels}
+In a \textbf{three-level} laser (ruby) the lower laser level is the ground state. More than half of all atoms must be lifted before there is any gain. In a \textbf{four-level} laser (Nd:YAG) the lower laser level is above the ground state and empties fast. A small number of atoms in the upper level is enough. A good laser medium has a long life in the upper level, so that atoms can be collected there, and a fast empty lower level.
+
+\subsection{Einstein coefficients}
+In thermal equilibrium the number of upward and downward transitions is the same. With the energy density $\rho$ of the light:
+\[N_1B_{12}\rho=N_2A_{21}+N_2B_{21}\rho.\]
+Solve for $\rho$ and use $N_1/N_2=e^{h\nu/k_BT}$ (equal degeneracy):
+\[\rho=\frac{A_{21}/B_{21}}{(B_{12}/B_{21})\,e^{h\nu/k_BT}-1}.\]
+This must be Planck’s law, $\rho=\dfrac{8\pi h\nu^3}{c^3}\dfrac1{e^{h\nu/k_BT}-1}$, at every temperature. So $B_{12}=B_{21}$ and $A_{21}/B_{21}=8\pi h\nu^3/c^3$.
+
+\subsection{Modes and pulses}
+The cavity allows the frequencies $m\,c/(2nL)$. All of them that lie in the gain band can run. A short cavity or a filter leaves only one. If many modes run with fixed phases (\textbf{mode locking}), they add up to a short pulse. The pulses come with the period $2nL/c$. The more modes, the shorter the pulse. \textbf{Q-switching} is different: a shutter keeps the loss high while the pump stores energy. Then it opens, and one strong pulse of some nanoseconds comes out.
+
+\subsection{What makes laser light special}
+It has a narrow line (long coherence), a small divergence, a high intensity and often one polarisation. All of this comes from two things: stimulated emission makes copies, and the cavity selects one mode.
+
+\topic{devices}
+\subsection{Bands, electrons and holes}
+In a crystal the levels of the atoms become bands. In a semiconductor the valence band is full and the conduction band is empty at $T=0$. The gap $E_g$ is between them, about $1$ to $3\U{eV}$. Heat or light lifts electrons over the gap. The empty place in the valence band acts like a positive charge, a hole. The number of thermal carriers goes as $n_i\propto e^{-E_g/2k_BT}$, so it grows fast with temperature.
+
+\textbf{Doping.} In silicon, phosphorus has one electron more and gives it away: n-type. Boron has one less: p-type. $10^{16}\U{cm^{-3}}$ dopants are only one in five million atoms, but they give a million times more electrons than pure silicon has.
+
+\textbf{Conductivity.} $\sigma=e(n\mu_n+p\mu_p)$ with the mobilities $\mu$. Usually only the majority carriers matter.
+
+\subsection{The p--n junction}
+\fig{PnBands}{Bands of a p–n junction without a voltage. The step is $eV_{bi}$.}
+Electrons go from n to p and holes from p to n. They leave behind fixed charges. These make a field that stops the flow. The region without free carriers is the depletion region.
+\begin{itemize}
+\item \textbf{Forward} (plus on p): the step gets smaller, and the current grows as $e^{eV/k_BT}$. At room temperature $60\U{mV}$ more give ten times the current.
+\item \textbf{Reverse}: the step gets larger. Only the tiny current $I_s$ flows. The depletion region gets wider and its capacitance $\varepsilon A/W$ smaller.
+\end{itemize}
+
+\subsection{Width of the depletion region}
+Near the junction the mobile charges are gone. The p side has the charge density $-eN_A$ up to the depth $x_p$. The n side has $+eN_D$ up to the depth $x_n$. The total charge is zero, so $N_Ax_p=N_Dx_n$.
+
+Gauss’s law $\dd E/\dd x=\rho/\varepsilon$ gives a field whose size rises in a straight line, has its peak at the junction, and falls in a straight line. The peak is $E_m=eN_Dx_n/\varepsilon$. The voltage is the area of this triangle:
+\[V=\tfrac12E_mW,\qquad W=x_n+x_p.\]
+From $N_Ax_p=N_Dx_n$ we get $x_n=\dfrac{N_A}{N_A+N_D}W$. Put it in:
+\[V=\frac e{2\varepsilon}\,\frac{N_AN_D}{N_A+N_D}\,W^2\ \Rightarrow\ W=\sqrt{\frac{2\varepsilon V}e\left(\frac1{N_A}+\frac1{N_D}\right)}.\]
+Here $V$ is the built-in voltage at zero bias. Reverse bias adds to it.
+
+\subsection{Four optical devices from one junction}
+\begin{itemize}
+\item \textbf{LED.} Forward bias. Electrons and holes meet and give photons with $h\nu\approx E_g$. The light goes in all directions, with a line some ten nm wide.
+\item \textbf{Laser diode.} The same with strong pumping and a cavity. The cleaved end faces are the mirrors: $R=\left(\frac{3.5-1}{3.5+1}\right)^2=0.31$. Above threshold $P=\eta_d\dfrac{h\nu}e(I-I_{th})$.
+\item \textbf{Photodiode.} Reverse bias. A photon makes a pair, the field pulls it apart, and a current $I=\mathcal RP$ flows. Reverse bias makes it faster.
+\item \textbf{Solar cell.} No battery. Light lifts the carriers, and the junction sends them through the load. Photons below $E_g$ are lost. Photons far above $E_g$ lose the extra energy as heat.
+\end{itemize}
+\textbf{Example.} A photodiode with $\eta=0.8$ at $850\U{nm}$: $\mathcal R=0.8\times850/1240=0.55\U{A/W}$. $1\U{\mu W}$ of light gives $0.55\U{\mu A}$.
+
+\subsection{Direct and indirect gap}
+A photon has almost no momentum. So an electron can jump only straight down in the $E(k)$ diagram. In GaAs the lowest point of the conduction band is right above the highest point of the valence band: direct gap, good light source. In silicon it is not. A lattice vibration must help, and this is rare. Alloys such as InGaAsP allow you to choose the gap. $0.80\U{eV}$ gives $1550\U{nm}$, where fibres have the lowest loss.

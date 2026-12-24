@@ -1,0 +1,330 @@
+## @the-idea
+--- What a Fourier transform does
+I: A smoothie holds many fruits mixed together. A Fourier transform is the machine that tells you the recipe: how much of each fruit.
+S: Any signal is a mix of pure tones, and the Fourier transform tells you how much of each tone is in it.
+F: X(\omega)=\int_{-\infty}^\infty x(t)\,e^{-i\omega t}\,\dd t
+P: $x(t)$ | the signal in time, for example a voltage
+P: $\omega$ | angular frequency of a tone. $\omega=2\pi f$
+P: $X(\omega)$ | the recipe: how much of the tone $\omega$ is in the signal
+P: $e^{-i\omega t}$ | a pure tone used as a test. It picks out its own frequency
+R: Signal repeats for ever: use a **series** (separate lines). Single pulse: use the **transform** (smooth curve).
+E: A pulse has height 1 and lasts $2\U{s}$. What is $X(0)$?
+W: Put in zero :: We want $\omega=0$, so $e^0=1$ and the test tone disappears.
+W: What is left :: $X(0)=\int x(t)\,\dd t$. This is just the area under the pulse: $1\times2$.
+A: X(0)=2\U{s}
+T: Pulse twice as high | $X(0)$ doubles, because the area doubles
+T: Pulse twice as long | $X(0)$ doubles and the spectrum gets narrower
+T: Signal is a pure tone for ever | One sharp line at its frequency
+T: Signal is moved in time | The size of $X$ stays. Only its phase changes
+C: Mixing $f$ and $\omega$. A missing $2\pi$ is the most common lost mark.
+Q: A pulse has height 3 and lasts $4\U{s}$. What is $X(0)$?
+N: Area of a rectangle.
+K: $12\U{s}$.
+
+## series
+--- Building a repeating signal from tones
+I: A guitar string and a flute can play the same note but sound different. The difference is how much of each higher tone (harmonic) they mix in.
+S: A signal that repeats is a base tone plus its multiples: 2 times, 3 times, 4 times the frequency.
+F: b_n=\frac2T\int_0^Tx(t)\sin(n\omega_0t)\,\dd t,\qquad \omega_0=\frac{2\pi}T
+G: fourier-chart-1
+P: $T$ | period: time after which the signal repeats
+P: $\omega_0$ | base frequency
+P: $n$ | number of the harmonic, $1,2,3,\dots$
+P: $b_n$ | how much of the $n$-th sine is in the signal. For cosines, $a_n$ has the same form with cos
+R: Even signal (mirror image about $t=0$): only cosines. Odd signal: only sines.
+R: $a_0/2$ is the average value.
+R: Short form: $x=\sum c_ne^{in\omega_0t}$ with $c_n=\frac1T\int_Tx\,e^{-in\omega_0t}\dd t$.
+E: A square wave is $+1$ for the first half period and $-1$ for the second. How much of the first harmonic is in it?
+W: Use the symmetry :: It is odd, so all $a_n=0$. Only sines are left. That saves half the work.
+W: Use both halves :: $x$ and the sine change sign together, so both halves give the same. $b_1=\frac4T\int_0^{T/2}\sin\omega_0t\,\dd t$.
+W: Do the integral :: The area of half a sine wave is $2/\omega_0$. So $b_1=\frac4T\cdot\frac2{\omega_0}=\frac8{2\pi}$.
+A: b_1=\frac4\pi=1.27
+T: Second harmonic ($n=2$) | Zero. Plus and minus parts cancel
+T: Third harmonic | One third of the first: $4/3\pi$
+T: Add a constant to the signal | Only the average changes
+T: Triangle instead of square | Terms fall as $1/n^2$. No jumps, so fewer high tones are needed
+C: Integrating the whole period with $x=+1$. In the second half $x=-1$.
+Q: A signal is $x(t)=3+2\cos\omega_0t$. What is its average?
+N: A cosine spends as much time above zero as below.
+K: $3$.
+
+--- Reading coefficients without integrals
+I: If the recipe is already written on the pack, you don't need the machine.
+S: If the signal is already a sum of sines and cosines, just rewrite them with exponentials and read off the numbers.
+F: \cos\phi=\frac{e^{i\phi}+e^{-i\phi}}2,\qquad \sin\phi=\frac{e^{i\phi}-e^{-i\phi}}{2i}
+P: $\phi$ | the angle, for example $\omega_0t$
+P: $e^{i\phi}$ | arrow of length 1 that turns ↺
+P: $e^{-i\phi}$ | arrow that turns the other way ↻
+E: Find $c_1$ and $c_{-1}$ for $x=4\cos\omega_0t$.
+W: Rewrite the cosine :: We want terms with $e^{\pm i\omega_0t}$. $4\cos\omega_0t=2e^{i\omega_0t}+2e^{-i\omega_0t}$.
+W: Read the numbers :: The number in front of $e^{i\omega_0t}$ is $c_1$.
+A: c_1=c_{-1}=2
+T: Sine instead of cosine | $c_1=2/i=-2i$ and $c_{-1}=+2i$. Same size, other phase
+T: Add 5 | $c_0=5$. A constant has frequency zero
+T: Real signal | $c_{-1}$ is always the mirror (conjugate) of $c_1$
+C: Forgetting the $\frac12$. Each arrow holds only half of the cosine.
+Q: What is $c_0$ of $x=1+\cos2\pi t$?
+N: Which part does not change with time?
+K: $1$.
+
+## transform
+--- Short pulse, wide spectrum
+I: A clap holds all tones at once. A long hum has just one. Short sound, many tones.
+S: The shorter a pulse is in time, the wider its spectrum must be.
+F: X(\omega)=\frac{2\sin(\omega T/2)}\omega,\qquad \text{first zero at }f=\frac1T
+G: fourier-chart-2
+P: $T$ | length of a flat pulse with height 1
+P: $X(\omega)$ | its spectrum. This shape is called a sinc
+P: first zero | where the main hump of the spectrum ends
+E: A flat pulse lasts $1.0\U{\mu s}$. How wide is the main hump of its spectrum?
+W: Find the first zero :: The hump ends there. $f=1/T=1/10^{-6}\U{s}$.
+W: Both sides :: The hump goes from $-1$ to $+1\U{MHz}$ ← →.
+A: \text{first zero at }1.0\U{MHz}
+T: Pulse twice as long | Hump half as wide and twice as high
+T: Pulse very short | Almost flat spectrum: all tones equally
+T: Pulse never ends | One single line
+T: Double the height of the pulse | Same width, spectrum twice as high
+C: Taking the first zero as $\omega=1/T$. It is $f=1/T$, so $\omega=2\pi/T$.
+Q: A pulse lasts $1\U{ms}$. Where is the first zero?
+N: $f=1/T$.
+K: $1000\U{Hz}$.
+
+--- The rules: delay, tone, stretch, slope
+I: If you know the recipe of one cake, you don't bake again to find the recipe of the same cake cut in half.
+S: If you know one transform, simple rules give you the transform of the shifted, stretched or multiplied signal.
+F: x(t-t_0)\to e^{-i\omega t_0}X(\omega),\qquad x(t)e^{i\omega_0t}\to X(\omega-\omega_0),\qquad x(at)\to\tfrac1{|a|}X\!\left(\tfrac\omega a\right),\qquad \dot x\to i\omega X(\omega)
+P: $t_0$ | delay
+P: $\omega_0$ | frequency of a tone that you multiply with
+P: $a$ | squeeze factor. $a=2$ makes the pulse half as long
+P: $\dot x$ | slope of the signal (derivative)
+R: Real and even signal: $X$ is real and even too.
+R: Multiplying by $\cos\omega_0t$ gives two half-size copies, at $+\omega_0$ and $-\omega_0$.
+E: $e^{-|t|}$ has the transform $2/(1+\omega^2)$. Find the transform of $e^{-|t|}\cos10t$.
+W: Split the cosine :: The rule needs exponentials. $\cos10t=\frac12e^{10it}+\frac12e^{-10it}$.
+W: Shift each copy :: $e^{10it}$ moves the spectrum → by 10. $e^{-10it}$ moves it ← by 10.
+W: Add with the halves :: The $\frac12$ cancels the 2 on top.
+A: X=\frac1{1+(\omega-10)^2}+\frac1{1+(\omega+10)^2}
+T: Delay the signal | $|X|$ stays the same. Only the phase changes
+T: Squeeze by 2 | Twice as wide and half as high, because the area is halved
+T: Double the tone to $\cos20t$ | The peaks move out to $\pm20$
+C: Mixing two rules. A shift in **time** gives a phase. A **tone** gives a shift in frequency.
+Q: A signal is delayed by $5\U{s}$. What happens to $|X|$?
+N: The factor $e^{-5i\omega}$ is an arrow of length 1.
+K: Nothing.
+
+--- Solving equations and filters: convolution
+I: Shout in a cave and every word comes back smeared by the echo. In frequency language this smearing is just one multiplication.
+S: A complicated smearing in time becomes a simple product in frequency.
+F: y=x*h\ \to\ Y(\omega)=X(\omega)\,H(\omega)
+P: $x$ | input signal
+P: $h$ | answer of the system to one short click
+P: $*$ | convolution: smear $x$ with $h$
+P: $H(\omega)$ | frequency response: what the system does to each tone
+R: Parseval: energy is the same in both pictures, $\int|x|^2\dd t=\frac1{2\pi}\int|X|^2\dd\omega$.
+E: A system obeys $\dot y+2y=x$. The input is $x=e^{-t}$ for $t>0$. Find $y(t)$.
+W: Go to frequency :: Slopes become $i\omega$, so the equation turns into algebra. $(i\omega+2)Y=X$ with $X=\frac1{1+i\omega}$.
+W: Solve for Y :: $$Y=\frac1{(1+i\omega)(2+i\omega)}=\frac1{1+i\omega}-\frac1{2+i\omega}$$ We split it because each simple piece is in the table.
+W: Go back to time :: $\frac1{a+i\omega}$ belongs to $e^{-at}$ for $t>0$.
+A: y=e^{-t}-e^{-2t}\quad(t>0)
+T: No input ($x=0$) | $y=0$ if the system starts at rest
+T: Input is a short click | $y=h=e^{-2t}$
+T: Input is a constant 1 for a long time | $y\to1/2$, because the slope is zero
+C: Going back to time from a product. Split it into simple fractions first.
+Q: What is $H(\omega)$ of $\dot y+3y=x$?
+N: Replace the slope by $i\omega$ and find $Y/X$.
+K: $\dfrac1{3+i\omega}$.
+
+## pulses
+--- How short can a laser pulse be?
+I: To cut a very short note you need a drum hit, not a flute. A drum hit holds many tones.
+S: A very short light pulse must contain many colours. There is no way around it.
+F: \Delta\nu\,\Delta t\ge0.441,\qquad \Delta\nu=\frac{c\,\Delta\lambda}{\lambda^2}
+P: $\Delta t$ | length of the pulse, measured at half of its peak brightness (FWHM)
+P: $\Delta\nu$ | width of its spectrum in Hz, also at half height
+P: $\Delta\lambda$ | the same width in nm
+P: $0.441$ | the number for a Gaussian (bell-shaped) pulse
+E: A pulse at $800\U{nm}$ lasts $100\U{fs}$. How many nm of colour does it need?
+W: Width in Hz :: The pulse length gives it directly. $\Delta\nu=0.441/(100\times10^{-15})=4.41\times10^{12}\U{Hz}$.
+W: Change Hz to nm :: Turn the second formula around. $$\Delta\lambda=\frac{\lambda^2\,\Delta\nu}c=\frac{(800\times10^{-9})^2\times4.41\times10^{12}}{3\times10^8}=9.4\times10^{-9}\U{m}$$
+A: \Delta\lambda=9.4\U{nm}
+T: Pulse 10 times shorter | $94\U{nm}$: ten times more colour
+T: Product larger than $0.441$ | The colours don't arrive together. The pulse is “chirped”
+T: One single colour | The pulse lasts for ever
+C: Using $\Delta\nu=c/\Delta\lambda$. The right one is $c\,\Delta\lambda/\lambda^2$.
+Q: You make a pulse twice as long. How much bandwidth does it need now?
+N: The product stays the same.
+K: Half as much.
+
+--- Lifetime and line width
+I: A bell that rings for a long time has a clear note. A dull thud has no clear note.
+S: Light that is sent out for a long time has a sharp colour, light from a quick flash has a blurred one.
+F: \Delta\nu=\frac1{2\pi\tau},\qquad L_c\approx\frac c{\Delta\nu}
+P: $\tau$ | lifetime: time in which the energy falls to $1/e\approx37\%$
+P: $\Delta\nu$ | line width: how blurred the colour is
+P: $L_c$ | coherence length: how long the wave keeps its rhythm
+E: An atom has a lifetime of $10\U{ns}$. How wide is its line?
+W: Put in seconds :: $\tau=10^{-8}\U{s}$.
+W: Use the formula :: $\Delta\nu=1/(2\pi\times10^{-8})$.
+A: \Delta\nu=15.9\U{MHz}
+T: Lifetime twice as long | Line half as wide
+T: $\tau\to\infty$ | A perfectly sharp line
+T: Many short pulses in a row | Many sharp lines, spaced by the repetition rate
+C: Using $\tau$ for the field. The **energy** falls as $e^{-t/\tau}$, the **field** as $e^{-t/2\tau}$.
+Q: Atom A lives longer than atom B. Which one has the sharper line?
+N: Long ringing, clear note.
+K: Atom A.
+
+--- Pulses spread in a fibre
+I: At the start of a race everyone is together. After some kilometres the fast runners are far ahead.
+S: Colours travel at different speeds in glass, so a pulse gets longer on the way.
+F: \Delta t=D\,L\,\Delta\lambda
+P: $D$ | dispersion: how many ps two colours drift apart, per km and per nm
+P: $L$ | length of the fibre in km
+P: $\Delta\lambda$ | width of the colour range in nm
+E: $D=20\U{ps/(km\,nm)}$, $L=50\U{km}$, $\Delta\lambda=0.10\U{nm}$. How much does the pulse spread?
+W: Check the units :: km and nm cancel, ps is left. Good.
+W: Multiply :: $20\times50\times0.10=100$.
+A: \Delta t=100\U{ps}
+T: Double the length | Twice the spread
+T: Laser with a narrower line | Less spread
+T: $D=0$ | No spread
+T: Very short pulse | It has more colours, so it spreads faster
+C: Putting the line width in Hz. $D$ wants nm.
+Q: The spread is $200\U{ps}$ in $10\U{km}$. What is it in $5\U{km}$?
+N: Spread grows in step with length.
+K: $100\U{ps}$.
+
+## fourier-optics
+--- A lens does a Fourier transform
+I: A sorting office puts all letters for one town in one box. A lens puts all light with one direction on one point.
+S: Every fine pattern sends light in its own direction, and the lens turns each direction into one spot.
+F: x'=\lambda f\,u,\qquad u=\frac1\Lambda
+G: fourier-chart-3
+P: $\Lambda$ | period of a pattern on the slide
+P: $u$ | spatial frequency: lines per length
+P: $f$ | focal length
+P: $x'$ | place of the spot in the focal plane
+R: Two slits at the distance $d$ give stripes with the spacing $\lambda f/d$. One slit of width $a$ gives a first zero at $\lambda f/a$.
+E: A pattern has a period of $0.10\U{mm}$. $\lambda=500\U{nm}$, $f=200\U{mm}$. How far from the middle is its spot?
+W: Lines per length :: $u=1/(10^{-4}\U{m})=10^4\U{m^{-1}}$.
+W: Turn it into a place :: $x'=5\times10^{-7}\times0.200\times10^4=10^{-3}\U{m}$.
+A: x'=1.0\U{mm}
+T: Finer pattern | The spot moves further out
+T: No pattern at all | Only the spot in the middle
+T: Block the middle spot | Only edges stay visible
+T: Keep only the middle (a pinhole) | Fine details and noise are gone. This cleans a laser beam
+C: Expecting an image in the focal plane. There you see the **spectrum**.
+Q: The period is made half as large. Where does the spot go?
+N: $\Lambda$ is under the line.
+K: Twice as far out.
+
+## circuits
+--- Impedance: resistance for changing currents
+I: Push a heavy door back and forth quickly and it hardly moves. A coil is like that heavy door. A capacitor is like a spring door.
+S: Coils and capacitors resist changing currents, and how much depends on the frequency.
+F: Z_R=R,\qquad Z_L=i\omega L,\qquad Z_C=\frac1{i\omega C}
+P: $Z$ | impedance: voltage divided by current, in ohm
+P: $R$ | resistor, the same at all frequencies
+P: $L$ | coil (inductance)
+P: $C$ | capacitor
+P: $i$ | says that voltage and current are a quarter period out of step
+R: Combine them just like resistors.
+E: How large is $Z_C$ of $C=1.0\U{\mu F}$ at $\omega=1000\U{rad/s}$?
+W: Take the size :: $|1/i|=1$, so $|Z_C|=1/\omega C$.
+W: Put in :: $1/(1000\times10^{-6})$.
+A: |Z_C|=1000\U{\Omega}
+T: Double the frequency | $500\U{\Omega}$. A capacitor lets fast signals through
+T: $\omega\to0$ | $Z_C\to\infty$: like a cut wire
+T: Coil at $\omega\to0$ | $Z_L\to0$: like a plain wire
+C: Adding sizes. $R$ and $Z_C$ are out of step, so $|Z|=\sqrt{R^2+1/(\omega C)^2}$.
+Q: Does a coil block fast or slow signals?
+N: Look at $Z_L=i\omega L$ for large $\omega$.
+K: Fast ones.
+
+--- The RC filter
+I: A capacitor is like a bucket filled through a thin pipe. Slow changes fill it, fast changes don't have the time.
+S: Taking the output at the capacitor lets slow signals pass and kills fast ones.
+F: |H|=\frac1{\sqrt{1+(f/f_c)^2}},\qquad f_c=\frac1{2\pi RC}
+G: fourier-chart-4
+P: $|H|$ | gain: output voltage divided by input voltage
+P: $f_c$ | cut-off frequency: the border between “passes” and “blocked”
+P: $RC$ | time constant: how long the bucket takes to fill
+R: In decibel: $20\log_{10}|H|$. At $f_c$ this is $-3\U{dB}$ and the output is $45^\circ$ behind.
+R: After a step the output rises as $V_0(1-e^{-t/RC})$.
+E: $R=1.0\U{k\Omega}$, $C=159\U{nF}$. What is the gain at $10\U{kHz}$?
+W: Find the border :: First we must know if $10\U{kHz}$ is high or low. $f_c=1/(2\pi\times10^3\times159\times10^{-9})=1.0\U{kHz}$.
+W: Compare :: $f/f_c=10$. Far above the border.
+W: Gain :: $1/\sqrt{1+100}$.
+A: |H|=0.0995\ (-20\U{dB})
+T: $f=f_c$ | $0.707$
+T: $f\to0$ | $1$. Everything passes
+T: Double $R$ | $f_c$ is halved
+T: Take the output at the resistor | High-pass: slow signals are blocked and fast ones pass
+C: Using $10\log_{10}$ for a voltage. Voltage needs $20\log_{10}$.
+Q: At $100\U{Hz}$, with $f_c=1\U{kHz}$, is the gain near 1 or near 0?
+N: Below or above the border?
+K: Near 1.
+
+--- RLC resonance
+I: Push a child on a swing at the right rhythm and small pushes make big swings.
+S: At one frequency the coil and the capacitor cancel each other, and the current becomes large.
+F: \omega_0=\frac1{\sqrt{LC}},\qquad Q=\frac{\omega_0L}R,\qquad \Delta\omega=\frac RL
+P: $\omega_0$ | resonance frequency in rad/s
+P: $Q$ | quality factor: how sharp the resonance is
+P: $\Delta\omega$ | width of the resonance
+E: $L=1.0\U{mH}$, $C=1.0\U{nF}$, $R=50\U{\Omega}$. Find $\omega_0$ and $Q$.
+W: Resonance :: $\sqrt{10^{-3}\times10^{-9}}=10^{-6}$, so $\omega_0=10^6\U{rad/s}$.
+W: Quality :: Compare the coil with the resistor. $\omega_0L=1000\U{\Omega}$ and $1000/50=20$.
+A: \omega_0=10^6\U{rad/s},\quad Q=20
+T: Double $R$ | $Q$ is halved. The peak is lower and wider, at the same place
+T: $C$ four times larger | $\omega_0$ is halved
+T: $R\to0$ | Extremely sharp peak
+T: Measure the voltage at the capacitor | $Q$ times the input: $20\U{V}$ from $1\U{V}$
+C: Mixing $\omega_0$ and $f_0$. Divide by $2\pi$ to get Hz.
+Q: Which gives a sharper peak: small $R$ or large $R$?
+N: $R$ is under the line in $Q$.
+K: Small $R$.
+
+--- The op-amp in two rules
+I: An op-amp is like a very eager helper. It changes its output until both inputs feel the same.
+S: With feedback, two simple rules solve every op-amp question.
+F: V_+=V_-,\quad I_{in}=0\qquad\Rightarrow\qquad \text{inverting: }-\frac{R_f}{R_{in}},\quad \text{non-inverting: }1+\frac{R_f}{R_1}
+P: $V_+,\ V_-$ | voltages at the two inputs
+P: $R_f$ | feedback resistor, from the output back to the $-$ input
+P: $R_{in},\ R_1$ | resistor at the $-$ input
+R: A photodiode sends its current $I$ through $R_f$, so the output is $IR_f$ in size.
+E: Inverting circuit with $R_{in}=1\U{k\Omega}$, $R_f=10\U{k\Omega}$ and $0.1\U{V}$ in. What comes out?
+W: Rule 1 :: $V_+$ is at ground, so $V_-=0$ too. All of the $0.1\U{V}$ is on $R_{in}$: $I=0.1\U{mA}$.
+W: Rule 2 :: No current enters the op-amp, so the same $0.1\U{mA}$ flows through $R_f$.
+W: Output :: $0.1\U{mA}\times10\U{k\Omega}=1\U{V}$, below ground.
+A: V_{out}=-1.0\U{V}
+T: Double $R_f$ | Output doubles
+T: Signal to the $+$ input | $1+10=11$ times, same sign
+T: No feedback | The rules don't work. The output jumps to its limit
+C: Using the inverting formula for the non-inverting circuit. Don't lose the 1.
+Q: Non-inverting, $R_f=90\U{k\Omega}$, $R_1=10\U{k\Omega}$. What is the gain?
+N: $1+90/10$.
+K: $10$.
+
+## sampling
+--- Sampling and aliasing
+I: In old films, a car wheel sometimes seems to turn backwards. The camera takes too few pictures to follow it.
+S: If you look at a fast signal too rarely, you see a slower one that isn't there.
+F: f_s>2f_{max},\qquad f_{seen}=|f-nf_s|
+P: $f_s$ | sampling rate: pictures per second
+P: $f_{max}$ | highest frequency in the signal
+P: $f_{seen}$ | false frequency that appears (alias)
+P: $n$ | the whole number that brings the result below $f_s/2$
+R: Put a low-pass filter **before** the sampler. Afterwards nobody can repair it.
+R: Sample faster to see higher tones. Measure longer to separate two close tones.
+E: A $7\U{kHz}$ tone is sampled at $10\U{kHz}$. What do you see?
+W: Is it fast enough? :: You need more than $2\times7=14\U{kHz}$. You have only 10. So no.
+W: Take away the nearest multiple of the rate :: $|7-10|=3$.
+A: f_{seen}=3\U{kHz}
+T: Sample at $20\U{kHz}$ | You see the right $7\U{kHz}$
+T: Tone at exactly $5\U{kHz}$ | Risky. You may hit only the zeros and see nothing
+T: Tone at $10\U{kHz}$ | You see a constant. Every picture looks the same
+C: Thinking $10\U{kHz}$ is enough because it is above $7\U{kHz}$. You need **twice** the frequency.
+Q: A $900\U{Hz}$ tone is sampled at $1000\U{Hz}$. What do you see?
+N: $|900-1000|$.
+K: $100\U{Hz}$.

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/site';
+---
+<Base title="Search"><div class="narrow">
+  <h1 class="title mb-4">Search</h1>
+  <label for="s" class="muted">Search lessons and questions</label>
+  <input id="s" type="search" class="mt-1 w-full text-[17px]" data-base={url()} />
+  <p id="info" class="muted my-4" role="status"></p><ul id="hits" class="grid gap-3"></ul>
+</div>
+<script>
+  type Hit = { url: string; excerpt: string; meta: { title: string } };
+  const s = document.querySelector<HTMLInputElement>('#s')!, hits = document.getElementById('hits')!, info = document.getElementById('info')!, base = s.dataset.base!;
+  let pf: Promise<{ options(o: object): Promise<void>; debouncedSearch(q: string): Promise<{ results: { data(): Promise<Hit> }[] } | null> }> | undefined;
+  const get = () => (pf ??= import(/* @vite-ignore */ `${base}pagefind/pagefind.js`).then(async (m) => { await m.options({ baseUrl: base }); return m; }));
+  const run = async () => {
+    const q = s.value.trim();
+    history.replaceState(null, '', q ? `?q=${encodeURIComponent(q)}` : location.pathname);
+    if (!q) { hits.replaceChildren(); info.textContent = ''; return; }
+    try {
+      const r = await (await get()).debouncedSearch(q);
+      if (!r) return;
+      const data = await Promise.all(r.results.slice(0, 15).map((x: { data(): Promise<Hit> }) => x.data()));
+      info.textContent = r.results.length ? `${r.results.length} ${r.results.length === 1 ? 'page' : 'pages'} found` : `Nothing found for “${q}”. Try a shorter word.`;
+      hits.replaceChildren(...data.map((d) => { const li = document.createElement('li'); li.className = 'card p-4'; const a = document.createElement('a'); a.href = d.url; a.className = 'font-bold'; a.textContent = d.meta.title; const p = document.createElement('p'); p.className = 'muted mt-1'; p.innerHTML = d.excerpt; li.append(a, p); return li; }));
+    } catch { info.textContent = 'Search works only in the built site, not in the dev server.'; }
+  };
+  s.addEventListener('input', run); s.value = new URLSearchParams(location.search).get('q') ?? ''; if (s.value) run(); s.focus();
+</script></Base>

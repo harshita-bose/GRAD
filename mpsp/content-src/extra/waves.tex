@@ -1,0 +1,81 @@
+\begin{prob}{Small oscillations in a valley}
+\meta{topic=shm; difficulty=2; value=0.993; tol=0.02; unit=s; idea=Find the minimum with $V'=0$. Close to it the particle moves as if on a spring with $k=V''$.; mistake=Taking $V''$ at $x=0$ and not at the minimum.}
+A particle with $m=0.50\U{kg}$ moves along $x>0$ in the potential $V=V_0\left(\dfrac{x^2}{a^2}+\dfrac{a^2}{x^2}\right)$ with $V_0=0.10\U{J}$ and $a=0.20\U{m}$. Find the period of small oscillations in seconds.
+\sol
+\step{Find the minimum.} \[V'=V_0\left(\frac{2x}{a^2}-\frac{2a^2}{x^3}\right)=0\ \Rightarrow\ x^4=a^4\ \Rightarrow\ x=a.\]
+\step{Spring constant.} \[V''=V_0\left(\frac2{a^2}+\frac{6a^2}{x^4}\right),\qquad V''(a)=\frac{8V_0}{a^2}=\frac{8\times0.10}{0.040}=20\U{N/m}.\]
+\step{Frequency and period.} \[\omega=\sqrt{\frac km}=\sqrt{\frac{20}{0.50}}=6.32\U{rad/s},\qquad T=\frac{2\pi}\omega=0.993\U{s}.\]
+\ans{$T=0.993\U{s}$.}
+\end{prob}
+
+\begin{prob}{Damping from counting swings}
+\meta{topic=shm; difficulty=2; idea=The amplitude falls as $e^{-\gamma t/2}$. Turn the number of swings into a time.; mistake=Using $e^{-\gamma t}$ for the amplitude. That is the energy.}
+A mass of $0.10\U{kg}$ on a spring oscillates at $2.0\U{Hz}$. After 20 full swings the amplitude is half of its first value. Find $\gamma$, $Q$ and the friction constant $b$. After how many swings is the \emph{energy} half?
+\sol
+\step{Time.} 20 swings at $2.0\U{Hz}$ take $t=20/2.0=10\U{s}$.
+\step{Damping.} \[e^{-\gamma t/2}=\frac12\ \Rightarrow\ \gamma=\frac{2\ln2}t=\frac{2\times0.693}{10}=0.139\U{s^{-1}}.\]
+\step{Quality factor.} $\omega_0=2\pi\times2.0=12.6\U{rad/s}$, so \[Q=\frac{\omega_0}\gamma=\frac{12.57}{0.1386}=90.6.\]
+\step{Friction constant.} $b=\gamma m=0.1386\times0.10=0.0139\U{kg/s}$.
+\step{Energy.} The energy goes as the amplitude squared, $e^{-\gamma t}$. It is half after half the time: 10 swings.
+\ans{$\gamma=0.139\U{s^{-1}}$, $Q=90.6$, $b=0.0139\U{kg/s}$. The energy is half after 10 swings.}
+\end{prob}
+
+\begin{prob}{Vibrations of a carbon dioxide molecule}
+\meta{topic=modes; difficulty=3; idea=Use the symmetry. Either the outer masses move against each other, or they move together against the middle one.; mistake=Letting the middle atom rest in every mode. In the second mode it must move, or the centre of mass would shake.}
+Model CO$_2$ as three masses on a line, $m$--$M$--$m$, joined by two springs $k$. Find the two vibration frequencies along the line. Then find their ratio for $m=16\U{u}$ and $M=12\U{u}$.
+\sol
+\step{Equations of motion.} Let $x_1,x_2,x_3$ be the displacements.
+\[m\ddot x_1=k(x_2-x_1),\quad M\ddot x_2=k(x_1-2x_2+x_3),\quad m\ddot x_3=k(x_2-x_3).\]
+\step{Symmetric mode.} Try $x_3=-x_1$, $x_2=0$. The middle equation gives $0=0$. The first gives $m\ddot x_1=-kx_1$, so \[\omega_s^2=\frac km.\]
+\step{Antisymmetric mode.} Try $x_3=x_1$. The centre of mass must rest: $2mx_1+Mx_2=0$, so $x_2=-\dfrac{2m}Mx_1$. The first equation becomes
+\[m\ddot x_1=-k\left(1+\frac{2m}M\right)x_1\ \Rightarrow\ \omega_a^2=\frac km\left(1+\frac{2m}M\right)=k\left(\frac1m+\frac2M\right).\]
+\step{Third mode.} $x_1=x_2=x_3$ stretches no spring. It has $\omega=0$. The whole molecule just moves along.
+\step{Ratio.} \[\frac{\omega_a}{\omega_s}=\sqrt{1+\frac{2\times16}{12}}=\sqrt{3.667}=1.91.\]
+\ans{$\omega_s=\sqrt{k/m}$ and $\omega_a=\sqrt{k(1/m+2/M)}$, with ratio $1.91$. The measured ratio is about $1.7$, so the simple model is quite good.}
+\end{prob}
+
+\begin{prob}{Waves on deep water}
+\meta{topic=waves; difficulty=2; value=6.25; tol=0.02; unit=m/s; idea=Write $\omega(k)$, then use $v_p=\omega/k$ and $v_g=\dd\omega/\dd k$.; mistake=Giving the phase velocity. A group of waves carries its energy at $v_g$.}
+Waves on deep water obey $\omega^2=gk$ with $g=9.81\U{m/s^2}$. Show that $v_g=v_p/2$. How fast does a group of waves with $\lambda=100\U{m}$ travel? Answer in m/s.
+\sol
+\step{Phase velocity.} $\omega=\sqrt{gk}$, so $v_p=\omega/k=\sqrt{g/k}$.
+\step{Group velocity.} \[v_g=\dv{}{k}\sqrt{gk}=\frac12\sqrt{\frac gk}=\frac{v_p}2.\]
+\step{Numbers.} $k=2\pi/100=0.0628\U{m^{-1}}$, so \[v_p=\sqrt{\frac{9.81}{0.0628}}=12.5\U{m/s},\qquad v_g=6.25\U{m/s}.\]
+\ans{The group travels at $6.25\U{m/s}$. The crests run through it at $12.5\U{m/s}$.}
+\end{prob}
+
+\begin{mcq}{Phase at resonance}
+\meta{topic=driven; difficulty=1; idea=Put $\omega=\omega_0$ in $\tan\delta=\gamma\omega/(\omega_0^2-\omega^2)$.; mistake=Thinking that at resonance the mass moves in step with the force. The velocity does, not the displacement.}
+A damped oscillator is driven at exactly $\omega=\omega_0$. How does the displacement move compared with the force?
+\opt{In step with the force.}{This is true far below the resonance, where the spring dominates.}
+\opt{Opposite to the force, $180^\circ$ behind.}{This is the limit far above the resonance, where the mass dominates.}
+\correct{$90^\circ$ behind the force.}{At $\omega=\omega_0$ the bottom of $\tan\delta$ is zero, so $\delta=90^\circ$. The velocity is then in step with the force and the power is greatest.}
+\opt{It depends on the damping.}{The damping changes the height and the width of the peak. At $\omega_0$ the lag is $90^\circ$ for every damping.}
+\end{mcq}
+
+\begin{mcq}{Two springs in a row}
+\meta{topic=shm; difficulty=1; idea=Two equal springs in a row stretch twice as much for the same force.; mistake=Adding the spring constants. That is for springs side by side.}
+A mass on a spring $k$ has period $T$. A second, equal spring is added in a row, end to end. What is the new period?
+\correct{$\sqrt2\,T$}{In a row the total spring constant is $k/2$. The period is $2\pi\sqrt{m/k}$, so it grows by $\sqrt2$.}
+\opt{$T/\sqrt2$}{This is for two springs side by side, where the total spring constant is $2k$.}
+\opt{$2T$}{The spring constant is halved, but the period depends on its square root.}
+\opt{$T$}{The combined spring is softer than one spring, so the period must change.}
+\end{mcq}
+
+\begin{mcq}{Eigenvalues of a rotation}
+\meta{topic=modes; difficulty=2; idea=The sum of the eigenvalues is the trace. Their product is the determinant.; mistake=Expecting real eigenvalues for every real matrix.}
+The matrix $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ rotates a vector by $90^\circ$. What are its eigenvalues?
+\opt{$1$ and $-1$}{Their product is $-1$, but the determinant is $0\times0-(-1)\times1=+1$.}
+\opt{$1$ and $1$}{Their sum is 2, but the trace is 0.}
+\opt{$0$ and $0$}{Their product is 0, but the determinant is 1.}
+\correct{$i$ and $-i$}{$\lambda^2+1=0$ gives $\lambda=\pm i$. No real vector keeps its direction when it is turned by $90^\circ$, so the eigenvalues cannot be real.}
+\end{mcq}
+
+\begin{mcq}{Power of a complex number}
+\meta{topic=maths; difficulty=1; idea=Write the number as $re^{i\theta}$ first.; mistake=Multiplying the angle but forgetting to raise the size to the power.}
+What is $(1+i)^8$?
+\opt{$8+8i$}{You cannot raise the two parts separately.}
+\correct{$16$}{$1+i=\sqrt2\,e^{i\pi/4}$. The size becomes $(\sqrt2)^8=16$ and the angle $8\times\pi/4=2\pi$, so the result is real and positive.}
+\opt{$-16$}{The size is right, but the angle is $2\pi$, not $\pi$.}
+\opt{$16i$}{The size is right, but an angle of $2\pi$ points along the real axis.}
+\end{mcq}

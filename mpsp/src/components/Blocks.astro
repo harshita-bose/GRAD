@@ -1,0 +1,7 @@
+---
+import type { Block } from '../content.config';
+import Figure from './Figure.astro';
+import Md from './Md.astro';
+interface Props { blocks: Block[] }
+---
+{Astro.props.blocks.map((b) => (b.type === 'md' ? <Md text={b.text} /> : <Figure name={b.name} caption={b.caption} />))}

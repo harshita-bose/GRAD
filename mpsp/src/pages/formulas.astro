@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Md from '../components/Md.astro';
+import Base from '../layouts/Base.astro';
+import mistakes from '../content/generated/mistakes.json';
+import { chapters, url } from '../lib/site';
+import { plain } from '../lib/markdown';
+const cs = await chapters(), fs = await getCollection('formulas');
+---
+<Base title="Formula sheet">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div><h1 class="title">Formula sheet</h1><p class="muted mt-1 no-print">Every formula box from the lessons. Click a title to open the theory.</p></div>
+    <div class="js no-print flex flex-wrap gap-2"><input id="fq" type="search" aria-label="Search formulas" placeholder="Search, for example lens" /><button class="btn" id="print" type="button">Print on A4</button></div>
+  </div>
+  <p id="none" class="card mt-5 p-5" role="status" hidden>No formula matches this word.</p>
+  <div class="f-grid">
+    {cs.map((c) => <section data-ch={c.id} class="f-ch"><h2 class="mt-8 mb-1 text-[20px]">{c.data.title}</h2>
+      <div class="gap-x-5 lg:grid lg:grid-cols-2 lg:items-start print:block">{fs.filter((f) => f.data.chapter === c.id).map((f) => (
+        <section class="box prose min-w-0 max-w-none" data-f={`${plain(f.data.title)} ${plain(f.data.body)} ${c.data.title}`.toLowerCase()}><h3><a class="plain" style="color:inherit" href={url(`learn/${c.id}/#${f.id}`)}><Md text={f.data.title} inline /></a></h3><Md text={f.data.body} /></section>))}
+        <section class="box prose mistakes min-w-0 max-w-none" data-f={`common mistakes ${plain((mistakes as Record<string, string>)[c.id])} ${c.data.title}`.toLowerCase()}><h3>Common mistakes</h3><Md text={(mistakes as Record<string, string>)[c.id]} /></section>
+      </div></section>)}
+  </div>
+  <script>
+    const q = document.querySelector<HTMLInputElement>('#fq')!, boxes = [...document.querySelectorAll<HTMLElement>('[data-f]')];
+    q.addEventListener('input', () => {
+      const w = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+      boxes.forEach((b) => { b.hidden = !w.every((x) => b.dataset.f!.includes(x)); });
+      document.querySelectorAll<HTMLElement>('.f-ch').forEach((s) => { s.hidden = !s.querySelector('[data-f]:not([hidden])'); });
+      document.getElementById('none')!.hidden = boxes.some((b) => !b.hidden);
+    });
+    document.getElementById('print')!.addEventListener('click', () => print());
+  </script>
+</Base>

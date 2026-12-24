@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}\newcommand{\booktitle}{Charged Particles and Electromagnetism}\usepackage{mpsp}\begin{document}
+\maketop{3}{Motion in E and B fields, Gauss, Amp\`ere, induction, Maxwell, EM waves}
+\section{Constants used}
+$e=1.602\times10^{-19}\U{C}$,\ $m_e=9.109\times10^{-31}\U{kg}$,\ $m_p=1.673\times10^{-27}\U{kg}$,\ $u=1.661\times10^{-27}\U{kg}$,\ $\varepsilon_0=8.854\times10^{-12}\U{F/m}$,\ $\mu_0=4\pi\times10^{-7}\U{H/m}$,\ $c=2.998\times10^8\U{m/s}$.
+
+\section{Motion of a charged particle}
+Everything starts from one equation:
+\[m\dv{\mathbf v}{t}=q(\mathbf E+\mathbf v\times\mathbf B).\]
+\begin{center}\begin{tikzpicture}[node distance=7mm and 5mm]
+\node[fbox](a){Which fields are present?};
+\node[fbox,below left=8mm and 24mm of a](b){Only $\mathbf E$};\node[fbox,below=8mm of a](c){Only $\mathbf B$};\node[fbox,below right=8mm and 24mm of a](d){Both, $\mathbf E\perp\mathbf B$};
+\node[fbox,below=of b](b2){Constant acceleration\\$a=qE/m$: parabola};
+\node[fbox,below=of c](c2){$v_\perp$: circle, $v_\parallel$: constant\\together: helix};
+\node[fbox,below=of d](d2){Circle $+$ drift\\$\mathbf v_d=\mathbf E\times\mathbf B/B^2$};
+\draw[ar](a)--(b);\draw[ar](a)--(c);\draw[ar](a)--(d);\draw[ar](b)--(b2);\draw[ar](c)--(c2);\draw[ar](d)--(d2);
+\end{tikzpicture}\end{center}
+\begin{itemize}
+\item An electric field changes the energy: $\Delta K=q\,\Delta V$ (size).
+\item A magnetic field \textbf{never} changes the speed, because $\mathbf F\cdot\mathbf v=q(\mathbf v\times\mathbf B)\cdot\mathbf v=0$.
+\end{itemize}
+\textbf{Circular motion in B, derived.} Let $\mathbf B=B\hat z$. Then
+\[\dot v_x=\omega_cv_y,\qquad \dot v_y=-\omega_cv_x,\qquad \dot v_z=0,\qquad \omega_c=\frac{qB}m.\]
+Differentiate the first and use the second: $\ddot v_x=-\omega_c^2v_x$. This is SHM, so $v_x=v_\perp\cos\omega_ct$ and $v_y=-v_\perp\sin\omega_ct$. The velocity vector rotates at constant size, which is a circle. A positive charge rotates clockwise when $\mathbf B$ points at you.
+\begin{keybox}{Magnetic motion}
+$\omega_c=\dfrac{|q|B}m$,\quad $r=\dfrac{mv_\perp}{|q|B}$,\quad $T=\dfrac{2\pi m}{|q|B}$ (does not depend on speed),\quad pitch $=v_\parallel T$.
+\end{keybox}
+
+\begin{prob}{Electron between deflection plates}
+Electrons are accelerated through $1000\U{V}$ and enter midway between plates of length $L=4.0\U{cm}$ and gap $d=1.0\U{cm}$ with $50\U{V}$ across them. A screen is $20\U{cm}$ beyond the plates. Find the speed, the deflection at the plate exit and the deflection on the screen.
+\sol
+\step{Speed.} $\frac12m v^2=eV$: $v=\sqrt{\dfrac{2(1.602\times10^{-19})(1000)}{9.109\times10^{-31}}}=1.88\times10^7\U{m/s}$. This is $0.06c$, so classical mechanics is fine.
+\step{Field.} $E=50/0.010=5000\U{V/m}$.
+\step{Deflection inside.} Time inside is $L/v$, so $y=\frac12\dfrac{eE}m\dfrac{L^2}{v^2}$. Replace $mv^2=2eV$:
+\[y=\frac{EL^2}{4V}=\frac{5000(0.040)^2}{4(1000)}=2.0\times10^{-3}\U{m}.\]
+Notice that $e$ and $m$ cancel. It is less than $d/2=5\U{mm}$, so the electron does not hit a plate.
+\step{Exit angle.} $\tan\theta=\dfrac{v_y}{v}=\dfrac{EL}{2V}=\dfrac{5000(0.040)}{2000}=0.10$.
+\step{Screen.} After the plates the path is straight: $Y=2.0\U{mm}+0.10\times200\U{mm}=22\U{mm}$.
+\ans{$1.88\times10^7\U{m/s}$; $2.0\U{mm}$; $22\U{mm}$.}
+\end{prob}
+
+\begin{prob}{Proton in a magnetic field}
+A proton moves at $2.0\times10^6\U{m/s}$ perpendicular to $B=0.50\U{T}$. Find radius, frequency and period. What changes if the speed doubles?
+\sol
+\step{Radius.} $qvB=\dfrac{mv^2}r$, so $r=\dfrac{mv}{qB}=\dfrac{(1.673\times10^{-27})(2.0\times10^6)}{(1.602\times10^{-19})(0.50)}=0.0418\U{m}$.
+\step{Frequency.} $f=\dfrac{qB}{2\pi m}=7.62\times10^6\U{Hz}$.
+\step{Period.} $T=1/f=1.31\times10^{-7}\U{s}$.
+\step{Double speed.} $r$ doubles; $f$ and $T$ do not change (while $v\ll c$). This is why a cyclotron works with a fixed frequency.
+\ans{$r=4.18\U{cm}$, $f=7.62\U{MHz}$, $T=0.131\U{\mu s}$.}
+\end{prob}
+
+\begin{prob}{Helical path}
+An electron with $v=3.0\times10^6\U{m/s}$ moves at $60^\circ$ to $B=0.010\U{T}$. Find radius, period and pitch.
+\sol
+\step{Split the velocity.} $v_\perp=v\sin60^\circ=2.60\times10^6$; $v_\parallel=v\cos60^\circ=1.50\times10^6\U{m/s}$.
+\step{Radius.} $r=\dfrac{(9.109\times10^{-31})(2.60\times10^6)}{(1.602\times10^{-19})(0.010)}=1.48\U{mm}$.
+\step{Period.} $T=\dfrac{2\pi m}{eB}=3.57\times10^{-9}\U{s}$.
+\step{Pitch.} $v_\parallel T=(1.50\times10^6)(3.57\times10^{-9})=5.36\U{mm}$.
+\ans{$r=1.48\U{mm}$, $T=3.57\U{ns}$, pitch $5.36\U{mm}$.}
+\end{prob}
+
+\begin{prob}{Crossed E and B: full solution}
+A charge $q>0$ starts at rest at the origin with $\mathbf E=E\hat y$ and $\mathbf B=B\hat z$. Derive $x(t)$ and $y(t)$. For a proton with $E=1.0\times10^4\U{V/m}$, $B=0.10\U{T}$ find the drift speed, greatest height and distance per cycle.
+\sol
+\step{Components.} $\mathbf v\times\mathbf B=(v_yB,\,-v_xB,\,0)$. With $\omega=qB/m$:
+\[\dot v_x=\omega v_y,\qquad \dot v_y=\frac{qE}m-\omega v_x=\omega\left(\frac EB-v_x\right).\]
+\step{Shift the variable.} Let $u=v_x-E/B$. Then $\dot u=\omega v_y$ and $\dot v_y=-\omega u$. These are the equations of pure circular motion.
+\step{Solve.} $\ddot u=-\omega^2u$. At $t=0$: $v_x=0$ so $u=-E/B$, and $\dot u=\omega v_y=0$. So $u=-\frac EB\cos\omega t$:
+\[v_x=\frac EB(1-\cos\omega t),\qquad v_y=\frac{\dot u}\omega=\frac EB\sin\omega t.\]
+\step{Integrate, starting from the origin.}
+\[x=\frac EB\left(t-\frac{\sin\omega t}\omega\right),\qquad y=\frac E{B\omega}(1-\cos\omega t).\]
+This curve is a cycloid, the path of a point on a rolling wheel.
+\step{Drift speed.} The average of $v_x$ is $E/B=1.0\times10^5\U{m/s}$.
+\step{Numbers.} $\omega=\dfrac{(1.602\times10^{-19})(0.10)}{1.673\times10^{-27}}=9.58\times10^6\U{rad/s}$.
+$y_{\max}=\dfrac{2E}{B\omega}=2.09\U{cm}$. Distance per cycle $=\dfrac EB\cdot\dfrac{2\pi}\omega=6.56\U{cm}$.
+\begin{center}\begin{tikzpicture}\begin{axis}[xlabel={$x$ (cm)},ylabel={$y$ (cm)},height=4.2cm,xmin=0,xmax=20,ymin=0,ymax=2.5]
+\addplot[ink,very thick,samples=300,domain=0:18.85,variable=\t]({1.044*(\t-sin(deg(\t)))},{1.044*(1-cos(deg(\t)))});
+\end{axis}\end{tikzpicture}\end{center}
+\step{Important fact.} $\mathbf v_d=\mathbf E\times\mathbf B/B^2$ does not contain $q$ or $m$. Electrons and protons drift the same way at the same speed.
+\ans{Cycloid; drift $1.0\times10^5\U{m/s}$ along $+x$; $y_{\max}=2.09\U{cm}$; $6.56\U{cm}$ per cycle.}
+\end{prob}
+
+\begin{prob}{Velocity selector and mass spectrometer}
+Ions pass undeflected through $E=3.0\times10^4\U{V/m}$ crossed with $B=0.15\U{T}$. They then enter $B'=0.20\U{T}$ and move in half circles. How far apart do singly charged $^{20}$Ne and $^{22}$Ne land?
+\sol
+\step{Selected speed.} Forces balance: $qE=qvB$, so $v=E/B=2.0\times10^5\U{m/s}$ for every mass and charge.
+\step{Radius for mass 20.} $r=\dfrac{mv}{qB'}=\dfrac{20(1.661\times10^{-27})(2.0\times10^5)}{(1.602\times10^{-19})(0.20)}=0.207\U{m}$.
+\step{Radius for mass 22.} $r\propto m$: $0.2073\times\frac{22}{20}=0.228\U{m}$.
+\step{Separation.} After a half circle the ion is one diameter from the entrance: $2(0.2280-0.2073)=0.0415\U{m}$.
+\ans{$4.15\U{cm}$ apart.}
+\end{prob}
+
+\begin{prob}{Drude model: from one electron to Ohm's law}
+An electron in a metal feels $m\dot v=qE-\dfrac{mv}\tau$. Solve for $v(t)$ from rest. Then find the conductivity of copper with $n=8.5\times10^{28}\U{m^{-3}}$, $\tau=2.5\times10^{-14}\U{s}$.
+\sol
+\step{Standard form.} $\dot v+\dfrac v\tau=\dfrac{qE}m$, first order with integrating factor $e^{t/\tau}$.
+\step{Solution.} $v=\dfrac{qE\tau}m\left(1-e^{-t/\tau}\right)$. After a few $\tau$ the speed is constant.
+\step{Current density.} $J=nqv=\dfrac{nq^2\tau}mE$. Compare with $J=\sigma E$: $\sigma=\dfrac{ne^2\tau}m$.
+\step{Numbers.} $\sigma=\dfrac{(8.5\times10^{28})(1.602\times10^{-19})^2(2.5\times10^{-14})}{9.109\times10^{-31}}=6.0\times10^7\U{S/m}$, close to the measured value for copper.
+\ans{$v=\frac{qE\tau}m(1-e^{-t/\tau})$; $\sigma\approx6.0\times10^7\U{S/m}$.}
+\end{prob}
+
+\section{Electrostatics and magnetostatics}
+\begin{keybox}{Field formulas}
+Gauss: $\displaystyle\oint\mathbf E\cdot\dd\mathbf A=Q_{in}/\varepsilon_0$. Point charge $E=\dfrac{q}{4\pi\varepsilon_0r^2}$; long line $\dfrac{\lambda}{2\pi\varepsilon_0r}$; sheet $\dfrac\sigma{2\varepsilon_0}$; conductor surface $\dfrac\sigma{\varepsilon_0}$.\\
+$\mathbf E=-\nabla V$. Parallel plates $C=\varepsilon_0\varepsilon_rA/d$; energy $\frac12CV^2$; energy density $\frac12\varepsilon_0E^2$.\\
+Amp\`ere: $\displaystyle\oint\mathbf B\cdot\dd\mathbf l=\mu_0I_{enc}$. Wire $B=\dfrac{\mu_0I}{2\pi r}$; solenoid $\mu_0nI$; loop centre $\dfrac{\mu_0I}{2R}$. Energy density $\dfrac{B^2}{2\mu_0}$.
+\end{keybox}
+
+\begin{prob}{Uniformly charged sphere}
+A solid insulating sphere of radius $R$ has total charge $Q$ spread evenly. Find $E(r)$ everywhere and the potential at the centre (with $V=0$ at infinity).
+\sol
+\step{Symmetry.} $\mathbf E$ is radial and depends only on $r$. Use a spherical Gaussian surface: $E\cdot4\pi r^2=Q_{in}/\varepsilon_0$.
+\step{Outside, $r>R$.} $Q_{in}=Q$, so $E=\dfrac Q{4\pi\varepsilon_0r^2}$, the same as a point charge.
+\step{Inside, $r<R$.} Charge scales with volume: $Q_{in}=Q\,r^3/R^3$, so $E=\dfrac{Qr}{4\pi\varepsilon_0R^3}$. It grows linearly.
+\step{Check at $r=R$.} Both give $\dfrac Q{4\pi\varepsilon_0R^2}$, so the field is continuous.
+\step{Potential at the centre.}
+\[V(0)=\int_0^RE_{in}\dd r+\int_R^\infty E_{out}\dd r=\frac Q{4\pi\varepsilon_0}\left(\frac1{2R}+\frac1R\right)=\frac{3Q}{8\pi\varepsilon_0R}.\]
+\ans{$E\propto r$ inside and $\propto1/r^2$ outside; $V(0)=\dfrac{3Q}{8\pi\varepsilon_0R}$, i.e.\ $1.5$ times the surface value.}
+\end{prob}
+
+\begin{prob}{Coaxial cable}
+A coax has inner radius $a$, outer radius $b$ with $b/a=3.49$, and insulation $\varepsilon_r=2.25$. Find $C$ and $L$ per metre, the characteristic impedance and the signal speed.
+\sol
+\step{Capacitance.} For line charge $\lambda$: $E=\dfrac\lambda{2\pi\varepsilon r}$, so $V=\displaystyle\int_a^bE\,\dd r=\frac\lambda{2\pi\varepsilon}\ln\frac ba$ and
+\[C'=\frac\lambda V=\frac{2\pi\varepsilon_0\varepsilon_r}{\ln(b/a)}=\frac{2\pi(8.854\times10^{-12})(2.25)}{1.250}=1.00\times10^{-10}\U{F/m}.\]
+\step{Inductance.} $B=\dfrac{\mu_0I}{2\pi r}$ between the conductors. Flux per metre is $\displaystyle\int_a^bB\,\dd r=\frac{\mu_0I}{2\pi}\ln\frac ba$, so $L'=\dfrac{\mu_0}{2\pi}\ln\dfrac ba=2.50\times10^{-7}\U{H/m}$.
+\step{Impedance.} $Z_0=\sqrt{L'/C'}=\sqrt{\dfrac{2.50\times10^{-7}}{1.00\times10^{-10}}}=50\U{\Omega}$.
+\step{Speed.} $v=\dfrac1{\sqrt{L'C'}}=\dfrac c{\sqrt{\varepsilon_r}}=\dfrac c{1.5}=2.0\times10^8\U{m/s}$.
+\ans{$100\U{pF/m}$, $0.25\U{\mu H/m}$, $50\U{\Omega}$, $2.0\times10^8\U{m/s}$.}
+\end{prob}
+
+\section{Induction}
+Faraday: $\mathcal E=-\dfrac{\dd\Phi}{\dd t}$, $\Phi=\int\mathbf B\cdot\dd\mathbf A$. The minus sign (Lenz) means the induced current \textbf{opposes the change} in flux.
+
+\begin{prob}{Sliding rod with magnetic braking}
+A rod ($m=0.10\U{kg}$, length $l=0.40\U{m}$) slides without friction on rails joined by $R=0.50\U{\Omega}$ in a perpendicular field $B=0.50\U{T}$. It starts at $v_0=4.0\U{m/s}$. Find $v(t)$, the total distance, and the heat in $R$.
+\sol
+\step{EMF.} The area changes at rate $lv$, so $\mathcal E=Blv$ and $I=\dfrac{Blv}R$.
+\step{Braking force.} $F=BIl=\dfrac{B^2l^2}Rv$, against the motion (Lenz).
+\step{Equation of motion.} $m\dot v=-\dfrac{B^2l^2}Rv$, so $v=v_0e^{-t/\tau}$ with
+\[\tau=\frac{mR}{B^2l^2}=\frac{(0.10)(0.50)}{(0.25)(0.16)}=1.25\U{s}.\]
+\step{Distance.} $\displaystyle\int_0^\infty v_0e^{-t/\tau}\dd t=v_0\tau=5.0\U{m}$.
+\step{Heat.} $\displaystyle\int_0^\infty\frac{(Blv)^2}R\dd t=\frac{B^2l^2v_0^2}R\cdot\frac\tau2=\frac12mv_0^2=0.80\U{J}$. All kinetic energy becomes heat.
+\ans{$v=4.0\,e^{-t/1.25}\U{m/s}$; $5.0\U{m}$; $0.80\U{J}$.}
+\end{prob}
+
+\section{Maxwell's equations and light}
+\begin{keybox}{Maxwell's equations}
+\[\nabla\cdot\mathbf E=\frac\rho{\varepsilon_0},\quad\nabla\cdot\mathbf B=0,\quad\nabla\times\mathbf E=-\pd{\mathbf B}t,\quad\nabla\times\mathbf B=\mu_0\mathbf J+\mu_0\varepsilon_0\pd{\mathbf E}t\]
+Plane wave: $B_0=E_0/c$, $\mathbf E\perp\mathbf B\perp\mathbf k$. Poynting vector $\mathbf S=\frac1{\mu_0}\mathbf E\times\mathbf B$.\\
+Intensity $I=\frac12c\,n\,\varepsilon_0E_0^2$. Radiation pressure $I/c$ (absorbed), $2I/c$ (reflected).\\
+Boundary: $E_\parallel$ and $B_\perp$ are always continuous. $D_\perp$ and $H_\parallel$ are continuous if there is no free surface charge or current.
+\end{keybox}
+
+\begin{prob}{Deriving the wave equation}
+Starting from Maxwell's equations in empty space, show that $\mathbf E$ travels as a wave and find its speed. Then show the wave is transverse.
+\sol
+\step{Empty space.} $\rho=0$, $\mathbf J=0$.
+\step{Curl of Faraday's law.} $\nabla\times(\nabla\times\mathbf E)=-\pd{}t(\nabla\times\mathbf B)=-\mu_0\varepsilon_0\pd{^2\mathbf E}{t^2}$.
+\step{Vector identity.} $\nabla\times(\nabla\times\mathbf E)=\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E=-\nabla^2\mathbf E$, since $\nabla\cdot\mathbf E=0$.
+\step{Result.} $\nabla^2\mathbf E=\mu_0\varepsilon_0\pd{^2\mathbf E}{t^2}$. Compare with $\nabla^2f=\frac1{v^2}\ddot f$:
+\[v=\frac1{\sqrt{\mu_0\varepsilon_0}}=3.00\times10^8\U{m/s}=c.\]
+\step{Transverse.} For $\mathbf E=\mathbf E_0e^{i(\mathbf k\cdot\mathbf r-\omega t)}$, $\nabla\cdot\mathbf E=i\mathbf k\cdot\mathbf E=0$. So $\mathbf E\perp\mathbf k$. Faraday's law gives $\mathbf B=\frac1\omega\mathbf k\times\mathbf E$, which is perpendicular to both.
+\ans{A transverse wave with speed $1/\sqrt{\mu_0\varepsilon_0}=c$.}
+\end{prob}
+
+\begin{prob}{Reflection at normal incidence}
+Use the boundary conditions to derive the reflected amplitude for light going from index $n_1$ to $n_2$ (non-magnetic, no absorption). Verify energy conservation.
+\sol
+\step{Write the fields at the surface.} Incoming amplitude 1, reflected $r$, transmitted $t$. In medium $n$, $B=nE/c$. The reflected wave travels backwards, so its $B$ has the opposite sign.
+\step{$E_\parallel$ continuous.} $1+r=t$.
+\step{$H_\parallel$ continuous} (same as $B_\parallel$ here). $n_1(1-r)=n_2t$.
+\step{Solve.} Put $t=1+r$ in: $n_1-n_1r=n_2+n_2r$, so
+\[r=\frac{n_1-n_2}{n_1+n_2},\qquad t=\frac{2n_1}{n_1+n_2}.\]
+\step{Power.} Intensity $\propto n|E|^2$: $R=r^2$ and $T=\dfrac{n_2}{n_1}t^2=\dfrac{4n_1n_2}{(n_1+n_2)^2}$. Then
+\[R+T=\frac{(n_1-n_2)^2+4n_1n_2}{(n_1+n_2)^2}=1.\]
+\ans{$r=\frac{n_1-n_2}{n_1+n_2}$; negative when $n_2>n_1$, which is the $\pi$ phase flip. Air--glass: $R=4\%$.}
+\end{prob}
+
+\begin{prob}{Field strength of a laser beam}
+(a) A plane wave has $E_0=100\U{V/m}$. Find $B_0$, the intensity and the radiation pressure on a black surface. (b) A $5.0\U{mW}$ laser has a uniform beam of radius $0.50\U{mm}$. Find $E_0$.
+\sol
+\step{Magnetic field.} $B_0=E_0/c=3.34\times10^{-7}\U{T}$.
+\step{Intensity.} $I=\frac12c\varepsilon_0E_0^2=\frac12(2.998\times10^8)(8.854\times10^{-12})(10^4)=13.3\U{W/m^2}$.
+\step{Pressure.} $I/c=4.43\times10^{-8}\U{Pa}$.
+\step{Laser intensity.} $I=\dfrac P{\pi w^2}=\dfrac{5.0\times10^{-3}}{\pi(0.50\times10^{-3})^2}=6.37\times10^3\U{W/m^2}$.
+\step{Laser field.} $E_0=\sqrt{\dfrac{2I}{c\varepsilon_0}}=2.19\times10^3\U{V/m}$.
+\ans{(a) $0.334\U{\mu T}$, $13.3\U{W/m^2}$, $4.43\times10^{-8}\U{Pa}$; (b) $2.19\U{kV/m}$.}
+\end{prob}
+
+\begin{prob}{Skin depth}
+Derive the skin depth of a good conductor and evaluate it for copper ($\sigma=5.96\times10^7\U{S/m}$) at $50\U{Hz}$ and $1\U{MHz}$.
+\sol
+\step{Wave equation with current.} Repeat the derivation above with $\mathbf J=\sigma\mathbf E$. For a good conductor the $\sigma$ term dominates: $\nabla^2\mathbf E=\mu_0\sigma\pd{\mathbf E}t$.
+\step{Try a plane wave.} $e^{i(kz-\omega t)}$ gives $-k^2=-i\omega\mu_0\sigma$, so $k^2=i\omega\mu_0\sigma$.
+\step{Square root of $i$.} $\sqrt i=\dfrac{1+i}{\sqrt2}$, so $k=(1+i)\sqrt{\dfrac{\omega\mu_0\sigma}2}=\dfrac{1+i}\delta$.
+\step{Skin depth.} The field falls as $e^{-z/\delta}$ with $\delta=\sqrt{\dfrac2{\omega\mu_0\sigma}}$.
+\step{Numbers.} $50\U{Hz}$: $\delta=9.2\U{mm}$. $1\U{MHz}$: $\delta=65\U{\mu m}$. Ratio $\sqrt{20\,000}=141$, as expected from $\delta\propto1/\sqrt\omega$.
+\ans{$\delta=\sqrt{2/\omega\mu_0\sigma}$: $9.2\U{mm}$ and $65\U{\mu m}$.}
+\end{prob}
+
+\begin{warn}\begin{itemize}
+\item Using the full speed instead of $v_\perp$ in $r=mv_\perp/qB$.
+\item Forgetting that electrons rotate the opposite way to protons.
+\item Thinking the $E\times B$ drift is along $\mathbf E$. It is perpendicular to \textbf{both} fields.
+\item Leaving out the factor $\frac12$ in time-averaged intensity.
+\item Writing $T=t^2$. You need the factor $n_2/n_1$.
+\end{itemize}\end{warn}
+\end{document}

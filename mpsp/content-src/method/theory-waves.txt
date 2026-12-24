@@ -1,0 +1,320 @@
+## ode
+--- First-order equations: things that settle
+I: A cup of hot tea cools fast at first and then slower and slower, until it has room temperature.
+S: The further you are from the final value, the faster you move towards it.
+F: \dot x+\frac x\tau=a\quad\Rightarrow\quad x(t)=x_\infty+(x_0-x_\infty)\,e^{-t/\tau},\quad x_\infty=a\tau
+P: $\dot x$ | how fast $x$ changes
+P: $\tau$ | time constant: after this time $63\%$ of the way is done
+P: $x_0$ | value at the start
+P: $x_\infty$ | final value
+R: If the right side changes in time, multiply the whole equation by $e^{t/\tau}$ (the integrating factor). Then the left side is one single derivative and you can integrate.
+E: Solve $\dot x+2x=6$ with $x(0)=0$.
+W: Find the final value :: At the end nothing changes, so $\dot x=0$. Then $2x=6$ and $x_\infty=3$.
+W: Find the time constant :: Compare with $x/\tau$: $1/\tau=2$, so $\tau=0.5$.
+W: Put into the formula :: $x=3+(0-3)e^{-2t}$.
+A: x=3\left(1-e^{-2t}\right)
+T: Start at $x_0=3$ | Nothing happens. It is already at the end value
+T: Start at $x_0=5$ | It falls ↓ to 3
+T: Right side is 0 | It simply dies away: $x_0e^{-2t}$
+T: $\tau$ twice as long | Same end value, but it takes twice as long
+C: Forgetting the constant from the integration. Then you can't fit the starting value.
+Q: What is the final value of $\dot x+4x=8$?
+N: Set $\dot x=0$.
+K: $2$.
+
+--- Second-order equations: guess an exponential
+I: To open a lock you try a key that you know. For these equations the key is always $e^{rt}$.
+S: Put in $e^{rt}$, and the hard equation becomes an easy quadratic one.
+F: \ddot x+b\dot x+cx=0\quad\Rightarrow\quad r^2+br+c=0
+G: waves-fig-1
+P: $\ddot x$ | how fast the speed changes (acceleration)
+P: $r$ | the number we look for. It tells how the solution grows, dies or swings
+P: $b,\ c$ | the numbers in front of $\dot x$ and $x$
+R: Two different real roots: two exponentials. Complex roots $\alpha\pm i\beta$: $e^{\alpha t}(A\cos\beta t+B\sin\beta t)$. Equal roots: $(A+Bt)e^{rt}$.
+E: Solve $\ddot x+5\dot x+6x=0$.
+W: Write the quadratic :: Each dot becomes one $r$. $r^2+5r+6=0$.
+W: Find the roots :: $(r+2)(r+3)=0$, so $r=-2$ and $r=-3$.
+W: Add the two solutions :: Second order means two unknown constants. The start values fix them.
+A: x=Ae^{-2t}+Be^{-3t}
+T: $b=0$ | No dying away. It swings for ever
+T: The two roots are equal | You need the extra term $Bt\,e^{rt}$
+T: A force on the right side | Find one solution with the force, add it, and **then** use the start values
+C: Using the start values too early. Add the solution with the force first.
+Q: What are the roots for $\ddot x+9x=0$?
+N: $r^2=-9$.
+K: $r=\pm3i$, so it swings with $\omega=3$.
+
+## @simple-harmonic-motion
+--- Simple harmonic motion: the spring
+I: Pull a mass on a spring and let go. The spring pulls it back, it runs too far, and the spring pulls it back again.
+S: A pull back to the middle that grows with the distance always makes a swing with one fixed rhythm.
+F: \omega_0=\sqrt{\frac km},\qquad T=2\pi\sqrt{\frac mk}
+P: $k$ | spring constant: how stiff the spring is, in N/m
+P: $m$ | mass
+P: $\omega_0$ | angular frequency in rad/s
+P: $T$ | period: time for one full swing
+R: The motion is $x=x_0\cos\omega_0t+\frac{v_0}{\omega_0}\sin\omega_0t$, with the start position $x_0$ and the start speed $v_0$.
+R: Springs side by side: $k_1+k_2$. Springs in a row: $\frac1k=\frac1{k_1}+\frac1{k_2}$.
+E: A mass of $0.50\U{kg}$ hangs on a spring with $k=200\U{N/m}$. Find $\omega_0$ and $T$.
+W: Divide stiffness by mass :: Stiff means fast, heavy means slow. $200/0.50=400$.
+W: Take the root :: $\omega_0=\sqrt{400}=20\U{rad/s}$.
+W: Turn it into a period :: One full turn is $2\pi$. $T=2\pi/20$.
+A: \omega_0=20\U{rad/s},\quad T=0.31\U{s}
+T: $4$ times the mass | Period doubles
+T: $4$ times stiffer spring | Period halves
+T: Pull it twice as far | **Same** period. It just moves faster
+T: Take it to the Moon | Same period for a spring. A pendulum gets slower, because its $\omega_0=\sqrt{g/l}$ contains $g$
+C: Thinking a bigger swing takes longer. For a spring it doesn't.
+Q: You double $k$ and also double $m$. What happens to the period?
+N: Look at $m/k$.
+K: Nothing.
+
+--- Why almost everything is a spring
+I: A ball at the bottom of any smooth valley rolls back when you push it a little. Near the bottom every valley looks like the same round bowl.
+S: Close to a resting point every system acts like a mass on a spring.
+F: k=V''(x_0),\qquad \omega=\sqrt{\frac{V''(x_0)}m}
+P: $V(x)$ | potential energy: the shape of the valley
+P: $x_0$ | bottom of the valley, where the slope $V'=0$
+P: $V''(x_0)$ | how curved the valley is there
+E: $V=3x^2-12x$ (in J, $x$ in m) and $m=1.5\U{kg}$. Find $\omega$ for small swings.
+W: Find the bottom :: There the slope is zero. $V'=6x-12=0$, so $x_0=2\U{m}$.
+W: Find the curvature :: It plays the role of $k$. $V''=6\U{N/m}$.
+W: Use the spring formula :: $\omega=\sqrt{6/1.5}$.
+A: \omega=2.0\U{rad/s}
+T: Valley twice as curved | $\omega$ grows by $\sqrt2$
+T: $V''<0$ | A hilltop, not a valley. The ball rolls away and never swings
+T: Add a constant to $V$ | No change. Only the shape matters
+C: Taking the curvature at $x=0$. Take it at the **bottom** of the valley.
+Q: $V''$ at the bottom is $16\U{N/m}$ and $m=1\U{kg}$. What is $\omega$?
+N: Root of $16/1$.
+K: $4\U{rad/s}$.
+
+## shm
+--- Damping: when friction joins in
+I: A swing that nobody pushes gets smaller and smaller. In honey it would not swing at all.
+S: Friction eats the energy, so the swings shrink, and with a lot of friction there is no swing left.
+F: \ddot x+\gamma\dot x+\omega_0^2x=0,\qquad \omega_d=\sqrt{\omega_0^2-\frac{\gamma^2}4},\qquad Q=\frac{\omega_0}\gamma
+G: waves-chart-1
+P: $\gamma$ | damping rate: friction constant $b$ divided by mass
+P: $\omega_0$ | frequency without friction
+P: $\omega_d$ | real frequency with friction
+P: $Q$ | quality factor. Large $Q$ means it swings for a long time
+R: Amplitude falls as $e^{-\gamma t/2}$. Energy falls as $e^{-\gamma t}$, twice as fast, because energy goes with amplitude squared.
+E: $\ddot x+2\dot x+26x=0$ with $x(0)=1$ and $\dot x(0)=0$. Find $x(t)$.
+W: Read the numbers :: $\gamma=2$ and $\omega_0^2=26$. The swings die as $e^{-t}$.
+W: Real frequency :: $\omega_d=\sqrt{26-1}=5$.
+W: Write the shape :: A swing inside a shrinking envelope. $x=e^{-t}(A\cos5t+B\sin5t)$.
+W: Fit the start :: $x(0)=A=1$. Speed: $-A+5B=0$, so $B=0.2$.
+A: x=e^{-t}\left(\cos5t+0.2\sin5t\right)
+T: No friction ($\gamma=0$) | It swings for ever
+T: $\gamma=2\omega_0$ | Critical: fastest way back without swinging. Used in door closers
+T: $\gamma>2\omega_0$ | Overdamped: creeps back slowly, like in honey
+T: Double the mass, same friction | $\gamma$ is halved, so it dies away more slowly
+C: Setting $B=0$ because the start speed is zero. The shrinking envelope also has a slope.
+Q: The amplitude falls to $1/e$ in $8\U{s}$. How long does the **energy** need?
+N: Energy falls twice as fast.
+K: $4\U{s}$.
+
+## driven
+--- Resonance: pushing in rhythm
+I: Push a swing in its own rhythm and it goes high. Push it too fast or too slow and almost nothing happens.
+S: A system answers strongly when you drive it at its own frequency.
+F: |X|=\frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}},\qquad |X|_{\omega_0}=Q\,\frac{F_0}k
+G: waves-chart-2
+P: $F_0$ | size of the push
+P: $\omega$ | frequency of the push
+P: $\omega_0$ | own frequency of the system
+P: $\gamma$ | damping rate
+P: $|X|$ | how far it swings
+R: The width of the resonance is $\Delta\omega=\gamma$.
+R: After some time the system moves at the frequency of the **push**, not at its own.
+R: Electrons in glass are driven by light in the same way. This is where the refractive index comes from.
+E: $m=0.50\U{kg}$, $k=200\U{N/m}$, $\gamma=2.0\U{s^{-1}}$, $F_0=4.0\U{N}$. How far does it swing at resonance?
+W: Slow push first :: This is the simple stretch. $F_0/k=4.0/200=0.020\U{m}$.
+W: Find Q :: It tells how much resonance helps. $\omega_0=20$, so $Q=20/2.0=10$.
+W: Multiply :: $10\times0.020$.
+A: |X|=0.20\U{m}
+T: Push very slowly | $2\U{cm}$, and it follows the push ⇉
+T: Push at $\omega_0$ | $20\U{cm}$, a quarter period ($90^\circ$) behind the push
+T: Push very fast | Hardly moves, and always opposite to the push ⇄
+T: Double the friction | Half the swing at resonance, and a wider peak
+C: Thinking it moves in step with the push at resonance. The **speed** does. The position is $90^\circ$ behind.
+Q: $Q=50$ and the slow stretch is $1\U{mm}$. How far does it swing at resonance?
+N: Multiply.
+K: $50\U{mm}$.
+
+## modes
+--- Two swings joined by a spring
+I: Two children on swings hold a rubber band between them. They can swing together, or against each other.
+S: Any motion of joined swings is a mix of a few simple patterns, the normal modes.
+F: \omega_1=\sqrt{\frac km},\qquad \omega_2=\sqrt{\frac{k+2k_c}m}
+P: $k$ | spring from each mass to its wall
+P: $k_c$ | spring between the two masses
+P: $\omega_1$ | both move together (→ →)
+P: $\omega_2$ | they move against each other (→ ←)
+P: normal mode | a pattern where all parts swing with one single frequency
+R: Recipe: write Newton's law for each mass, put in $a_je^{i\omega t}$, set the determinant to zero.
+E: $m=1.0\U{kg}$, $k=100\U{N/m}$, $k_c=10\U{N/m}$. Find both frequencies.
+W: Together :: The middle spring is never stretched, so it doesn't matter. $\omega_1=\sqrt{100/1}=10.0$.
+W: Against each other :: The middle spring is stretched from both sides, so it counts twice. $\omega_2=\sqrt{120/1}=10.95$.
+A: 10.0\ \text{and}\ 10.95\U{rad/s}
+T: No middle spring ($k_c=0$) | Both frequencies are equal. They don't know each other
+T: Stronger middle spring | $\omega_2$ rises, $\omega_1$ stays
+T: Pull only one mass | The energy walks to the other mass and back. It arrives after $t=\pi/(\omega_2-\omega_1)$
+T: Two light guides side by side | Same maths: light hops from one to the other
+C: Forgetting the factor 2 in front of $k_c$.
+Q: In which mode does the middle spring do nothing?
+N: When does its length never change?
+K: When both masses move together.
+
+--- Eigenvalues: directions that don't turn
+I: Stretch a rubber sheet. Most arrows drawn on it turn, but a few only get longer. Those are special.
+S: An eigenvector keeps its direction, and the eigenvalue tells how much it is stretched.
+F: \lambda^2-(a+d)\lambda+(ad-bc)=0\quad\text{for}\quad\begin{pmatrix}a&b\\c&d\end{pmatrix}
+P: $\lambda$ | eigenvalue: the stretch factor
+P: $a+d$ | trace: sum of the diagonal
+P: $ad-bc$ | determinant
+R: Check: the eigenvalues add up to the trace and multiply to the determinant.
+E: Find the eigenvalues of $\begin{pmatrix}2&1\\1&2\end{pmatrix}$.
+W: Trace and determinant :: $2+2=4$ and $4-1=3$.
+W: Write the equation :: $\lambda^2-4\lambda+3=0$.
+W: Factor it :: $(\lambda-1)(\lambda-3)=0$.
+A: \lambda=1\ \text{and}\ 3
+T: Multiply the matrix by 2 | Eigenvalues double
+T: Raise it to the power 5 | Eigenvalues become $1^5=1$ and $3^5=243$. The directions stay
+T: A rotation by $90^\circ$ | $\lambda=\pm i$. Every real arrow turns ↺, so no real eigenvalue
+T: Symmetric matrix | Real eigenvalues, and the eigenvectors stand at $90^\circ$
+C: Raising each entry of a matrix to a power. Raise the **eigenvalues**.
+Q: A matrix has trace 5 and determinant 6. What are the eigenvalues?
+N: Two numbers with sum 5 and product 6.
+K: $2$ and $3$.
+
+## waves
+--- Waves on a string
+I: Flick a skipping rope. A bump runs along it, but no piece of the rope travels with it.
+S: A tight, light string carries waves fast. A loose, heavy one carries them slowly.
+F: v=\lambda f,\qquad v=\sqrt{\frac T\mu}
+P: $v$ | speed of the wave
+P: $\lambda$ | wavelength: length of one full wave
+P: $f$ | frequency
+P: $T$ | tension: how hard the string is pulled
+P: $\mu$ | mass per metre
+R: In $\sin(kx-\omega t)$ the wave runs →. In $\sin(kx+\omega t)$ it runs ←. Here $k=2\pi/\lambda$.
+E: A string has $T=100\U{N}$ and $\mu=0.010\U{kg/m}$. How fast is a wave?
+W: Divide pull by weight :: $100/0.010=10^4$.
+W: Take the root :: $\sqrt{10^4}$.
+A: v=100\U{m/s}
+T: $4$ times the tension | Twice as fast
+T: $4$ times heavier string | Half as fast
+T: Double the frequency | Same speed. The wavelength is halved
+C: Thinking that a faster hand makes a faster wave. The string decides the speed.
+Q: $f=50\U{Hz}$ and $v=100\U{m/s}$. What is $\lambda$?
+N: $\lambda=v/f$.
+K: $2\U{m}$.
+
+--- Standing waves
+I: A guitar string can't move at its two ends. Only waves that fit between the ends survive.
+S: Two waves running → and ← add up to a pattern that stands still, and only some sizes fit.
+F: \text{two equal ends: }f_n=\frac{nv}{2L},\qquad \text{one closed end: }f_n=\frac{(2n-1)v}{4L}
+P: $L$ | length of the string or pipe
+P: $n$ | $1,2,3,\dots$
+P: $v$ | wave speed
+R: Points that never move are called nodes. They are $\lambda/2$ apart.
+E: A guitar string is $0.65\U{m}$ long and waves run at $572\U{m/s}$. What note does it play?
+W: Longest wave that fits :: Half a wave fits between the ends, so $\lambda=2L=1.30\U{m}$.
+W: Frequency :: $f=v/\lambda=572/1.30$.
+A: f_1=440\U{Hz}
+T: Half the length | One octave higher: $880\U{Hz}$
+T: $n=2$ | $880\U{Hz}$, with one node in the middle
+T: Pipe closed at one end | Only a quarter wave fits: half the frequency, and only odd multiples
+T: Light between two mirrors | Same rule. These are the laser modes
+C: Using $\lambda=L$ for the lowest note. It is $\lambda=2L$.
+Q: The lowest note of a string is $100\U{Hz}$. What is the third harmonic?
+N: $n=3$.
+K: $300\U{Hz}$.
+
+--- A wave meets a border
+I: Tie a thin rope to a thick one and send a bump. Part of it goes on and part of it comes back.
+S: When the string changes, some of the wave is reflected, and it comes back upside down if the second string is heavier.
+F: r=\frac{Z_1-Z_2}{Z_1+Z_2},\qquad t=\frac{2Z_1}{Z_1+Z_2},\qquad Z=\sqrt{T\mu}
+P: $Z$ | impedance: how hard it is to shake the string
+P: $r$ | reflected height divided by the incoming height
+P: $t$ | transmitted height divided by the incoming height
+R: Power fractions: reflected $r^2$, transmitted $\frac{Z_2}{Z_1}t^2$. They add up to 1.
+E: The second string is hard to shake: $Z_2=2Z_1$. How much is reflected?
+W: Height :: $r=(1-2)/(1+2)=-\frac13$. Minus means upside down.
+W: Power :: Square it: $\frac19$.
+A: r=-\tfrac13,\quad 11\%\ \text{of the power}
+T: Same strings ($Z_1=Z_2$) | No reflection
+T: Tied to a wall ($Z_2=\infty$) | $r=-1$. All comes back, upside down
+T: Free end ($Z_2=0$) | $r=+1$. All comes back, the right way up
+T: Light: air → glass | The same formula with $n$ in place of $Z$. This is where the $\pi$ flip comes from
+C: Expecting $r^2+t^2=1$. The transmitted power also needs $Z_2/Z_1$.
+Q: Going from the heavy string to the light one, is the reflection upside down?
+N: Now $Z_1>Z_2$. What is the sign of $r$?
+K: No. $r$ is positive.
+
+--- Phase velocity and group velocity
+I: In a marching band the single steps are quick, but the band as a whole moves at its own speed.
+S: The crests and the packet of waves can move at different speeds, and the energy goes with the packet.
+F: v_p=\frac\omega k,\qquad v_g=\frac{\dd\omega}{\dd k}
+P: $v_p$ | phase velocity: speed of one crest
+P: $v_g$ | group velocity: speed of the packet, the signal and the energy
+P: $k=2\pi/\lambda$ | wave number
+P: $\omega(k)$ | dispersion relation: the rule of the material
+R: In glass $v_g=c/n_g$ with the group index $n_g=n-\lambda\frac{\dd n}{\dd\lambda}$.
+E: Deep-water waves obey $\omega=\sqrt{gk}$. Compare the two speeds.
+W: Phase velocity :: Divide by $k$. $v_p=\sqrt{gk}/k=\sqrt{g/k}$.
+W: Group velocity :: Take the slope. $v_g=\frac12\sqrt{g/k}$.
+W: Compare :: The second is exactly half of the first.
+A: v_g=\tfrac12v_p
+T: $\omega=ck$ (light in empty space) | Both speeds are equal. A pulse keeps its shape
+T: The curve $\omega(k)$ is bent | Different colours have different speeds. The pulse spreads
+T: $v_p>c$ in a plasma | Allowed. The signal goes at $v_g$, which is below $c$
+C: Using $n$ for a pulse. A pulse needs the **group** index.
+Q: $\omega=3k$. What are $v_p$ and $v_g$?
+N: Divide, then take the slope.
+K: Both are 3.
+
+## maths
+--- Complex numbers are arrows
+I: Think of a clock hand. It has a length and an angle. That is all a complex number is.
+S: Multiplying complex numbers multiplies the lengths and adds the angles.
+F: e^{i\theta}=\cos\theta+i\sin\theta,\qquad z=re^{i\theta}
+P: $r$ | length of the arrow
+P: $\theta$ | angle from the real axis, turning ↺
+P: $i$ | arrow of length 1 pointing ↑. $i^2=-1$
+R: Add in the form $a+ib$. Multiply in the form $re^{i\theta}$.
+R: A slope $\frac{\dd}{\dd t}$ of $e^{i\omega t}$ is just the factor $i\omega$. That is why physics loves it.
+E: Find $(1+i)^2$ with arrows.
+W: Length and angle :: One step → and one step ↑: length $\sqrt2$, angle $45^\circ$.
+W: Square it :: Length $(\sqrt2)^2=2$, angle $2\times45^\circ=90^\circ$.
+W: Read it :: An arrow of length 2 pointing ↑.
+A: (1+i)^2=2i
+T: Power 4 | Length 4, angle $180^\circ$: $-4$
+T: Power 8 | Length 16, a full turn: $+16$
+T: Multiply by $i$ | Turn by $90^\circ$ ↺. The length stays
+C: Raising only the angle and forgetting the length.
+Q: What is $i\times i\times i\times i$?
+N: Four turns of $90^\circ$.
+K: $1$. One full circle.
+
+--- Handy tools: small numbers and quick integrals
+I: From close up, the round Earth looks flat. Close to one point, every curve looks like a straight line.
+S: For small $x$ you can replace a hard function with a simple one.
+F: (1+x)^n\approx1+nx,\qquad \sin x\approx x,\qquad \cos x\approx1-\frac{x^2}2,\qquad e^x\approx1+x
+P: $x$ | a small number, much less than 1 (angles in radians)
+P: $n$ | any power. $n=\frac12$ is a square root
+R: $\int_{-\infty}^\infty e^{-ax^2}\dd x=\sqrt{\pi/a}$ and $\int_0^\infty x^ne^{-ax}\dd x=n!/a^{n+1}$.
+R: The average of $\sin^2$ or $\cos^2$ is $\frac12$.
+E: Find $\sqrt{1.02}$ without a calculator.
+W: See it as $1+x$ :: $x=0.02$ and the power is $\frac12$.
+W: Use the rule :: $1+\frac12\times0.02$.
+A: \sqrt{1.02}\approx1.01
+T: $1/1.02$ | $n=-1$, so $0.98$
+T: $1.02^3$ | About $1.06$
+T: $x=1$ | Don't use it. $x$ is not small
+C: Using degrees in $\sin x\approx x$. It needs radians.
+Q: What is $(1.001)^{10}$, roughly?
+N: $1+10\times0.001$.
+K: $1.01$.

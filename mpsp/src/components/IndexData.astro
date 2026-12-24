@@ -1,0 +1,5 @@
+---
+import { index } from '../lib/site';
+const data = JSON.stringify(await index()).replace(/</g, '\\u003c');
+---
+<script is:inline type="application/json" id="q-index" set:html={data} />

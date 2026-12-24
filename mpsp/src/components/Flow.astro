@@ -1,0 +1,33 @@
+---
+// The five flowcharts of the notes. HTML boxes, so the maths stays sharp and the columns stack on a phone.
+import Md from './Md.astro';
+interface Chart { root: string; cols: string[][]; end?: string[] }
+const flows: Record<string, Chart> = {
+  FlowOptics: { root: 'Read the question: what is asked?', cols: [
+    ['Image position, size, focal length', '**Ray optics:** lens formula, ABCD'],
+    ['Bright and dark fringes, resolution, colours', '**Wave optics:** path difference, phase'],
+    ['Reflected power, polarisation angle', '**EM optics:** Malus, Fresnel, Brewster']] },
+  FlowOde: { root: 'Look at the equation', cols: [
+    ["First order: $y'+p\\,y=q(t)$", 'Multiply by $e^{\\int p\\,\\dd t}$, then integrate', 'Apply initial conditions **last**'],
+    ['Second order, constant coefficients', 'Try $x=e^{rt}$: $ar^2+br+c=0$', 'Real roots: exponentials. Complex $-\\alpha\\pm i\\beta$: $e^{-\\alpha t}\\cos,\\sin$. Equal roots: $(A+Bt)e^{rt}$', 'Driving term present? Add one particular solution', 'Apply initial conditions **last**']] },
+  FlowCharge: { root: 'Which fields are present?', cols: [
+    ['Only $\\mathbf E$', 'Constant acceleration $a=qE/m$: parabola'],
+    ['Only $\\mathbf B$', '$v_\\perp$: circle, $v_\\parallel$: constant. Together: helix'],
+    ['Both, $\\mathbf E\\perp\\mathbf B$', 'Circle $+$ drift $\\mathbf v_d=\\mathbf E\\times\\mathbf B/B^2$']] },
+  FlowFourier: { root: 'Is the signal periodic?', cols: [
+    ['Yes: Fourier **series** (lines at $n\\omega_0$)', 'Use even/odd symmetry to drop half the terms'],
+    ['No: Fourier **transform** (continuous spectrum)', 'Known pair + property? (shift, scale, modulate, convolve)', 'If not, do the integral']] },
+  FlowSchrodinger: { root: 'Split space into regions of constant $V$', cols: [
+    ['$E>V$: $e^{\\pm ikx}$', '$k=\\sqrt{2m(E-V)}/\\hbar$'], ['$E<V$: $e^{\\pm\\kappa x}$', '$\\kappa=\\sqrt{2m(V-E)}/\\hbar$']],
+    end: ["Match $\\psi$ and $\\psi'$ at each finite boundary", 'Bound state: quantised $E$. Free: $R$ and $T$'] },
+};
+interface Props { name: string; label: string }
+const f = flows[Astro.props.name];
+---
+<div class="flow" role="group" aria-label={Astro.props.label}>
+  <div class="n"><Md text={f.root} inline /></div>
+  <div class="cols">
+    {f.cols.map((c) => <div class="col">{c.map((t) => <><svg class="arrow" viewBox="0 0 14 24" aria-hidden="true"><path d="M7 1V21M2 16l5 6 5-6" /></svg><div class="n"><Md text={t} inline /></div></>)}</div>)}
+  </div>
+  {f.end?.map((t) => <><svg class="arrow" viewBox="0 0 14 24" aria-hidden="true"><path d="M7 1V21M2 16l5 6 5-6" /></svg><div class="n"><Md text={t} inline /></div></>)}
+</div>

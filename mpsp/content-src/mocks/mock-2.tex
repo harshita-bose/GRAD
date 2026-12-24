@@ -1,0 +1,202 @@
+\begin{mcq}{Order of matrices}
+\meta{chapter=optics; topic=abcd; difficulty=1}
+A ray meets a thin lens $\mathbf L$ first and then travels a distance through free space $\mathbf P$. Which product describes the system?
+\opt{$\mathbf L\,\mathbf P$}{This is free space first and then the lens. The element next to the ray vector acts first.}
+\correct{$\mathbf P\,\mathbf L$}{The ray vector stands on the right, so the first element is the matrix on the right.}
+\opt{$\mathbf L+\mathbf P$}{Each element multiplies the ray. Matrices of elements in a row are multiplied, not added.}
+\opt{Both orders give the same result.}{These two matrices do not commute.}
+\end{mcq}
+\begin{mcq}{Two polarisers}
+\meta{chapter=optics; topic=polarisation; difficulty=1}
+Unpolarised light of intensity $I_0$ passes two ideal polarisers. Their axes are $60^\circ$ apart. What is the output?
+\opt{$I_0/4$}{This leaves out the first polariser, which already takes half.}
+\opt{$I_0/2$}{This is only the effect of the first polariser.}
+\correct{$I_0/8$}{The first polariser gives $I_0/2$. The second gives $\cos^260^\circ=\frac14$ of this.}
+\opt{$I_0/16$}{You need $\cos^260^\circ=\frac14$, not $\cos^360^\circ=\frac18$.}
+\end{mcq}
+\begin{mcq}{Changing the f-number}
+\meta{chapter=optics; topic=lenses; difficulty=1}
+A camera lens is changed from $f/4$ to $f/8$. How does the light per area on the sensor change?
+\opt{It is halved.}{The diameter is halved, but the light goes as the area.}
+\opt{It doubles.}{A larger f-number is a smaller opening, so there is less light.}
+\opt{It does not change.}{The image has the same size, but less light arrives.}
+\correct{It falls to a quarter.}{$N=f/D$ doubles, so $D$ is halved and the area of the opening is four times smaller.}
+\end{mcq}
+\begin{mcq}{Coherence}
+\meta{chapter=optics; topic=interference; difficulty=1}
+The spectral width of a light source is doubled. What happens to its coherence length?
+\correct{It is halved.}{$L_c\approx\lambda^2/\Delta\lambda=c/\Delta\nu$. More frequencies get out of step sooner.}
+\opt{It doubles.}{A long coherence length needs a narrow spectrum.}
+\opt{It falls to a quarter.}{$L_c$ goes as $1/\Delta\lambda$, not as its square.}
+\opt{It does not change.}{The coherence length is set by the spectral width.}
+\end{mcq}
+\begin{mcq}{Far above the resonance}
+\meta{chapter=waves; topic=driven; difficulty=1}
+A weakly damped mass on a spring is driven at a frequency far \emph{above} its resonance. How does it respond?
+\opt{Large amplitude, $90^\circ$ behind the force}{This is the response at the resonance.}
+\opt{Amplitude $F_0/k$, in step with the force}{This is the response far below the resonance.}
+\correct{Small amplitude, opposite to the force}{The mass dominates: $-m\omega^2x\approx F$. So $x$ is opposite to $F$ and falls as $1/\omega^2$.}
+\opt{Small amplitude, in step with the force}{The amplitude is small, but the lag is close to $180^\circ$.}
+\end{mcq}
+\begin{mcq}{Helix in a stronger field}
+\meta{chapter=em; topic=motion; difficulty=2}
+A charge moves on a helix in a uniform field. The field is made twice as strong. The velocity at the start is the same. What happens to the radius and the pitch?
+\opt{The radius is halved and the pitch stays the same.}{The pitch is $v_\parallel T$, and the period $T=2\pi m/qB$ also depends on $B$.}
+\correct{Both are halved.}{$r=mv_\perp/qB$ and the pitch is $v_\parallel\,2\pi m/qB$. Both go as $1/B$.}
+\opt{Both double.}{A stronger field bends the path more, so the helix is tighter.}
+\opt{Neither changes.}{Both contain $B$ in the lower part of the fraction.}
+\end{mcq}
+\begin{mcq}{Pulling a loop out of a field}
+\meta{chapter=em; topic=induction; difficulty=1}
+A closed copper loop is pulled out of a magnetic field at constant speed. What is true?
+\opt{No force is needed, because the speed is constant.}{A constant speed means that the total force is zero. The magnetic force must be balanced by your pull.}
+\opt{The magnetic force helps to pull it out.}{Then the loop would speed up by itself and make energy from nothing.}
+\opt{No current flows, because the field is constant in time.}{The flux through the loop still changes, because the area inside the field gets smaller.}
+\correct{You must pull, because the induced current is held back by the field.}{The current opposes the change of flux. Your work becomes heat in the copper.}
+\end{mcq}
+\begin{mcq}{Sampling too slowly}
+\meta{chapter=fourier; topic=sampling; difficulty=1}
+A $20\U{kHz}$ sine is sampled at $30\U{kHz}$. Which frequency do the samples show?
+\opt{$20\U{kHz}$}{This needs a sampling rate above $40\U{kHz}$.}
+\opt{$15\U{kHz}$}{This is the highest frequency that can be seen, half of the sampling rate.}
+\correct{$10\U{kHz}$}{$|20-30|=10\U{kHz}$, which is below $15\U{kHz}$.}
+\opt{$50\U{kHz}$}{This is the sum. After sampling only frequencies up to $15\U{kHz}$ can appear.}
+\end{mcq}
+\begin{mcq}{A thicker barrier}
+\meta{chapter=quantum; topic=schrodinger; difficulty=2}
+An electron tunnels through a thick barrier with $T\approx10^{-2}$. The barrier is made twice as wide. Which value is closest to the new $T$?
+\correct{$10^{-4}$}{$T\approx e^{-2\kappa a}$. Twice the width squares this factor (the factor in front changes this only a little).}
+\opt{$5\times10^{-3}$}{$T$ does not fall in proportion to the width. It falls exponentially.}
+\opt{$2.5\times10^{-3}$}{This would be $1/a^2$. The wave decays exponentially inside the barrier.}
+\opt{Exactly zero}{The wave never becomes exactly zero inside a barrier of finite height and width.}
+\end{mcq}
+\begin{mcq}{Pumping two levels}
+\meta{chapter=quantum; topic=lasers; difficulty=2}
+Can steady light at the transition frequency make population inversion in a system with only two levels?
+\opt{Yes, if the light is strong enough.}{Stronger light brings $N_2$ closer to $N_1$, but never above it.}
+\opt{Yes, but only at low temperature.}{Cooling empties the upper level. This does not help.}
+\correct{No. The two levels become at best equally full.}{The light causes absorption and stimulated emission with the same probability. When $N_2=N_1$, both cancel.}
+\opt{No, because stimulated emission does not exist in a two-level system.}{It does exist. It is exactly what stops the pumping at $N_2=N_1$.}
+\end{mcq}
+
+\begin{prob}{Small telescope}
+\meta{chapter=optics; topic=lenses; difficulty=1}
+A telescope has a front lens with $f_1=300\U{mm}$ and diameter $60\U{mm}$. The eyepiece is a diverging lens with $f_2=-50\U{mm}$. Parallel light must leave as parallel light. (a) Find the distance between the lenses. (b) Find the angular magnification. (c) The Moon has an angular size of $0.52^\circ$. How large does it look? How wide is the beam that leaves? (d) Compare with a converging eyepiece of $f=+50\U{mm}$.
+\sol
+\step[3]{Distance.} Lens 1 makes the image in its focal plane, $300\U{mm}$ behind it. Lens 2 sends out parallel light if this point is also its focal point: \[d=f_1+f_2=300-50=250\U{mm}.\] Check: $1/f=1/f_1+1/f_2-d/f_1f_2=\frac{f_1+f_2-d}{f_1f_2}=0$.
+\step[2]{Magnification.} \[M=-\frac{f_1}{f_2}=-\frac{300}{-50}=+6.0.\] The image is upright.
+\step[3]{Moon and beam.} The Moon looks $6.0\times0.52^\circ=3.1^\circ$ wide. The beam becomes narrower by the same factor: $60/6.0=10\U{mm}$. This is wider than the pupil of the eye (about $7\U{mm}$ at night), so some light is lost.
+\step[2]{Converging eyepiece.} $d=300+50=350\U{mm}$ and $M=-6.0$. The telescope is longer and the image is upside down, but the field of view is wider.
+\ans{(a) $250\U{mm}$. (b) $+6.0$. (c) $3.1^\circ$, beam $10\U{mm}$ wide. (d) $350\U{mm}$ long, inverted image.}
+\end{prob}
+\begin{prob}{Camera lens}
+\meta{chapter=optics; topic=lenses; difficulty=2}
+A camera has a lens with $f=50.0\U{mm}$. (a) It is focused on a far mountain and then on a person $2.00\U{m}$ from the lens. How far must the lens move, and in which direction? (b) The person is $1.80\U{m}$ tall. How tall is the image? (c) At $f/2$ the right exposure time is $1/800\U{s}$. What time is needed at $f/8$? (d) How large is the radius of the diffraction spot at $f/8$ for $550\U{nm}$?
+\sol
+\step[3]{Focus.} For the mountain $s'=f=50.0\U{mm}$. For the person: \[\frac1{s'}=\frac1{50.0}-\frac1{2000}=0.01950\U{mm^{-1}}\ \Rightarrow\ s'=51.28\U{mm}.\] The lens moves $1.28\U{mm}$ away from the sensor.
+\step[2]{Image size.} $|m|=51.28/2000=0.02564$, so the image is $1800\times0.02564=46.2\U{mm}$ tall.
+\step[3]{Exposure.} The light goes as $1/N^2$: $(2/8)^2=1/16$. The time must be 16 times longer: $16/800=1/50\U{s}$.
+\step[2]{Diffraction spot.} The first dark ring has the radius \[1.22\,\lambda\frac fD=1.22\times550\U{nm}\times8=5.4\U{\mu m}.\]
+\ans{(a) $1.28\U{mm}$ away from the sensor. (b) $46.2\U{mm}$. (c) $1/50\U{s}$. (d) $5.4\U{\mu m}$.}
+\end{prob}
+\begin{prob}{Glass etalon}
+\meta{chapter=optics; topic=fabry-perot; difficulty=2}
+A glass plate ($n=1.50$, thickness $2.0\U{mm}$) has mirrors with $R=0.90$ on both sides. Light of about $1550\U{nm}$ falls on it at right angles. (a) Derive the frequencies with full transmission and their spacing. (b) Find the finesse and the width of one peak. (c) Find the lowest transmission between two peaks. (d) Two laser lines are $5.0\U{GHz}$ apart. Can the etalon separate them?
+\sol
+\step[3]{Resonances.} One round trip must be a whole number of wavelengths: $2nL=m\lambda=mc/\nu$. So \[\nu_m=m\frac c{2nL},\qquad\Delta\nu_{FSR}=\frac c{2nL}=\frac{2.998\times10^8}{2\times1.50\times2.0\times10^{-3}}=5.00\times10^{10}\U{Hz}.\]
+\step[3]{Finesse and width.} \[\mathcal F=\frac{\pi\sqrt R}{1-R}=\frac{\pi\times0.949}{0.10}=29.8,\qquad\delta\nu=\frac{50.0}{29.8}=1.68\U{GHz}.\]
+\step[2]{Lowest transmission.} $T=1/(1+F\sin^2(\delta/2))$ with $F=4R/(1-R)^2=360$. The lowest value is \[\frac1{1+360}=0.0028.\]
+\step[2]{Two lines.} $5.0\U{GHz}$ is about three times the width of a peak and less than the FSR. So the lines are clearly separated.
+\ans{(a) $\nu_m=mc/2nL$, spacing $50.0\U{GHz}$. (b) $29.8$ and $1.68\U{GHz}$. (c) $0.28\%$. (d) Yes.}
+\end{prob}
+\begin{prob}{Single slit and lens}
+\meta{chapter=optics; topic=diffraction; difficulty=2}
+Light of $633\U{nm}$ passes a slit of width $a=0.10\U{mm}$. A lens with $f=500\U{mm}$ behind the slit makes the far pattern on a screen. (a) Derive the intensity $I(\theta)$ by adding the light from all parts of the slit. (b) Find the full width of the central band. (c) Find the intensity halfway between the centre and the first dark point. (d) The slit is made half as wide. What happens to the width, the peak intensity and the total power?
+\sol
+\step[4]{Pattern.} Each part $\dd x$ of the slit adds a wave with the phase $-kx\sin\theta$: \[E\propto\int_{-a/2}^{a/2}e^{-ikx\sin\theta}\dd x=a\frac{\sin\beta}\beta,\quad\beta=\frac{\pi a\sin\theta}\lambda\ \Rightarrow\ I=I_0\left(\frac{\sin\beta}\beta\right)^2.\]
+\step[2]{Width.} The first dark points are at $\beta=\pm\pi$, so $\sin\theta=\pm\lambda/a$. On the screen: \[2f\frac\lambda a=\frac{2\times0.500\times633\times10^{-9}}{1.0\times10^{-4}}=6.33\times10^{-3}\U{m}.\]
+\step[2]{Halfway point.} There $\beta=\pi/2$: $I/I_0=(2/\pi)^2=0.405$.
+\step[2]{Half the slit.} The band is twice as wide. The amplitude in the centre is proportional to $a$, so it is halved and the peak intensity falls to $1/4$. The power through the slit is halved. Check: twice the width times $1/4$ of the height is $1/2$.
+\ans{(a) $I_0(\sin\beta/\beta)^2$ with $\beta=\pi a\sin\theta/\lambda$. (b) $6.33\U{mm}$. (c) $0.405\,I_0$. (d) Width $\times2$, peak $\times\frac14$, power $\times\frac12$.}
+\end{prob}
+\begin{prob}{Collimating the light from a fibre}
+\meta{chapter=optics; topic=gaussian; difficulty=2}
+Light of $1064\U{nm}$ leaves a fibre as a Gaussian beam with the waist $w_0=10\U{\mu m}$ at the fibre end. A lens with $f=20\U{mm}$ stands one focal length away. (a) Find the Rayleigh range and the divergence angle (half angle) after the fibre. (b) Find the beam radius at the lens. (c) The new waist is one focal length behind the lens and has about the same radius as at the lens. Find the new divergence. (d) How large is the beam $10\U{m}$ behind the new waist?
+\sol
+\step[3]{Beam from the fibre.} \[z_R=\frac{\pi w_0^2}\lambda=\frac{\pi\times(10^{-5})^2}{1.064\times10^{-6}}=2.95\times10^{-4}\U{m},\qquad\theta=\frac\lambda{\pi w_0}=0.0339\U{rad}.\]
+\step[2]{Radius at the lens.} $f\gg z_R$, so the beam grows in a straight line: $w=f\theta=20\U{mm}\times0.0339=0.677\U{mm}$.
+\step[2]{New divergence.} \[\theta'=\frac\lambda{\pi w}=\frac{1.064\times10^{-6}}{\pi\times6.77\times10^{-4}}=5.0\times10^{-4}\U{rad}.\]
+\step[3]{After 10 m.} The new Rayleigh range is $z_R'=\pi w^2/\lambda=1.35\U{m}$. \[w(10\U{m})=0.677\sqrt{1+\left(\frac{10}{1.355}\right)^2}=5.0\U{mm}.\]
+\ans{(a) $0.295\U{mm}$ and $34\U{mrad}$. (b) $0.677\U{mm}$. (c) $0.50\U{mrad}$. (d) $5.0\U{mm}$.}
+\end{prob}
+\begin{prob}{Proton with a start velocity in crossed fields}
+\meta{chapter=em; topic=motion; difficulty=3}
+The fields are $\mathbf E=E\hat y$ and $\mathbf B=B\hat z$ with $E=2.0\times10^4\U{V/m}$ and $B=0.20\U{T}$. A proton starts at the origin with the velocity $v_0\hat x$. (a) Show that the motion is a circle plus a constant drift, and find the drift velocity. (b) For which $v_0$ is the path a straight line? (c) Take $v_0=3.0\times10^5\U{m/s}$. Find the radius of the circle, the lowest $y$ that is reached and the speed there. (d) Check the result with energy conservation.
+\sol
+\step[3]{Drift.} Put $\mathbf v=\mathbf v_d+\mathbf u$ in $m\dot{\mathbf v}=q(\mathbf E+\mathbf v\times\mathbf B)$. The constant force is zero if $\mathbf E+\mathbf v_d\times\mathbf B=0$. With $\mathbf v_d=v_d\hat x$: $\hat x\times\hat z=-\hat y$, so $E-v_dB=0$ and \[v_d=\frac EB=\frac{2.0\times10^4}{0.20}=1.0\times10^5\U{m/s}.\] What is left is $m\dot{\mathbf u}=q\mathbf u\times\mathbf B$, a circle.
+\step[1]{Straight line.} The circle disappears if $\mathbf u=0$: $v_0=v_d=1.0\times10^5\U{m/s}$.
+\step[2]{Radius.} At the start $u=v_0-v_d=2.0\times10^5\U{m/s}$ along $+x$. \[r=\frac{mu}{qB}=\frac{1.673\times10^{-27}\times2.0\times10^5}{1.602\times10^{-19}\times0.20}=0.0104\U{m}.\]
+\step[2]{Lowest point.} The force $q\mathbf u\times\mathbf B$ points along $-y$ at the start. So the circle lies below the start point, and the lowest point is $y=-2r=-2.09\U{cm}$. There $\mathbf u$ points along $-x$, and the velocity is $1.0\times10^5-2.0\times10^5=-1.0\times10^5\U{m/s}$.
+\step[2]{Energy.} Lost kinetic energy: $\frac m2(9.0-1.0)\times10^{10}=6.69\times10^{-17}\U{J}$. Work against the electric field: $qE\times2r=1.602\times10^{-19}\times2.0\times10^4\times0.0209=6.69\times10^{-17}\U{J}$. They agree.
+\ans{(a) $v_d=E/B=1.0\times10^5\U{m/s}$ along $+x$. (b) $1.0\times10^5\U{m/s}$. (c) $r=1.04\U{cm}$, lowest $y=-2.09\U{cm}$, speed $1.0\times10^5\U{m/s}$ along $-x$.}
+\end{prob}
+\begin{prob}{Energy in a solenoid}
+\meta{chapter=em; topic=induction; difficulty=2}
+A solenoid is $0.50\U{m}$ long, has 1000 turns and a radius of $2.0\U{cm}$. It carries $3.0\U{A}$. (a) Derive the field inside with Amp\`ere's law. (b) Find the inductance. (c) Find the stored energy in two ways. (d) A small coil with 50 turns is wound around the outside. The current falls to zero evenly in $10\U{ms}$. Find the voltage in the small coil.
+\sol
+\step[3]{Field.} Take a rectangle with one side of length $s$ inside, along the axis, and the opposite side outside, where $B\approx0$. It holds $ns$ turns, with $n=1000/0.50=2000\U{m^{-1}}$. \[Bs=\mu_0nsI\ \Rightarrow\ B=\mu_0nI=4\pi\times10^{-7}\times2000\times3.0=7.54\times10^{-3}\U{T}.\]
+\step[2]{Inductance.} $A=\pi(0.020)^2=1.257\times10^{-3}\U{m^2}$. The flux through all turns is $NBA=LI$: \[L=\frac{\mu_0N^2A}l=\frac{4\pi\times10^{-7}\times10^6\times1.257\times10^{-3}}{0.50}=3.16\times10^{-3}\U{H}.\]
+\step[3]{Energy.} From the inductance: $\frac12LI^2=\frac12\times3.16\times10^{-3}\times9.0=0.0142\U{J}$. From the field: $\dfrac{B^2}{2\mu_0}Al=22.6\times1.257\times10^{-3}\times0.50=0.0142\U{J}$.
+\step[2]{Voltage.} All the flux is inside the solenoid, also for the outer coil: \[|\mathcal E|=50\,\frac{BA}{\Delta t}=\frac{50\times7.54\times10^{-3}\times1.257\times10^{-3}}{0.010}=0.0474\U{V}.\]
+\ans{(a) $7.54\U{mT}$. (b) $3.16\U{mH}$. (c) $14.2\U{mJ}$. (d) $47.4\U{mV}$.}
+\end{prob}
+\begin{prob}{Rectified sine and a filter}
+\meta{chapter=fourier; topic=series; difficulty=3}
+A power supply turns a mains voltage of $50\U{Hz}$ and $10\U{V}$ amplitude into $x(t)=V_0|\sin\omega_0t|$. (a) Which frequencies are in $x(t)$? (b) Find the average value and the amplitude of the first ripple term. (c) A low-pass filter with $RC=0.10\U{s}$ follows. How large is this ripple at the output?
+\sol
+\step[2]{Frequencies.} $|\sin\omega_0t|$ repeats after half a mains period, so the basic frequency is $100\U{Hz}$. The function is even, so there are only cosines: at $0$, $100$, $200\U{Hz}$ and so on.
+\step[2]{Average.} \[\bar x=\frac{V_0}\pi\int_0^\pi\sin\phi\dd\phi=\frac{2V_0}\pi=6.37\U{V}.\]
+\step[4]{First ripple.} With $\phi=\omega_0t$ and the period $\pi$: \[a_1=\frac{2V_0}\pi\int_0^\pi\sin\phi\cos2\phi\dd\phi=\frac{V_0}\pi\int_0^\pi(\sin3\phi-\sin\phi)\dd\phi=\frac{V_0}\pi\left(\frac23-2\right)=-\frac{4V_0}{3\pi}.\] Its size is $4.24\U{V}$.
+\step[2]{Filter.} At $100\U{Hz}$: $\omega RC=2\pi\times100\times0.10=62.8$. The gain is $1/\sqrt{1+62.8^2}=0.0159$. The ripple is $4.24\times0.0159=0.0675\U{V}$. The average value passes unchanged.
+\ans{(a) $0$, $100$, $200\U{Hz}$, \dots{} (b) $6.37\U{V}$ and $4.24\U{V}$. (c) $67.5\U{mV}$, about $1\%$ of the average.}
+\end{prob}
+\begin{prob}{Light that leaks out of a cavity}
+\meta{chapter=fourier; topic=pulses; difficulty=2}
+Light of $1550\U{nm}$ is stored in a cavity. After the laser is switched off, the field is $E(t)=E_0e^{-t/2\tau}e^{i\omega_0t}$ for $t>0$, with $\tau=33\U{ns}$. (a) Find the Fourier transform. (b) Show that $|E(\omega)|^2$ has the full width $\Delta\omega=1/\tau$. (c) Find the linewidth in MHz and in pm. (d) Find $Q=\omega_0\tau$ and say what it means.
+\sol
+\step[3]{Transform.} \[E(\omega)=E_0\int_0^\infty e^{-t/2\tau-i(\omega-\omega_0)t}\dd t=\frac{E_0}{\dfrac1{2\tau}+i(\omega-\omega_0)}.\]
+\step[3]{Width.} \[|E(\omega)|^2=\frac{E_0^2}{(1/2\tau)^2+(\omega-\omega_0)^2}.\] It is half of the peak when $\omega-\omega_0=\pm1/2\tau$. So the full width is $1/\tau$.
+\step[2]{Numbers.} \[\Delta\nu=\frac1{2\pi\tau}=\frac1{2\pi\times33\times10^{-9}}=4.82\times10^6\U{Hz},\qquad\Delta\lambda=\frac{\lambda^2}c\Delta\nu=3.86\times10^{-14}\U{m}.\]
+\step[2]{Quality factor.} $\omega_0=2\pi c/\lambda=1.215\times10^{15}\U{s^{-1}}$, so $Q=\omega_0\tau=4.0\times10^7$. The energy falls to $1/e$ after $Q$ radians, which is $Q/2\pi$ periods of the light. Also $Q=\nu_0/\Delta\nu$.
+\ans{(a) $E_0/[1/2\tau+i(\omega-\omega_0)]$. (c) $4.82\U{MHz}$ and $0.0386\U{pm}$. (d) $Q=4.0\times10^7$.}
+\end{prob}
+\begin{prob}{Two masses in a chain}
+\meta{chapter=waves; topic=modes; difficulty=2}
+A wall, a spring $k$, a mass $m$, a second spring $k$ and a second mass $m$ form a chain. The last mass is free. There is no friction. (a) Write the equations of motion. (b) Find the two mode frequencies for $k=100\U{N/m}$ and $m=1.0\U{kg}$. (c) Find the ratio $x_2/x_1$ in each mode and describe the motion.
+\sol
+\step[2]{Equations.} \[m\ddot x_1=-kx_1+k(x_2-x_1),\qquad m\ddot x_2=-k(x_2-x_1).\]
+\step[2]{Matrix form.} Put $x_j=a_je^{i\omega t}$ and $\lambda=m\omega^2/k$: \[\begin{pmatrix}2-\lambda&-1\\-1&1-\lambda\end{pmatrix}\begin{pmatrix}a_1\\a_2\end{pmatrix}=0.\]
+\step[3]{Frequencies.} The determinant must be zero: \[(2-\lambda)(1-\lambda)-1=\lambda^2-3\lambda+1=0\ \Rightarrow\ \lambda=\frac{3\pm\sqrt5}2=0.382,\ 2.618.\] With $k/m=100\U{s^{-2}}$: $\omega=6.18\U{s^{-1}}$ and $\omega=16.2\U{s^{-1}}$.
+\step[3]{Shapes.} The first line gives $a_2/a_1=2-\lambda$. Slow mode: $+1.618$. Both masses move together, and the free one moves more. Fast mode: $-0.618$. The masses move against each other.
+\ans{(b) $6.18\U{s^{-1}}$ and $16.2\U{s^{-1}}$. (c) $x_2/x_1=+1.618$ in the slow mode and $-0.618$ in the fast mode.}
+\end{prob}
+\begin{prob}{An exponential wavefunction}
+\meta{chapter=quantum; topic=schrodinger; difficulty=2}
+A particle in one dimension has the wavefunction $\psi(x)=Ae^{-|x|/a}$. (a) Find $A$. (b) Find the probability of $|x|<a$. (c) Find $\Delta x$ and $\Delta p$ and check the uncertainty principle. Use $\langle p^2\rangle=\hbar^2\int|\psi'|^2\dd x$. (d) Find the average kinetic energy of an electron for $a=0.10\U{nm}$ in eV.
+\sol
+\step[2]{Normalise.} \[A^2\cdot2\int_0^\infty e^{-2x/a}\dd x=A^2a=1\ \Rightarrow\ A=\frac1{\sqrt a}.\]
+\step[2]{Probability.} \[P=\frac2a\int_0^ae^{-2x/a}\dd x=1-e^{-2}=0.865.\]
+\step[4]{Uncertainties.} $\langle x\rangle=0$ and $\langle p\rangle=0$ by symmetry. \[\langle x^2\rangle=\frac2a\int_0^\infty x^2e^{-2x/a}\dd x=\frac2a\cdot\frac{2}{(2/a)^3}=\frac{a^2}2.\] The slope is $|\psi'|=|\psi|/a$, so $\langle p^2\rangle=\hbar^2/a^2$. Then \[\Delta x\,\Delta p=\frac a{\sqrt2}\cdot\frac\hbar a=0.707\,\hbar\ge\frac\hbar2.\]
+\step[2]{Energy.} \[\langle K\rangle=\frac{\langle p^2\rangle}{2m}=\frac{\hbar^2}{2ma^2}=\frac{(1.055\times10^{-34})^2}{2\times9.109\times10^{-31}\times(10^{-10})^2}=6.1\times10^{-19}\U{J}=3.81\U{eV}.\]
+\ans{(a) $1/\sqrt a$. (b) $0.865$. (c) $\Delta x=a/\sqrt2$, $\Delta p=\hbar/a$, product $0.707\hbar$, which is allowed. (d) $3.81\U{eV}$.}
+\end{prob}
+\begin{prob}{Noise of a photoreceiver}
+\meta{chapter=quantum; topic=devices; difficulty=2}
+A photodiode with quantum efficiency $0.75$ receives $2.0\U{\mu W}$ at $1550\U{nm}$. The current flows through a load resistor of $50\U{\Omega}$ at $300\U{K}$. The bandwidth is $10\U{MHz}$. (a) Find the responsivity and the current. (b) Find the shot noise and the thermal noise, $i_{th}=\sqrt{4k_BT\,\Delta f/R}$. (c) Find the signal-to-noise power ratio in dB. (d) The load is changed to $5.0\U{k\Omega}$. What improves, and what can get worse?
+\sol
+\step[2]{Current.} \[\mathcal R=\eta\frac{\lambda(\text{nm})}{1240}=0.75\times1.25=0.938\U{A/W},\qquad I=0.938\times2.0=1.88\U{\mu A}.\]
+\step[3]{Noise.} \[i_{sh}=\sqrt{2eI\,\Delta f}=\sqrt{2\times1.602\times10^{-19}\times1.88\times10^{-6}\times10^7}=2.45\times10^{-9}\U{A},\] \[i_{th}=\sqrt{\frac{4\times1.381\times10^{-23}\times300\times10^7}{50}}=5.76\times10^{-8}\U{A}.\]
+\step[2]{Ratio.} \[\frac{I^2}{i_{sh}^2+i_{th}^2}=\frac{(1.88\times10^{-6})^2}{(5.76\times10^{-8})^2+(2.45\times10^{-9})^2}=1.06\times10^3,\] which is $30.2\U{dB}$. The thermal noise decides.
+\step[3]{Larger load.} The thermal noise current falls by $\sqrt{100}=10$ to $5.76\U{nA}$. The new ratio is $9.0\times10^4$, or $49.5\U{dB}$. But the time constant $RC$ is 100 times longer, so the receiver may become too slow. The voltage across the load is also larger.
+\ans{(a) $0.938\U{A/W}$ and $1.88\U{\mu A}$. (b) $2.45\U{nA}$ and $57.6\U{nA}$. (c) $30.2\U{dB}$. (d) $49.5\U{dB}$, but slower because of $RC$.}
+\end{prob}

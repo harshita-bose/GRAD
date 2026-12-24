@@ -1,0 +1,37 @@
+---
+import Art from '../components/Art.astro';
+import { ChapterBar, HomePanel } from '../components/HomePanel';
+import Base from '../layouts/Base.astro';
+import { chapters, problems, url } from '../lib/site';
+const chs = await chapters(), ps = await problems();
+---
+<Base title="Study for the MPSP selection test">
+  <h1 class="title">Prepare for the MPSP study-phase test</h1>
+  <p class="muted mt-1 mb-5">{chs.length} chapters, {ps.length} questions with full solutions, 5 demos and 2 mock tests.</p>
+  <HomePanel client:load base={url()} />
+  <h2 class="mt-8 mb-3 text-[19px]">Chapters, in the suggested order</h2>
+  <div class="cards">
+    {chs.map((c) => { const own = ps.filter((p) => p.data.chapter === c.id); return (
+      <section class="card ch-card" data-ch={c.id}>
+        <Art id={c.id} />
+        <div class="in">
+          <div class="flex items-baseline justify-between gap-3"><h2><a href={url(`learn/${c.id}/`)}>{c.data.title}</a></h2><span class="muted num whitespace-nowrap text-[13px]">{own.length} questions</span></div>
+          <ChapterBar client:visible name={c.data.title} ids={own.map((p) => p.id)} />
+          <ul class="t-list">{c.data.topics.map((t) => <li><a href={url(`practice/?topic=${c.id}/${t.id}`)}>{t.title}<span class="muted num">{own.filter((p) => p.data.topic === t.id).length}</span></a></li>)}</ul>
+          <div class="mt-auto flex gap-2"><a class="btn grow" href={url(`learn/${c.id}/`)}>Read theory</a><a class="btn grow" href={url(`practice/?ch=${c.id}`)}>Practise</a></div>
+        </div>
+      </section>); })}
+    <section class="card p-5">
+      <h2 class="mb-2 text-[17.5px]">About the test</h2>
+      <ul class="grid list-disc gap-2 pl-5">
+        <li>90 minutes in total.</li>
+        <li>Problem 1 is a set of multiple-choice questions, answered online.</li>
+        <li>Problems 2 to 13 are solved with pen and paper.</li>
+        <li>Most people do not finish. Choosing the order of problems is part of the skill.</li>
+        <li>Named topics: harmonic oscillators, simple lens design, charged particles in E and B fields, Fourier transforms.</li>
+      </ul>
+      <p class="mt-3">Always check the <a href="https://photonics.maxplanckschools.org/323130/Application-Study-Phase">official application page</a> for dates and rules.</p>
+      <a class="btn mt-4" href={url('mock/')}>Try a mock test</a>
+    </section>
+  </div>
+</Base>

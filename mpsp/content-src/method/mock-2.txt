@@ -1,0 +1,389 @@
+=== mock-2-q1
+I: The ray stands on the right and meets the matrix next to it first. Like getting dressed: the shirt that touches you goes on first.
+F: \binom{y_2}{\theta_2}=\mathbf P\,\mathbf L\binom{y_1}{\theta_1}
+P: $\mathbf L$ | lens, met first
+P: $\mathbf P$ | free space, met second
+U: Write the ray on the right.
+U: Put the first element next to it.
+W: Build it :: Ray, then lens to its left, then space to the left of that: $\mathbf P\,\mathbf L$.
+H: Product | Means
+T: $\mathbf P\mathbf L$ | lens first, then space
+T: $\mathbf L\mathbf P$ | space first, then lens
+R: Read the product from right to left.
+C: Matrices can't be swapped. The order matters.
+
+=== mock-2-q2
+I: The first polariser halves the light and sorts it. The second one cuts by the angle.
+F: I=\frac{I_0}2\cos^2\theta
+P: $\frac12$ | first polariser with unpolarised light
+P: $\theta$ | angle between the two axes, $60^\circ$
+U: Halve first.
+U: Then use Malus.
+W: Multiply :: $\cos^260^\circ=\frac14$, so $\frac12\times\frac14=\frac18$.
+H: After | Light
+T: First | $I_0/2$
+T: Second | $I_0/8$
+R: Unpolarised light always loses half at the start.
+C: Without the first $\frac12$ you get $I_0/4$, which is wrong.
+
+=== mock-2-q3
+I: Going from $f/4$ to $f/8$ makes the opening half as wide. A hole half as wide has only a quarter of the area.
+F: \text{light}\propto\frac1{N^2}
+P: $N$ | f-number
+P: light | per area on the sensor
+U: Divide the f-numbers.
+U: Square.
+W: Ratio :: $(4/8)^2=\frac14$.
+H: Setting | Light
+T: $f/4$ | 1
+T: $f/5.6$ | $\frac12$
+T: $f/8$ | $\frac14$
+R: One “stop” is a factor 2 in light.
+C: Half the diameter is not half the light.
+
+=== mock-2-q4
+I: Many different clocks get out of step faster than nearly equal ones.
+F: L_c\approx\frac{\lambda^2}{\Delta\lambda}
+P: $L_c$ | coherence length
+P: $\Delta\lambda$ | width of the spectrum
+U: $\Delta\lambda$ is below the line.
+U: Double it.
+W: Result :: Half the coherence length.
+H: Spectrum | Coherence length
+T: Narrow | long
+T: Twice as wide | half
+R: Lasers are narrow, so they keep in step for metres.
+C: No square here. It is half, not a quarter.
+
+=== mock-2-q5
+I: Shake a heavy box very fast. It hardly moves, and it is always going the wrong way.
+F: x\approx-\frac F{m\omega^2}
+P: minus | opposite to the push ⇄
+P: $\omega^2$ below the line | small motion for fast pushes
+U: Far above resonance the mass wins.
+U: The spring no longer matters.
+W: Read the formula :: Small and opposite.
+H: Push | Answer
+T: Very slow | $F_0/k$, in step
+T: At resonance | large, $90^\circ$ behind
+T: Very fast | small, opposite
+R: The three cases are: spring wins, friction wins, mass wins.
+C: Small does not mean in step.
+
+=== mock-2-q6
+I: A stronger magnet winds the corkscrew tighter in both directions.
+F: r=\frac{mv_\perp}{qB},\qquad \text{pitch}=v_\parallel\frac{2\pi m}{qB}
+P: $r$ | radius
+P: pitch | how far it moves on in one turn
+U: Find $B$ in both formulas.
+U: It is below the line in both.
+W: Double $B$ :: Both are halved.
+H: Quantity | With $2B$
+T: Radius | half
+T: Time for one turn | half
+T: Pitch | half
+R: One turn takes half the time, so it moves on only half as far.
+C: The pitch also contains $B$, through the period.
+
+=== mock-2-q7
+I: Nature fights the change. If you pull the loop out, the field holds it back.
+F: \mathcal E=-\frac{\dd\Phi}{\dd t}
+P: $\Phi$ | field through the loop. It falls while you pull
+P: minus | the current fights this loss
+U: Does the flux change? Yes.
+U: So there is a current, and the field pulls on it.
+W: Energy :: The current heats the copper. This energy must come from you, so you must pull.
+H: Question | Answer
+T: Current? | yes
+T: Force of the field | holds the loop back
+T: Your work becomes | heat
+R: Constant speed means total force zero, not no force.
+C: A constant field can still give a current, if the **area** in the field changes.
+
+=== mock-2-q8
+I: We look too rarely at a fast wave, so we see a slower one.
+F: f_{seen}=|f-f_s|
+P: $f$ | $20\U{kHz}$
+P: $f_s$ | $30\U{kHz}$, so the limit is $15\U{kHz}$
+U: Is $f$ above the limit? Yes.
+U: Take away the sampling rate.
+W: Subtract :: $|20-30|=10\U{kHz}$.
+H: Frequency | Value
+T: Limit | $15\U{kHz}$
+T: Seen | $10\U{kHz}$
+R: You would need more than $40\U{kHz}$.
+C: The limit itself ($15\U{kHz}$) is not what you see.
+
+=== mock-2-q9
+I: If one wall lets through 1 of 100, a second equal wall again lets through 1 of 100 of those.
+F: T\approx e^{-2\kappa a}
+P: $a$ | thickness
+P: $\kappa$ | how fast the wave fades
+U: Double $a$ in the exponent.
+U: That squares the number.
+W: Square :: $(10^{-2})^2=10^{-4}$.
+H: Thickness | $T$
+T: $a$ | $10^{-2}$
+T: $2a$ | $10^{-4}$
+R: Exponential means: add thickness, **multiply** the loss.
+C: It does not just halve.
+
+=== mock-2-q10
+I: Light pushes atoms up and pulls them down equally well. At best it ends in a draw.
+F: \gamma=\sigma(N_2-N_1)
+P: $N_2,\ N_1$ | atoms up and down
+P: $\gamma$ | gain. It needs $N_2>N_1$
+U: Strong light makes $N_2$ grow.
+U: At $N_2=N_1$ both directions cancel.
+W: The limit :: At the draw no more light is taken in. So $N_2$ never gets above $N_1$.
+H: Levels | Laser possible with steady light?
+T: Two | no
+T: Three | yes, hard
+T: Four | yes, easy
+R: You need an extra level to go around the draw.
+C: Stronger light does not help. It only brings you closer to the draw.
+
+=== mock-2-p2
+I: A telescope takes parallel light in and sends parallel light out, but steeper. So things look bigger.
+F: d=f_1+f_2,\qquad M=-\frac{f_1}{f_2}
+P: $f_1$ | front lens, $300\U{mm}$
+P: $f_2$ | eyepiece, $-50\U{mm}$
+P: $d$ | distance between them
+P: $M$ | how many times larger things look
+U: Both lenses must share one focus.
+U: Put in signs carefully.
+U: The beam gets narrower by the same factor $M$.
+W[3]: Distance :: Lens 1 collects light at $300\U{mm}$. Lens 2 must have its focus at the same point: $d=300-50=250\U{mm}$. Check: with this $d$, $1/f=(f_1+f_2-d)/f_1f_2=0$, so parallel light stays parallel.
+W[2]: Magnification :: $-300/(-50)=+6.0$. Plus means upright.
+W[3]: Moon and beam :: The Moon looks $6.0\times0.52^\circ=3.1^\circ$ wide. The beam shrinks to $60/6.0=10\U{mm}$. The eye opens only about $7\U{mm}$, so some light is lost.
+W[2]: Converging eyepiece :: $d=350\U{mm}$ and $M=-6.0$: longer and upside down, but you see a wider piece of sky.
+H: Eyepiece | Length and image
+T: $-50\U{mm}$ | $250\U{mm}$, upright
+T: $+50\U{mm}$ | $350\U{mm}$, inverted
+T: Moon looks | $3.1^\circ$ wide
+T: Beam at the exit | $10\U{mm}$
+R: The first type is Galileo's, the second is Kepler's.
+C: Keep the minus of $f_2$, both in $d$ and in $M$.
+
+=== mock-2-p3
+I: We use a camera: focus on a near person, check the picture size, change the opening, and see how small a point can get.
+F: \frac1{s'}=\frac1f-\frac1s,\qquad |m|=\frac{s'}s,\qquad \text{time}\propto N^2,\qquad r=1.22\,\lambda N
+P: $s'$ | lens to sensor
+P: $N$ | f-number
+P: $r$ | radius of the smallest spot
+U: Find $s'$ for far and near, and subtract.
+U: Compare the squares of the f-numbers.
+W[3]: Focus :: Far: $s'=50.0\U{mm}$. Near: $1/s'=1/50.0-1/2000=0.01950$, so $s'=51.28\U{mm}$. The lens moves $1.28\U{mm}$ away from the sensor.
+W[2]: Picture size :: $1800\times51.28/2000=46.2\U{mm}$.
+W[3]: Exposure :: Light falls to $(2/8)^2=1/16$. So 16 times longer: $16/800=1/50\U{s}$.
+W[2]: Smallest spot :: $1.22\times550\U{nm}\times8=5.4\U{\mu m}$.
+T: Lens moves | $1.28\U{mm}$ outwards
+T: Picture | $46.2\U{mm}$
+T: Exposure | $1/50\U{s}$
+T: Spot radius | $5.4\U{\mu m}$
+R: Closer object: the lens must move further from the sensor.
+C: The f-number counts squared for the exposure.
+
+=== mock-2-p4
+I: A glass plate with good mirrors on both sides. It lets only certain colours through, like a very fine comb.
+F: \Delta\nu_{FSR}=\frac c{2nL},\qquad \mathcal F=\frac{\pi\sqrt R}{1-R},\qquad T_{min}=\frac1{1+F}
+P: $\Delta\nu_{FSR}$ | distance between two teeth of the comb
+P: $\mathcal F$ | finesse, how sharp a tooth is
+P: $F=4R/(1-R)^2$ | tells how dark it is between the teeth
+U: Round trip = whole number of waves.
+U: Spacing divided by finesse = width.
+W[3]: Resonances :: $2nL=m\lambda=mc/\nu$, so $\nu_m=mc/2nL$. Spacing: $\frac{2.998\times10^8}{2\times1.50\times2.0\times10^{-3}}=50.0\U{GHz}$.
+W[3]: Finesse and width :: $\pi\times0.949/0.10=29.8$ and $50.0/29.8=1.68\U{GHz}$.
+W[2]: Between the peaks :: $F=3.6/0.01=360$, so $1/361=0.0028$.
+W[2]: Two lines :: $5.0\U{GHz}$ is three times a peak width, and less than the $50\U{GHz}$ spacing. So yes, you can tell them apart.
+T: Spacing | $50.0\U{GHz}$
+T: Finesse | $29.8$
+T: Width | $1.68\U{GHz}$
+T: Lowest transmission | $0.28\%$
+R: Lines are separated if they are further apart than one width, and closer than one spacing.
+C: Don't forget $n$. Light is slower in glass.
+
+=== mock-2-p5
+I: Light through a narrow slit spreads out. We add all the tiny waves and find the famous pattern with one wide bright band.
+F: I=I_0\left(\frac{\sin\beta}\beta\right)^2,\qquad \beta=\frac{\pi a\sin\theta}\lambda
+P: $a$ | slit width
+P: $\beta$ | half the phase difference between the two edges
+P: $I_0$ | brightness in the centre
+U: Add waves from all parts of the slit.
+U: Dark when $\beta=\pi$.
+U: On the screen multiply the angle by $f$.
+W[4]: Add up :: A part at $x$ has the phase $-kx\sin\theta$. $$E\propto\int_{-a/2}^{a/2}e^{-ikx\sin\theta}\,\dd x=a\,\frac{\sin\beta}\beta$$ Square it and you get $I$.
+W[2]: Width :: Dark at $\sin\theta=\pm\lambda/a$. Full width: $2\times0.500\times633\times10^{-9}/10^{-4}=6.33\U{mm}$.
+W[2]: Halfway to dark :: $\beta=\pi/2$, so $(2/\pi)^2=0.405$.
+W[2]: Half the slit :: Width doubles. The field in the centre is halved, so the peak falls to $\frac14$. The total power is halved. Check: $2\times\frac14=\frac12$.
+H: Quantity | Result
+T: Full width | $6.33\U{mm}$
+T: Halfway | $0.405\,I_0$
+T: Half slit: width | $\times2$
+T: Half slit: peak | $\times\frac14$
+T: Half slit: power | $\times\frac12$
+R: Width times height gives the power. Use this as a check.
+C: The peak falls to $\frac14$, not $\frac12$. Fields are squared.
+
+=== mock-2-p6
+I: Light comes out of a thin fibre and opens fast. A lens makes it wide and nearly parallel.
+F: z_R=\frac{\pi w_0^2}\lambda,\qquad \theta=\frac\lambda{\pi w_0},\qquad w=f\theta
+P: $w_0$ | waist at the fibre, $10\U{\mu m}$
+P: $\theta$ | half angle of the cone
+P: $w$ | beam radius at the lens
+U: Find the cone after the fibre.
+U: Follow it to the lens.
+U: Use the same formulas again with the new waist.
+W[3]: After the fibre :: $z_R=\pi\times10^{-10}/1.064\times10^{-6}=2.95\times10^{-4}\U{m}$. $\theta=1.064\times10^{-6}/(\pi\times10^{-5})=0.0339\U{rad}$.
+W[2]: At the lens :: $20\U{mm}$ is much more than $z_R$, so it is a simple cone: $20\times0.0339=0.677\U{mm}$.
+W[2]: New cone :: The waist is now $0.677\U{mm}$: $\theta'=\frac{1.064\times10^{-6}}{\pi\times6.77\times10^{-4}}=5.0\times10^{-4}\U{rad}$.
+W[3]: After 10 m :: New $z_R'=1.355\U{m}$. $w=0.677\sqrt{1+(10/1.355)^2}=5.0\U{mm}$.
+T: $z_R$ at the fibre | $0.295\U{mm}$
+T: Cone at the fibre | $34\U{mrad}$
+T: Radius at the lens | $0.677\U{mm}$
+T: New cone | $0.50\U{mrad}$
+T: After $10\U{m}$ | $5.0\U{mm}$
+R: 68 times wider beam, 68 times smaller cone.
+C: No beam is perfectly parallel. Even this one grows over 10 metres.
+
+=== mock-2-p7
+I: The proton flies → while $\mathbf E$ pushes it ↑ and $\mathbf B$ ⊙ pushes it ↓. If you ride along at the drift speed, you see only a simple circle.
+F: v_d=\frac EB,\qquad r=\frac{m(v_0-v_d)}{qB}
+P: $v_d$ | drift speed →
+P: $v_0$ | start speed →
+P: $u=v_0-v_d$ | speed on the circle, seen while riding along
+U: Split the velocity: drift + circle.
+U: The circle uses only $u$.
+U: Check with energy.
+W[3]: Drift :: Write $\mathbf v=\mathbf v_d+\mathbf u$. Choose $\mathbf v_d$ so that both pushes cancel: $E=v_dB$, so $v_d=2.0\times10^4/0.20=1.0\times10^5\U{m/s}$ →. What is left, $m\dot{\mathbf u}=q\mathbf u\times\mathbf B$, is a circle.
+W[1]: Straight line :: No circle means $u=0$: $v_0=1.0\times10^5\U{m/s}$.
+W[2]: Radius :: $u=3.0-1.0=2.0\times10^5\U{m/s}$. $r=\frac{1.673\times10^{-27}\times2.0\times10^5}{1.602\times10^{-19}\times0.20}=0.0104\U{m}$.
+W[2]: Lowest point :: At the start the push is ↓, so the circle lies below: $y=-2r=-2.09\U{cm}$. There $\mathbf u$ points ←, so the speed is $1.0-2.0=-1.0\times10^5\U{m/s}$.
+W[2]: Energy check :: Lost motion energy: $\frac m2(9.0-1.0)\times10^{10}=6.69\times10^{-17}\U{J}$. Work against $\mathbf E$: $qE\times2r=6.69\times10^{-17}\U{J}$. Equal.
+T: Drift | $1.0\times10^5\U{m/s}$ →
+T: Straight for $v_0$ | $1.0\times10^5\U{m/s}$
+T: Radius | $1.04\U{cm}$
+T: Lowest $y$ | $-2.09\U{cm}$
+T: Speed there | $1.0\times10^5\U{m/s}$ ←
+R: Only $\mathbf E$ changes the energy. $\mathbf B$ never does.
+C: Use $u$ for the radius, not $v_0$.
+
+=== mock-2-p8
+I: A long coil with current is a magnet that stores energy. When the current stops, the falling field makes a voltage in a second coil.
+F: B=\mu_0nI,\qquad L=\frac{\mu_0N^2A}l,\qquad U=\tfrac12LI^2,\qquad |\mathcal E|=N_2\frac{BA}{\Delta t}
+P: $n$ | turns per metre, 2000
+P: $L$ | inductance
+P: $U$ | stored energy
+P: $N_2$ | turns of the small coil, 50
+U: Ampère's law for the field.
+U: Flux through all turns for $L$.
+U: Change of flux per time for the voltage.
+W[3]: Field :: Draw a rectangle with one side inside. It catches $ns$ turns: $Bs=\mu_0nsI$. So $B=4\pi\times10^{-7}\times2000\times3.0=7.54\times10^{-3}\U{T}$.
+W[2]: Inductance :: $A=\pi\times0.020^2=1.257\times10^{-3}\U{m^2}$. $L=\frac{4\pi\times10^{-7}\times10^6\times1.257\times10^{-3}}{0.50}=3.16\times10^{-3}\U{H}$.
+W[3]: Energy, two ways :: $\frac12\times3.16\times10^{-3}\times9.0=0.0142\U{J}$. From the field: $\frac{B^2}{2\mu_0}\times$ volume $=22.6\times1.257\times10^{-3}\times0.50=0.0142\U{J}$. The same.
+W[2]: Voltage :: $50\times7.54\times10^{-3}\times1.257\times10^{-3}/0.010=0.0474\U{V}$.
+T: Field | $7.54\U{mT}$
+T: Inductance | $3.16\U{mH}$
+T: Energy | $14.2\U{mJ}$
+T: Voltage | $47.4\U{mV}$
+R: Stop the current faster and the voltage gets larger. This is how spark plugs work.
+C: For the outer coil use the area of the **solenoid**. There is no field outside.
+
+=== mock-2-p9
+I: A rectifier flips the lower half waves up, so the voltage is all humps ⌒⌒⌒. A filter smooths the humps to almost a flat line.
+F: \bar x=\frac{2V_0}\pi,\qquad |a_1|=\frac{4V_0}{3\pi},\qquad |H|=\frac1{\sqrt{1+(\omega RC)^2}}
+P: $\bar x$ | average value
+P: $a_1$ | first ripple, at $100\U{Hz}$
+P: $|H|$ | how much the filter lets through
+U: Find the new period. It is half of the old one.
+U: Average and first cosine term.
+U: Multiply the ripple by the filter gain.
+W[2]: Frequencies :: The humps repeat after half a period, so $100\U{Hz}$. The signal is even, so only cosines: $0$, $100$, $200\U{Hz}$, …
+W[2]: Average :: The area of one hump is 2, spread over $\pi$: $2\times10/\pi=6.37\U{V}$.
+W[4]: First ripple :: Use $2\sin\phi\cos2\phi=\sin3\phi-\sin\phi$: $$a_1=\frac{V_0}\pi\int_0^\pi(\sin3\phi-\sin\phi)\,\dd\phi=\frac{V_0}\pi\left(\frac23-2\right)=-\frac{4V_0}{3\pi}$$ The size is $4.24\U{V}$.
+W[2]: Filter :: $\omega RC=2\pi\times100\times0.10=62.8$, so the gain is $0.0159$. Ripple after the filter: $4.24\times0.0159=0.0675\U{V}$. The average passes unchanged.
+T: Lowest ripple frequency | $100\U{Hz}$
+T: Average | $6.37\U{V}$
+T: Ripple before | $4.24\U{V}$
+T: Ripple after | $67.5\U{mV}$, about $1\%$
+R: This is what the capacitor in every power supply does.
+C: The ripple is at $100\U{Hz}$, not at $50\U{Hz}$.
+
+=== mock-2-p10
+I: Light is trapped between mirrors and slowly leaks out, like a bell that rings down. The longer it rings, the sharper its tone.
+F: \Delta\omega=\frac1\tau,\qquad \Delta\nu=\frac1{2\pi\tau},\qquad Q=\omega_0\tau
+P: $\tau$ | time in which the energy falls to $1/e$
+P: $\Delta\nu$ | line width in Hz
+P: $Q$ | quality factor
+U: Transform the dying wave.
+U: Find where $|E|^2$ is half.
+U: Put in numbers.
+W[3]: Transform :: $$E(\omega)=E_0\int_0^\infty e^{-t/2\tau-i(\omega-\omega_0)t}\,\dd t=\frac{E_0}{\frac1{2\tau}+i(\omega-\omega_0)}$$
+W[3]: Width :: $|E|^2=\frac{E_0^2}{(1/2\tau)^2+(\omega-\omega_0)^2}$. It is half when $\omega-\omega_0=\pm1/2\tau$. From $-$ to $+$: $1/\tau$.
+W[2]: Numbers :: $\Delta\nu=1/(2\pi\times33\times10^{-9})=4.82\U{MHz}$. In wavelength: $\lambda^2\Delta\nu/c=3.86\times10^{-14}\U{m}=0.0386\U{pm}$.
+W[2]: Quality :: $\omega_0=2\pi c/\lambda=1.215\times10^{15}$, so $Q=4.0\times10^7$. The light swings $Q/2\pi$ times before the energy falls to $1/e$. Also $Q=\nu_0/\Delta\nu$.
+T: Line width | $4.82\U{MHz}$
+T: In wavelength | $0.0386\U{pm}$
+T: $Q$ | $4.0\times10^7$
+R: Rings long, sharp tone.
+C: The **field** has $1/2\tau$, the **energy** has $1/\tau$.
+
+=== mock-2-p11
+I: Two masses hang in a chain from one wall. They can move together → → or against each other → ←.
+F: \lambda^2-3\lambda+1=0,\qquad \lambda=\frac{m\omega^2}k
+P: $\lambda$ | frequency squared, in units of $k/m$
+P: $a_2/a_1$ | how much the free mass moves compared with the first
+U: Newton for each mass.
+U: Determinant = 0.
+U: Put each $\lambda$ back for the shape.
+W[2]: Newton :: The first mass feels two springs, the second only one: $m\ddot x_1=-kx_1+k(x_2-x_1)$ and $m\ddot x_2=-k(x_2-x_1)$.
+W[2]: Matrix :: $$\begin{pmatrix}2-\lambda&-1\\-1&1-\lambda\end{pmatrix}\begin{pmatrix}a_1\\a_2\end{pmatrix}=0$$
+W[3]: Frequencies :: $(2-\lambda)(1-\lambda)-1=0$ gives $\lambda=\frac{3\pm\sqrt5}2=0.382$ and $2.618$. With $k/m=100$: $\omega=6.18$ and $16.2\U{s^{-1}}$.
+W[3]: Shapes :: The first line says $a_2/a_1=2-\lambda$. Slow: $+1.618$, together → →, the free one moves more. Fast: $-0.618$, against each other → ←.
+H: Mode | Frequency and shape
+T: Slow | $6.18\U{s^{-1}}$, $+1.618$
+T: Fast | $16.2\U{s^{-1}}$, $-0.618$
+R: Check: the two $\lambda$ add up to 3 (trace) and multiply to 1 (determinant).
+C: The last mass has only **one** spring, so it is $1-\lambda$ and not $2-\lambda$.
+
+=== mock-2-p12
+I: The chance to find the particle is highest in the middle and falls off on both sides like a tent ∧ with long tails.
+F: \int|\psi|^2\,\dd x=1,\qquad \Delta x\,\Delta p\ge\frac\hbar2
+P: $A$ | height, fixed by “total chance 1”
+P: $a$ | how wide the tent is
+P: $\Delta x,\ \Delta p$ | spread of place and momentum
+U: Do the right half and double it.
+U: Use $\int_0^\infty x^2e^{-bx}\,\dd x=2/b^3$.
+U: Kinetic energy is $\langle p^2\rangle/2m$.
+W[2]: Height :: $A^2\times2\int_0^\infty e^{-2x/a}\,\dd x=A^2a=1$, so $A=1/\sqrt a$.
+W[2]: Chance for $|x|<a$ :: $\frac2a\int_0^ae^{-2x/a}\,\dd x=1-e^{-2}=0.865$.
+W[4]: Spreads :: Both averages are 0 by symmetry. $\langle x^2\rangle=\frac2a\times\frac2{(2/a)^3}=\frac{a^2}2$. The slope is $|\psi|/a$, so $\langle p^2\rangle=\hbar^2/a^2$. The product is $\frac a{\sqrt2}\times\frac\hbar a=0.707\hbar$. That is above $0.5\hbar$, so it is allowed.
+W[2]: Energy :: $\frac{\hbar^2}{2ma^2}=\frac{(1.055\times10^{-34})^2}{2\times9.109\times10^{-31}\times10^{-20}}=6.1\times10^{-19}\U{J}=3.81\U{eV}$.
+T: $A$ | $1/\sqrt a$
+T: Chance for $|x|<a$ | $0.865$
+T: $\Delta x\,\Delta p$ | $0.707\hbar$
+T: Kinetic energy | $3.81\U{eV}$
+R: Squeeze the tent to half the width and the energy is 4 times larger.
+C: Square $\psi$ first. The exponent becomes $-2|x|/a$.
+
+=== mock-2-p13
+I: Light makes a small current. Two kinds of noise disturb it: the drumming of single electrons, and the jitter of the warm resistor. We see which one is worse.
+F: \mathcal R=\eta\frac{\lambda(\mathrm{nm})}{1240},\qquad i_{sh}=\sqrt{2eI\,\Delta f},\qquad i_{th}=\sqrt{\frac{4k_BT\,\Delta f}R}
+P: $\mathcal R$ | ampere per watt
+P: $i_{sh}$ | shot noise, from single electrons
+P: $i_{th}$ | thermal noise, from the warm resistor
+P: $\Delta f$ | bandwidth
+U: Light → current.
+U: Find both noises.
+U: Compare the squares (powers).
+W[2]: Current :: $\mathcal R=0.75\times1550/1240=0.938\U{A/W}$, so $I=0.938\times2.0=1.88\U{\mu A}$.
+W[3]: Both noises :: $i_{sh}=\sqrt{2\times1.602\times10^{-19}\times1.88\times10^{-6}\times10^7}=2.45\U{nA}$. $i_{th}=\sqrt{4\times1.381\times10^{-23}\times300\times10^7/50}=57.6\U{nA}$.
+W[2]: Signal to noise :: $\frac{I^2}{i_{sh}^2+i_{th}^2}=1.06\times10^3$, which is $30.2\U{dB}$. The warm resistor is the problem.
+W[3]: Larger resistor :: 100 times larger $R$ makes $i_{th}$ 10 times smaller: $5.76\U{nA}$. The ratio rises to $9.0\times10^4$, or $49.5\U{dB}$. But $RC$ is 100 times longer, so the receiver may get too slow.
+H: Load | Signal to noise
+T: $50\U{\Omega}$ | $30.2\U{dB}$
+T: $5.0\U{k\Omega}$ | $49.5\U{dB}$, but slower
+T: Current | $1.88\U{\mu A}$
+T: Shot and thermal noise | $2.45\U{nA}$ and $57.6\U{nA}$
+R: Clean or fast: you have to choose. An op-amp circuit helps to get both.
+C: Add noise **powers** (squares), not the currents.

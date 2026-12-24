@@ -1,0 +1,305 @@
+## motion
+--- Which way is a charge pushed?
+I: An electron between two charged plates is like a ball that rolls off a table. It keeps going forward and falls to one side.
+S: An electric field always pushes a charge, a magnetic field pushes only a **moving** charge, and it pushes sideways.
+F: \mathbf F=q\,(\mathbf E+\mathbf v\times\mathbf B)
+G: em-fig-1
+P: $\mathbf F$ | force: the push on the particle
+P: $q$ | its charge. Plus for a proton, minus for an electron
+P: $\mathbf E$ | electric field. It points from the + plate to the − plate
+P: $\mathbf v$ | velocity of the particle
+P: $\mathbf B$ | magnetic field. ⊗ is into the page, ⊙ is out of the page
+R: Right hand: first finger along $\mathbf v$, middle finger along $\mathbf B$, thumb shows $\mathbf F$ for a **plus** charge. For an electron turn the result around.
+E: A proton moves → and $\mathbf B$ is ⊗. Which way is it pushed?
+W: Is there a magnetic push at all? :: It needs motion across the field. The proton moves → and the field is ⊗, so yes.
+W: Use the right hand :: First finger →, middle finger into the page. The thumb points ↑.
+W: Check the sign :: A proton is plus, so we keep the direction.
+A: \text{Force points up }\uparrow
+T: Electron instead of proton | ↓. The minus sign turns it around
+T: Field reversed to ⊙ | ↓
+T: Particle at rest | No magnetic force at all
+T: It moves along $\mathbf B$ | No force. There is no motion across the field
+T: Electric field ↓ instead of $\mathbf B$ | Proton ↓, electron ↑, also when at rest
+C: Using the hand rule for an electric field. For $\mathbf E$ a proton just goes **along** the field.
+Q: An electron moves → and $\mathbf B$ is ⊙. Which way is it pushed?
+N: Find it for a proton first (↓), then turn it around.
+K: ↑
+
+--- Speed from a voltage, and the path between plates
+I: A ball that rolls down a higher hill is faster at the bottom. For a charge, voltage is the height of the hill.
+S: The voltage gives the speed, then the plates bend the path like gravity bends a thrown ball.
+F: \tfrac12mv^2=qV,\qquad y=\frac12\,\frac{qE}m\left(\frac Lv\right)^2
+P: $V$ | accelerating voltage
+P: $v$ | speed after it
+P: $E$ | field between the plates: plate voltage divided by gap
+P: $L$ | length of the plates
+P: $y$ | how far the particle moves sideways between the plates
+E: An electron is accelerated by $100\U{V}$. How fast is it?
+W: Energy balance :: All the electric energy turns into motion. $\frac12mv^2=eV$.
+W: Get v alone :: $v=\sqrt{2eV/m}$.
+W: Put in :: $$v=\sqrt{\frac{2\times1.602\times10^{-19}\times100}{9.109\times10^{-31}}}$$
+A: v=5.9\times10^6\U{m/s}
+T: $4$ times the voltage | Twice the speed, because of the root
+T: Proton instead of electron | $43$ times slower. It is 1836 times heavier
+T: Faster electron between the plates | Bends less. It has less time
+T: After the plates | Straight line ↗. No force, no bending
+C: Continuing the curve after the plates. There the path is straight.
+Q: The voltage is made 9 times larger. How does the speed change?
+N: Take the root of 9.
+K: $3$ times faster.
+
+--- Going in circles in a magnetic field
+I: Swing a ball on a string. The string always pulls to the middle, so the ball goes round and never gets faster.
+S: The magnetic force always pulls sideways, so a charge runs in a circle at constant speed.
+F: r=\frac{mv}{qB},\qquad T=\frac{2\pi m}{qB}
+P: $r$ | radius of the circle
+P: $T$ | time for one round
+P: $m,\ v,\ q$ | mass, speed and size of the charge
+P: $B$ | magnetic field strength in tesla
+R: The magnetic force does no work. The speed and the energy never change.
+R: If the charge also moves along $\mathbf B$, the path is a helix (like a spring). Only the part of $\mathbf v$ **across** $\mathbf B$ goes into $r$. One turn moves it forward by $v_\parallel T$, the pitch.
+E: A proton moves at $2.0\times10^6\U{m/s}$ across $B=0.50\U{T}$. How big is the circle?
+W: What holds it on the circle? :: The magnetic force. $qvB=mv^2/r$. One $v$ cancels, and we get $r$.
+W: Put in the numbers :: $$r=\frac{1.673\times10^{-27}\times2.0\times10^6}{1.602\times10^{-19}\times0.50}$$
+A: r=0.042\U{m}=4.2\U{cm}
+T: Double the speed | Circle twice as big. The time for one round stays the **same**
+T: Double the field | Half the radius and half the time
+T: Electron at the same speed | 1836 times smaller, and it turns the other way
+T: Field switched off | It flies straight on →
+C: Forgetting $2\pi$. $qB/m$ is $\omega$ in rad/s. Divide by $2\pi$ for Hz.
+Q: Two protons, one twice as fast, start together. Which one finishes the circle first?
+N: Is $v$ in the formula for $T$?
+K: Both at the same time.
+
+--- Crossed fields: the straight path and the drift
+I: Two friends pull you with equal force to the left and to the right. You walk straight on.
+S: Electric and magnetic pushes can cancel, and only one speed goes straight through.
+F: v=\frac EB
+P: $E$ | electric field, for example ↓
+P: $B$ | magnetic field at right angles to it, for example ⊗
+P: $v$ | the one speed where both forces are equal
+R: A charge that starts at rest moves in arches (a cycloid) and drifts sideways with the same speed $E/B$, at right angles to both fields.
+E: $E=3.0\times10^4\U{V/m}$ and $B=0.15\U{T}$. Which particles go straight?
+W: Set the forces equal :: Straight means no total force. $qE=qvB$.
+W: Cancel q :: The charge drops out, so $v=E/B$.
+W: Put in :: $3.0\times10^4/0.15$.
+A: v=2.0\times10^5\U{m/s}
+T: Particle is faster | Magnetic push wins, it bends that way
+T: Particle is slower | Electric push wins
+T: Double the charge | Still straight. Both forces double
+T: Electron instead of proton | Still straight. Both forces turn around
+T: Second magnet behind it | Radius $r=mv/qB'$ now sorts by mass: a mass spectrometer
+C: Thinking a charge at rest drifts along $\mathbf E$. It drifts at $90^\circ$ to both fields.
+Q: You double $E$ and $B$. Which speed goes straight now?
+N: Look at the fraction.
+K: The same speed.
+
+--- Current in a metal and the Hall effect
+I: Walk through a crowded market. You want to go fast, but you bump into people all the time, so you move at a slow steady speed.
+S: Electrons in a metal keep bumping, so a steady field gives a steady drift, and that is Ohm's law.
+F: \sigma=\frac{ne^2\tau}m,\qquad V_H=\frac{IB}{net}
+P: $n$ | number of electrons per cubic metre
+P: $\tau$ | average time between two bumps
+P: $\sigma$ | conductivity: how well the metal conducts
+P: $V_H$ | Hall voltage: appears across the strip when $\mathbf B$ pushes the carriers to one edge
+P: $t$ | thickness of the strip
+E: $I=10\U{mA}$, $B=0.50\U{T}$, $n=10^{22}\U{m^{-3}}$, $t=0.10\U{mm}$. Find $V_H$.
+W: Why is there a voltage? :: $\mathbf B$ pushes carriers to one edge until the electric push of the collected charge stops them.
+W: Put in :: $$V_H=\frac{0.010\times0.50}{10^{22}\times1.602\times10^{-19}\times10^{-4}}$$
+A: V_H=0.031\U{V}
+T: Double $B$ | Double $V_H$
+T: More carriers | Smaller voltage. That is why metals show a tiny Hall effect
+T: Plus carriers (holes) | The sign of $V_H$ flips. So it tells you the type
+T: Turn off $B$ | $V_H=0$
+C: Using the width of the strip. It cancels. Only the **thickness** stays.
+Q: Two samples are equal but one has a larger $V_H$. Which one has more carriers?
+N: $n$ is under the line.
+K: The one with the smaller $V_H$.
+
+## statics
+--- Gauss's law: counting field lines
+I: Put a net bag around a lamp. All its light goes through the bag, no matter how big the bag is.
+S: The field through a closed surface only depends on the charge inside.
+F: E\times\text{area}=\frac{Q_{in}}{\varepsilon_0}
+P: $E$ | electric field on the surface
+P: area | the part of the closed surface that the field goes through
+P: $Q_{in}$ | charge **inside** the surface
+P: $\varepsilon_0$ | constant, $8.854\times10^{-12}\U{F/m}$
+R: Pick a surface that fits the shape: a ball for a ball, a tube for a wire, a flat box for a plate.
+R: Results: point $\frac Q{4\pi\varepsilon_0r^2}$, wire $\frac\lambda{2\pi\varepsilon_0r}$, plate $\frac\sigma{2\varepsilon_0}$.
+E: A ball of radius $R$ has the charge $Q$ spread evenly. What is the field at $r=R/2$?
+W: Choose the surface :: A ball with radius $R/2$. The field is the same all over it.
+W: Charge inside :: Charge goes with volume. Half the radius means $\frac18$ of the volume, so $Q/8$.
+W: Solve for E :: The area is $4\pi(R/2)^2=\pi R^2$. So $E=\frac{Q/8}{\varepsilon_0\pi R^2}$.
+A: E=\frac Q{8\pi\varepsilon_0R^2}
+T: At the surface | Twice as much: $\frac Q{4\pi\varepsilon_0R^2}$. This is the largest value
+T: In the centre | Zero. Pushes from all sides cancel
+T: Outside | As if all the charge sat in the centre
+T: A hollow metal ball | Zero field inside
+C: Using the full $Q$ for a point inside. Only the charge inside **your** surface counts.
+Q: You go twice as far from a point charge. What happens to $E$?
+N: $r$ is squared under the line.
+K: It falls to one quarter.
+
+--- Capacitors
+I: A capacitor is a tank for charge. A wide tank holds more at the same pressure. Here the pressure is the voltage.
+S: Two plates hold opposite charges, and the field between them stores energy.
+F: C=\frac{\varepsilon_0\varepsilon_rA}d,\qquad Q=CV,\qquad U=\tfrac12CV^2
+P: $C$ | capacitance: charge stored per volt
+P: $A$ | area of one plate
+P: $d$ | gap between the plates
+P: $\varepsilon_r$ | how much a material in the gap helps (1 for air)
+P: $U$ | stored energy
+E: A capacitor is charged and then **disconnected**. The gap is doubled. What happens to the voltage?
+W: What can't change? :: Disconnected means the charge has nowhere to go. $Q$ stays.
+W: New capacitance :: $d$ doubles, so $C$ is halved.
+W: Voltage :: $V=Q/C$, and $C$ is half.
+A: V\ \text{doubles}
+T: Same, but the battery stays connected | $V$ stays, $Q$ is halved
+T: Energy when disconnected | Doubles. You did the work by pulling the plates apart
+T: Slide in glass, disconnected | $V$ and energy fall by $\varepsilon_r$
+T: Slide in glass, connected | $Q$ and energy grow by $\varepsilon_r$
+C: Using $\frac12CV^2$ with the old voltage after disconnecting. Use $U=Q^2/2C$ then.
+Q: You double the plate area. What happens to $C$?
+N: $A$ is on top.
+K: It doubles.
+
+--- Magnetic fields of currents
+I: Water swirls around a drain. A magnetic field swirls around a wire in the same way.
+S: A current makes a magnetic field that runs in circles around the wire.
+F: B=\frac{\mu_0I}{2\pi r},\qquad B_{coil}=\mu_0nI
+P: $I$ | current
+P: $r$ | distance from the wire
+P: $\mu_0$ | constant, $4\pi\times10^{-7}\U{H/m}$
+P: $n$ | turns per metre of a long coil
+R: Right thumb along the current, the fingers show the field ↻.
+R: These come from Ampère's law: $B\times$ (length of the circle) $=\mu_0\times$ (current inside).
+E: A wire carries $10\U{A}$ ↑. What is the field $5.0\U{cm}$ to its right?
+W: Size :: $$B=\frac{4\pi\times10^{-7}\times10}{2\pi\times0.050}=4.0\times10^{-5}\U{T}$$
+W: Direction :: Right thumb ↑. On the right side the fingers go into the page.
+A: B=40\U{\mu T}\ \otimes
+T: Twice as far away | Half the field
+T: Current reversed ↓ | Field on the right is now ⊙
+T: Only half of the wire (it ends beside you) | Half the field
+T: Two wires, currents in the same direction | They attract →←. Opposite currents repel ←→
+C: Using $r^2$. For a long wire it is just $r$. A point charge has $r^2$.
+Q: The current is doubled and the distance is doubled. What happens to $B$?
+N: One is on top, one is below.
+K: Nothing.
+
+## induction
+--- Faraday and Lenz: nature hates change
+I: Try to change the mind of a stubborn person. Whatever you push, they push back.
+S: When the magnetic flux through a loop changes, a current starts that fights the change.
+F: \mathcal E=-\frac{\dd\Phi}{\dd t},\qquad \Phi=BA\cos\theta
+P: $\Phi$ | magnetic flux: how much field goes through the loop
+P: $\mathcal E$ | voltage that appears in the loop
+P: $A$ | area of the loop
+P: $\theta$ | angle between the field and the normal of the loop
+P: minus sign | Lenz's rule: the current fights the change
+R: Rod of length $l$ on rails: $\mathcal E=Blv$. Turning coil: peak $NBA\omega$.
+R: Coil: $V=L\frac{\dd I}{\dd t}$ and energy $\frac12LI^2$.
+E: The field ⊗ through a loop grows. Which way does the current flow?
+W: What changes? :: More field into the page ⊗.
+W: What would fight it? :: The current must make field out of the page ⊙ inside the loop.
+W: Right hand :: Thumb towards you. The fingers turn ↺.
+A: \text{counter-clockwise }\circlearrowleft
+T: The field ⊗ gets weaker | ↻. Now the current tries to keep it
+T: The field is strong but constant | No current. Only **change** counts
+T: The loop moves completely inside a uniform field | No current. The flux stays the same
+T: Cut the loop open | A voltage, but no current and no braking
+C: Thinking the current fights the **field**. It fights the **change**.
+Q: A magnet rests inside a coil. Is there a current?
+N: Does the flux change?
+K: No.
+
+--- The sliding rod: a magnetic brake
+I: Run through deep water. The faster you run, the harder it holds you back.
+S: A moving rod makes a current, and the field pushes on this current to stop the rod.
+F: \mathcal E=Blv,\qquad F=\frac{B^2l^2v}R,\qquad \tau=\frac{mR}{B^2l^2}
+P: $l$ | length of the rod
+P: $v$ | speed
+P: $R$ | resistance of the circuit
+P: $F$ | braking force
+P: $\tau$ | time in which the speed falls to $37\%$
+E: $B=0.50\U{T}$, $l=0.40\U{m}$, $R=0.50\U{\Omega}$, $v=4.0\U{m/s}$. How hard does it brake?
+W: Voltage :: The rod sweeps over field. $0.50\times0.40\times4.0=0.80\U{V}$.
+W: Current :: $0.80/0.50=1.6\U{A}$.
+W: Force on the current :: $F=BIl=0.50\times1.6\times0.40$.
+A: F=0.32\U{N}\ \text{against the motion}
+T: Half the speed | Half the force. So it stops more and more gently
+T: Double $B$ | $4$ times the force
+T: $R\to\infty$ (open circuit) | No current, no brake
+T: Where does the energy go? | Into heat in $R$, all of it
+C: Expecting an even slowing-down. The force shrinks with the speed, so $v=v_0e^{-t/\tau}$.
+Q: You triple the speed. What happens to the braking force?
+N: $v$ is on top, without a square.
+K: It triples.
+
+## maxwell
+--- Four equations that make light
+I: Two dancers keep each other moving. When one turns, the other must turn too.
+S: A changing electric field makes a magnetic field, which makes an electric field again, and so light runs on by itself.
+F: c=\frac1{\sqrt{\mu_0\varepsilon_0}},\qquad v=\frac cn
+P: $\varepsilon_0$ | how easily empty space holds an electric field
+P: $\mu_0$ | the same for a magnetic field
+P: $c$ | speed of light
+P: $n$ | refractive index of a material
+R: In words: (1) electric lines start and end on charges. (2) Magnetic lines never end. (3) A changing $\mathbf B$ makes $\mathbf E$. (4) A current **or a changing $\mathbf E$** makes $\mathbf B$.
+R: Take the curl of (3) and put in (4). You get the wave equation $\nabla^2\mathbf E=\mu_0\varepsilon_0\ddot{\mathbf E}$.
+E: Find the speed of the wave from the two constants.
+W: Compare with any wave :: In a wave equation the number in front of $\ddot{\mathbf E}$ is $1/v^2$. So $1/v^2=\mu_0\varepsilon_0$.
+W: Put in :: $\mu_0\varepsilon_0=1.257\times10^{-6}\times8.854\times10^{-12}=1.113\times10^{-17}$.
+W: Turn over and take the root :: $c=1/\sqrt{1.113\times10^{-17}}$.
+A: c=3.00\times10^8\U{m/s}
+T: In glass ($n=1.5$) | $2.0\times10^8\U{m/s}$
+T: Drop the “changing $\mathbf E$” part | No wave, no light
+T: Double the frequency | Same speed in empty space
+C: Leaving out the changing electric field in the fourth equation. It was Maxwell's big idea.
+Q: How fast is light in a material with $n=2$?
+N: Divide $c$ by 2.
+K: $1.5\times10^8\U{m/s}$.
+
+--- Inside a light wave: fields and brightness
+I: Surfers on one wave: one goes up and down, one goes left and right, and both move to the beach.
+S: In light, $\mathbf E$ and $\mathbf B$ shake at right angles to each other and to the direction of travel.
+F: B_0=\frac{E_0}c,\qquad I=\tfrac12c\,\varepsilon_0E_0^2
+P: $E_0,\ B_0$ | largest electric and magnetic field
+P: $I$ | intensity: power per area
+P: $\tfrac12$ | from the average of $\cos^2$ over time
+R: Direction of travel is $\mathbf E\times\mathbf B$. If $\mathbf E$ is ↑ and $\mathbf B$ is ⊗, the light goes ←.
+R: Light pushes: pressure $I/c$ if absorbed, $2I/c$ if reflected.
+E: A light wave has $E_0=100\U{V/m}$. How bright is it?
+W: Square the field :: Brightness goes with the square. $100^2=10^4$.
+W: Multiply :: $\frac12\times3\times10^8\times8.854\times10^{-12}\times10^4$.
+A: I=13.3\U{W/m^2}
+T: Double $E_0$ | $4$ times brighter
+T: Zero field | No light, no push
+T: Mirror instead of a black surface | Twice the push. The light turns around
+T: Reverse $\mathbf B$ only | The light runs the other way
+C: Leaving out the $\frac12$.
+Q: The brightness is made 9 times larger. How does $E_0$ change?
+N: Take the root.
+K: $3$ times larger.
+
+--- Light at a surface, in a metal and in a plasma
+I: Knock on a door: some sound goes through, some comes back. Light at a window does the same.
+S: At every surface part of the light comes back. In a metal the rest dies out within a thin skin.
+F: r=\frac{n_1-n_2}{n_1+n_2},\qquad R=r^2,\qquad \delta=\sqrt{\frac2{\omega\mu_0\sigma}}
+P: $r$ | reflected field divided by the incoming field. Minus means a $\pi$ flip
+P: $R$ | reflected part of the power
+P: $\delta$ | skin depth: where the field has fallen to $37\%$
+P: $\sigma$ | conductivity of the metal
+R: Plasma: $n=\sqrt{1-\omega_p^2/\omega^2}$. Below the plasma frequency $\omega_p$ the wave can't get in and is reflected.
+E: How much light does glass ($n=1.5$) reflect when it is hit straight on from air?
+W: Field :: $r=(1-1.5)/(1+1.5)=-0.2$. Minus: it flips.
+W: Power :: Square it.
+A: R=0.04=4\%
+T: From glass to air | Also $4\%$, but no flip
+T: Diamond ($n=2.4$) | $17\%$. That is why it sparkles
+T: Metal at $100$ times the frequency | Skin $10$ times thinner
+T: Radio below $\omega_p$ | Reflected by the ionosphere. It can travel around the Earth
+C: Writing $T=t^2$ for the transmitted power. You need $T=\frac{n_2}{n_1}t^2$, or simply $1-R$.
+Q: A surface reflects $4\%$. How much goes through if nothing is absorbed?
+N: The two parts add up to all of it.
+K: $96\%$.

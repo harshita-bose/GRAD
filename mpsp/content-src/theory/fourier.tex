@@ -1,0 +1,168 @@
+\topic{the-idea}
+\subsection{Which tool do I need?}
+\begin{itemize}
+\item The signal repeats for ever with the period $T$: use the \textbf{series}. The spectrum has lines at $n\omega_0=2\pi n/T$.
+\item The signal is a single pulse: use the \textbf{transform}. The spectrum is a smooth curve.
+\item A pulse that repeats: both. The lines of the series have the height of the smooth curve of one pulse, $c_n=X(n\omega_0)/T$.
+\end{itemize}
+
+\topic{series}
+\subsection{Why the coefficient formulas work}
+Sines and cosines of different whole-number frequencies are orthogonal. This means that the integral of their product over one period is zero:
+\[\int_0^T\cos n\omega_0t\cos m\omega_0t\,\dd t=\begin{cases}T/2&n=m\\0&n\ne m\end{cases}\qquad(n,m\ge1).\]
+You see it with $\cos a\cos b=\frac12[\cos(a-b)+\cos(a+b)]$: both parts go through whole periods and average to zero, except when $a=b$. Now multiply the series by $\cos m\omega_0t$ and integrate. Only one term stays: $\int_Tx\cos m\omega_0t\,\dd t=a_mT/2$. This is the formula for $a_m$.
+
+\subsection{Complex form}
+With Euler’s formula the series is shorter:
+\[x(t)=\sum_{n=-\infty}^\infty c_ne^{in\omega_0t},\qquad c_n=\frac1T\int_Tx(t)e^{-in\omega_0t}\dd t .\]
+The two forms are connected by $c_0=a_0/2$ and $c_{\pm n}=\frac12(a_n\mp ib_n)$. For a real signal $c_{-n}=c_n^*$. The amplitude of the wave with number $n$ is $2|c_n|$.
+
+\subsection{Worked example: square wave}
+Let $x=+1$ for $0<t<T/2$ and $x=-1$ for $T/2<t<T$. The function is odd, so all $a_n=0$. Both halves give the same part of the integral:
+\[b_n=\frac4T\int_0^{T/2}\sin n\omega_0t\,\dd t=\frac4{Tn\omega_0}\left[1-\cos\frac{n\omega_0T}2\right]=\frac2{n\pi}(1-\cos n\pi).\]
+For even $n$ this is zero. For odd $n$ it is $4/(n\pi)$:
+\[x(t)=\frac4\pi\left(\sin\omega_0t+\tfrac13\sin3\omega_0t+\tfrac15\sin5\omega_0t+\dots\right).\]
+\textbf{Look at the size of the coefficients.} A signal with jumps has coefficients that fall as $1/n$. A signal with corners only (a triangle) has $1/n^2$. Use this to check your result.
+
+\subsection{Shortcuts from symmetry}
+\begin{itemize}
+\item $a_0/2$ is the average. You can often see it in the graph.
+\item Even signal: only cosines. Odd signal: only sines.
+\item If the second half of the period is minus the first half, only odd $n$ appear.
+\item Parseval: the average power is $\frac1T\int_T|x|^2\dd t=\sum|c_n|^2$.
+\end{itemize}
+
+\topic{transform}
+\subsection{Shift, scaling and derivative}
+Each rule needs only one substitution in $X(\omega)=\int x(t)e^{-i\omega t}\dd t$.
+
+\textbf{Shift.} Put $s=t-t_0$:
+\[\int x(t-t_0)e^{-i\omega t}\dd t=\int x(s)e^{-i\omega(s+t_0)}\dd s=e^{-i\omega t_0}X(\omega).\]
+The factor has size 1. A delay changes only the phase.
+
+\textbf{Scaling.} Put $s=at$ with $a>0$, so $\dd t=\dd s/a$:
+\[\int x(at)e^{-i\omega t}\dd t=\frac1a\int x(s)e^{-i(\omega/a)s}\dd s=\frac1aX\left(\frac\omega a\right).\]
+
+\textbf{Derivative.} Integrate by parts. The signal is zero at $\pm\infty$:
+\[\int\dot x\,e^{-i\omega t}\dd t=\left[xe^{-i\omega t}\right]_{-\infty}^\infty+i\omega\int xe^{-i\omega t}\dd t=i\omega X(\omega).\]
+
+\subsection{Convolution theorem}
+The convolution is $y(t)=\int x(s)h(t-s)\dd s$. Transform it and change the order of the integrals:
+\[Y(\omega)=\int x(s)\left[\int h(t-s)e^{-i\omega t}\dd t\right]\dd s.\]
+The inner integral is a shifted $h$, so it is $e^{-i\omega s}H(\omega)$. Therefore
+\[Y(\omega)=H(\omega)\int x(s)e^{-i\omega s}\dd s=X(\omega)H(\omega).\]
+This is why a filter simply multiplies the spectrum.
+
+\subsection{Three transforms, worked out}
+\textbf{Rectangular pulse}, height 1, from $-T/2$ to $T/2$:
+\[X(\omega)=\int_{-T/2}^{T/2}e^{-i\omega t}\dd t=\frac{e^{i\omega T/2}-e^{-i\omega T/2}}{i\omega}=\frac{2\sin(\omega T/2)}\omega .\]
+At $\omega=0$ it is $T$, the area. The first zero is at $\omega=2\pi/T$, so $f=1/T$.
+
+\textbf{Decay} $e^{-at}u(t)$:
+\[X(\omega)=\int_0^\infty e^{-(a+i\omega)t}\dd t=\frac1{a+i\omega},\qquad|X|^2=\frac1{a^2+\omega^2}.\]
+This is a Lorentzian. The full width at half maximum of $|X|^2$ is $2a$. An atom that emits for a time $1/2a$ has this line shape.
+
+\textbf{Gaussian} $e^{-at^2}$. Complete the square in the exponent:
+\[-at^2-i\omega t=-a\left(t+\frac{i\omega}{2a}\right)^2-\frac{\omega^2}{4a}.\]
+The integral over the first part is $\sqrt{\pi/a}$, so $X=\sqrt{\pi/a}\,e^{-\omega^2/4a}$. A Gaussian stays a Gaussian.
+
+\subsection{How to find a transform without integrals}
+\begin{enumerate}
+\item Is the signal in the table? If it is only shifted, stretched or multiplied by $e^{i\omega_0t}$, use the property.
+\item Is it multiplied by $\cos\omega_0t$? Then you get two copies: $\frac12X(\omega-\omega_0)+\frac12X(\omega+\omega_0)$.
+\item Is it a product? The transform is the convolution of the two spectra, divided by $2\pi$.
+\item Check: $X(0)$ is the area of $x(t)$. A real and even signal has a real and even transform.
+\end{enumerate}
+\textbf{Example.} $x(t)=e^{-|t|}\cos10t$. The table gives $\frac2{1+\omega^2}$ for $e^{-|t|}$. So $X=\dfrac1{1+(\omega-10)^2}+\dfrac1{1+(\omega+10)^2}$: two peaks at $\pm10$.
+
+\topic{pulses}
+Short pulses need a wide spectrum. This is not a technical problem. It follows from the Fourier transform.
+
+\subsection{Time and bandwidth of a Gaussian pulse}
+Let the field be $E(t)=e^{-at^2}e^{i\omega_0t}$. The intensity is $|E|^2=e^{-2at^2}$. It is one half when $2at^2=\ln2$. So the full width at half maximum is
+\[\Delta t=2\sqrt{\frac{\ln2}{2a}}.\]
+The spectrum is $e^{-(\omega-\omega_0)^2/4a}$ and its intensity is $e^{-(\omega-\omega_0)^2/2a}$. It is one half when $(\omega-\omega_0)^2=2a\ln2$:
+\[\Delta\omega=2\sqrt{2a\ln2}.\]
+Multiply. The $a$ cancels:
+\[\Delta\omega\,\Delta t=4\ln2\ \Rightarrow\ \Delta\nu\,\Delta t=\frac{2\ln2}\pi=0.441 .\]
+No Gaussian pulse can have a smaller product. Other shapes have other numbers, for example $0.315$ for a sech$^2$ pulse. If the product of a real pulse is larger, its colours do not all arrive at the same time. Such a pulse is called chirped.
+
+\subsection{From frequency to wavelength}
+From $\nu=c/\lambda$ the derivative is $\dd\nu/\dd\lambda=-c/\lambda^2$. For small widths use the sizes:
+\[\Delta\nu=\frac{c\,\Delta\lambda}{\lambda^2}.\]
+\textbf{Example.} A $100\U{fs}$ pulse at $800\U{nm}$ needs $\Delta\nu=0.441/10^{-13}\U{s}=4.4\U{THz}$, so $\Delta\lambda=\lambda^2\Delta\nu/c=9.4\U{nm}$.
+
+\subsection{Line width and coherence}
+The same rule works for long signals. A wave train of length $\tau$ has a line width of about $1/\tau$. An excited atom with the lifetime $\tau$ has the natural line width $\Delta\nu=1/(2\pi\tau)$. The coherence time is about $1/\Delta\nu$ and the coherence length is $c/\Delta\nu$.
+
+\subsection{Pulses in a fibre}
+Different colours travel at different speeds in glass. The parameter $D$ tells how many ps two colours are apart, per km of fibre and per nm of distance in wavelength. After the length $L$ the pulse is longer by $\Delta t=|D|\,L\,\Delta\lambda$. A shorter pulse has a larger $\Delta\lambda$ and spreads faster.
+
+\topic{fourier-optics}
+\subsection{Why a lens makes a Fourier transform}
+Every point $x$ of an object sends light in the direction $\theta$. Compared with the point $x=0$ its path is shorter by $x\sin\theta$. So its phase factor is $e^{-ikx\sin\theta}$. All points together give
+\[E(\theta)\propto\int t(x)\,e^{-ik_xx}\dd x,\qquad k_x=\frac{2\pi}\lambda\sin\theta .\]
+This is the Fourier transform of the transmission $t(x)$. A lens collects all light that leaves at the angle $\theta$ at one point of its focal plane, $x'=f\tan\theta\approx f\theta$. So the focal plane shows the spectrum of the object. The place $x'$ belongs to the spatial frequency $u=x'/(\lambda f)$, in lines per length.
+
+\subsection{What common objects look like}
+\begin{center}\begin{tabular}{ll}\toprule
+Object&Pattern in the focal plane\\\midrule
+plane wave, no object&one point in the centre\\
+slit of width $a$&sinc, first zero at $\lambda f/a$\\
+two slits at distance $d$&fringes with period $\lambda f/d$\\
+cosine grating of period $\Lambda$&three points: $0$ and $\pm\lambda f/\Lambda$\\
+line grating of period $\Lambda$&many points at $m\lambda f/\Lambda$\\\bottomrule
+\end{tabular}\end{center}
+The cosine grating is easy to see: $\frac12\left(1+\cos\frac{2\pi x}\Lambda\right)=\frac12+\frac14e^{2\pi ix/\Lambda}+\frac14e^{-2\pi ix/\Lambda}$. Each exponential is one direction, so one point.
+
+\subsection{Spatial filtering}
+Two lenses at the distance $f_1+f_2$ make an image. Between them is the plane with the spectrum. There you can change the picture:
+\begin{itemize}
+\item Keep only the centre (\textbf{low-pass}): fine details and noise disappear. A pinhole cleans a laser beam in this way.
+\item Block the centre (\textbf{high-pass}): only edges stay visible on a dark background.
+\item Keep only the two points $\pm1$ of a grating: they interfere, and the image has half of the period.
+\end{itemize}
+A lens with a finite size is itself a low-pass filter. It cannot pass the steepest directions, so the finest details are lost. This is the resolution limit in the language of Fourier.
+
+\topic{circuits}
+\subsection{Impedance: where it comes from}
+Use $V=V_0e^{i\omega t}$. For a coil $V=L\,\dd I/\dd t=i\omega LI$, so $Z_L=i\omega L$. For a capacitor $I=C\,\dd V/\dd t=i\omega CV$, so $Z_C=1/(i\omega C)$. A coil passes low frequencies. A capacitor passes high frequencies. You can find the type of a filter without any calculation: replace the capacitor by a gap at $\omega\to0$ and by a wire at $\omega\to\infty$. The coil is the other way round.
+
+\subsection{RC low-pass, step by step}
+The output is taken at the capacitor. This is a voltage divider:
+\[H(\omega)=\frac{Z_C}{R+Z_C}=\frac1{1+i\omega RC}.\]
+\begin{itemize}
+\item Gain: $|H|=1/\sqrt{1+(\omega RC)^2}$. Phase: $-\arctan(\omega RC)$.
+\item Cut-off: $\omega_c=1/RC$. There $|H|=1/\sqrt2$, which is $-3\U{dB}$, and the phase is $-45^\circ$.
+\item Far above the cut-off $|H|\approx\omega_c/\omega$. Ten times the frequency means $-20\U{dB}$.
+\end{itemize}
+For the output at the resistor (high-pass) $H=\dfrac{i\omega RC}{1+i\omega RC}$.
+
+\textbf{In time.} After a step of the input the capacitor follows $V=V_0(1-e^{-t/RC})$. A detector with $R$ and $C$ is as fast as its bandwidth: the rise time ($10\%$ to $90\%$) is $2.2RC=0.35/f_c$.
+
+\subsection{Resonance in a series RLC circuit}
+$Z=R+i\left(\omega L-\dfrac1{\omega C}\right)$. The bracket is zero at $\omega_0=1/\sqrt{LC}$. There the current is largest, $V/R$, and in phase with the voltage. The voltage at the coil and at the capacitor is $Q$ times the input, with $Q=\omega_0L/R$. The equation $L\ddot q+R\dot q+q/C=V$ is the same as for a mass on a spring: $L$ is the mass, $R$ the friction, $1/C$ the spring constant.
+
+\subsection{Op-amp in two rules}
+With negative feedback: (1) no current flows into the inputs, (2) both inputs have the same voltage. For the inverting amplifier the $+$ input is at $0$, so the $-$ input is at $0$ too. The current $V_{in}/R_{in}$ must flow on through $R_f$. So $V_{out}=-V_{in}R_f/R_{in}$. A photodiode gives a current directly. With one resistor $R_f$ the output is $V_{out}=-I_{ph}R_f$. This is the usual amplifier for light detectors.
+
+\topic{sampling}
+A computer stores only samples of a signal, taken every $T_s$. The question is: which frequencies survive this?
+
+\subsection{Why sampling needs twice the frequency}
+Take samples at the times $nT_s$ with $f_s=1/T_s$. The signals $\cos(2\pi ft)$ and $\cos(2\pi(f-f_s)t)$ have the same samples, because
+\[2\pi(f-f_s)nT_s=2\pi fnT_s-2\pi n.\]
+So $f$ and $|f-f_s|$ look the same after sampling. If $f>f_s/2$, then $|f-f_s|$ is the lower of the two, and you see this wrong frequency. To keep every frequency up to $f_{max}$ you need $f_s>2f_{max}$.
+
+\subsection{Aliasing: how to find the wrong frequency}
+\begin{enumerate}
+\item Take the signal frequency $f$ and subtract the nearest multiple of $f_s$.
+\item The size of the result is the frequency that you see. It is always between $0$ and $f_s/2$.
+\end{enumerate}
+\textbf{Example.} $f_s=1000\U{Hz}$. A tone of $900\U{Hz}$ looks like $|900-1000|=100\U{Hz}$. A tone of $2300\U{Hz}$ looks like $|2300-2000|=300\U{Hz}$. Once the samples are taken, nobody can correct this. So a low-pass filter must stand \emph{before} the sampler.
+
+\subsection{The picture in frequency space}
+Sampling multiplies the signal with a row of delta pulses. In frequency space this makes copies of the spectrum at all multiples of $f_s$. If the spectrum is narrower than $f_s$ (from $-f_{max}$ to $f_{max}$, so $2f_{max}<f_s$), the copies do not touch. A low-pass filter at $f_s/2$ cuts out the original, and the signal comes back without any error. If they overlap, the parts mix.
+
+\subsection{Resolution of a measured spectrum}
+If you measure for the time $T_{tot}$, two frequencies can be separated only if they differ by about $1/T_{tot}$. So: sample \textbf{faster} to see higher frequencies, and measure \textbf{longer} to separate close frequencies. In a camera the pixel distance $p$ plays the role of $T_s$. The finest pattern it can show has $1/(2p)$ lines per length.

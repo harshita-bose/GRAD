@@ -1,0 +1,8 @@
+---
+import IndexData from '../components/IndexData.astro';
+import ProgressPanel from '../components/ProgressPanel';
+import Base from '../layouts/Base.astro';
+import { chapters, url } from '../lib/site';
+const list = (await chapters()).map((x) => ({ id: x.id, title: x.data.title, topics: x.data.topics }));
+---
+<Base title="Progress"><IndexData /><h1 class="title mb-5">Your progress</h1><ProgressPanel client:load chapters={list} base={url()} /></Base>

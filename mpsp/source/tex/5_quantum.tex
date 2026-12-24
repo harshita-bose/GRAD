@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}\newcommand{\booktitle}{Quantum, Lasers and Semiconductors}\usepackage{mpsp}\begin{document}
+\maketop{5}{Photons, Schr\"odinger equation, atoms, lasers, diodes and detectors}
+\section{Numbers to know}
+$h=6.626\times10^{-34}\U{J\,s}$,\ $\hbar=h/2\pi$,\ $k_B=1.381\times10^{-23}\U{J/K}$,\ $1\U{eV}=1.602\times10^{-19}\U{J}$.
+\begin{keybox}{The two most useful shortcuts}
+\[E(\mathrm{eV})=\frac{1240}{\lambda(\mathrm{nm})}\qquad\text{and}\qquad k_BT=0.0259\U{eV}\ \text{at }300\U{K}.\]
+\end{keybox}
+
+\section{Photons and matter waves}
+\begin{itemize}
+\item Photon: $E=h\nu=hc/\lambda$, momentum $p=h/\lambda=\hbar k$.
+\item Photoelectric effect: $K_{\max}=h\nu-W$. Intensity changes the \emph{number} of electrons, frequency changes their \emph{energy}.
+\item de Broglie: $\lambda=h/p$. Uncertainty: $\Delta x\,\Delta p\ge\hbar/2$.
+\item Black body: $\lambda_{\max}T=2.898\times10^{-3}\U{m\,K}$; power per area $\sigma T^4$ with $\sigma=5.67\times10^{-8}\U{W\,m^{-2}K^{-4}}$.
+\end{itemize}
+
+\begin{prob}{Photoelectric effect}
+Light of $250\U{nm}$ hits a metal with $W=2.30\U{eV}$. Find $K_{\max}$, the stopping voltage, the fastest electron speed and the threshold wavelength.
+\sol
+\step{Photon energy.} $E=1240/250=4.96\U{eV}$.
+\step{Kinetic energy.} $K_{\max}=4.96-2.30=2.66\U{eV}$.
+\step{Stopping voltage.} $eV_s=K_{\max}$, so $V_s=2.66\U{V}$.
+\step{Speed.} $v=\sqrt{\dfrac{2K}m}=\sqrt{\dfrac{2(2.66)(1.602\times10^{-19})}{9.109\times10^{-31}}}=9.67\times10^5\U{m/s}$.
+\step{Threshold.} $\lambda_0=1240/2.30=539\U{nm}$. Longer wavelengths release no electrons, however bright.
+\ans{$2.66\U{eV}$; $2.66\U{V}$; $9.67\times10^5\U{m/s}$; $539\U{nm}$.}
+\end{prob}
+
+\begin{prob}{Electron wavelength}
+Find the de Broglie wavelength of an electron accelerated through $100\U{V}$. Why does an electron microscope beat a light microscope?
+\sol
+\step{Momentum.} $\dfrac{p^2}{2m}=eV$, so $p=\sqrt{2meV}$.
+\step{Wavelength.} $\lambda=\dfrac h{\sqrt{2meV}}=\dfrac{6.626\times10^{-34}}{\sqrt{2(9.109\times10^{-31})(1.602\times10^{-17})}}=1.23\times10^{-10}\U{m}$.
+\step{Compare.} Resolution is of order $\lambda$. This is about 4000 times shorter than green light ($\sim500\U{nm}$).
+\ans{$0.123\U{nm}$, about the size of an atom.}
+\end{prob}
+
+\begin{prob}{Sun as a black body}
+Take the Sun's surface as a black body at $5778\U{K}$. Find the peak wavelength and the power per square metre at its surface.
+\sol
+\step{Wien.} $\lambda_{\max}=\dfrac{2.898\times10^{-3}}{5778}=5.02\times10^{-7}\U{m}$, which is blue-green light.
+\step{Stefan--Boltzmann.} $\sigma T^4=(5.67\times10^{-8})(5778)^4=6.32\times10^7\U{W/m^2}$.
+\ans{$502\U{nm}$; $6.32\times10^7\U{W/m^2}$.}
+\end{prob}
+
+\section{Schr\"odinger equation}
+\[-\frac{\hbar^2}{2m}\dv{^2\psi}{x^2}+V(x)\psi=E\psi,\qquad\text{probability density }|\psi|^2,\qquad\int|\psi|^2\dd x=1.\]
+\begin{center}\begin{tikzpicture}[node distance=6mm and 5mm]
+\node[fbox](a){Split space into regions of constant $V$};
+\node[fbox,below left=7mm and 2mm of a](b){$E>V$: $e^{\pm ikx}$\\$k=\sqrt{2m(E-V)}/\hbar$};
+\node[fbox,below right=7mm and 2mm of a](c){$E<V$: $e^{\pm\kappa x}$\\$\kappa=\sqrt{2m(V-E)}/\hbar$};
+\node[fbox,below=21mm of a](d){Match $\psi$ and $\psi'$ at each finite boundary};
+\node[fbox,below=of d](e){Bound state: quantised $E$ \quad|\quad Free: $R$ and $T$};
+\draw[ar](a)--(b);\draw[ar](a)--(c);\draw[ar](b)--(d);\draw[ar](c)--(d);\draw[ar](d)--(e);
+\end{tikzpicture}\end{center}
+
+\begin{prob}{Particle in a box}
+An electron is confined to $0<x<L$ with infinite walls, $L=1.0\U{nm}$. Derive the energies and normalised states. Find $E_1$, the $2\to1$ photon wavelength, and the chance of finding the ground-state electron in the middle third.
+\sol
+\step{Inside.} $\psi''=-k^2\psi$ with $k=\sqrt{2mE}/\hbar$, so $\psi=A\sin kx+B\cos kx$.
+\step{Boundaries.} $\psi(0)=0$ gives $B=0$. $\psi(L)=0$ gives $kL=n\pi$, $n=1,2,3,\dots$
+\step{Energies.} $E_n=\dfrac{\hbar^2k^2}{2m}=\dfrac{n^2h^2}{8mL^2}$.
+\step{Normalise.} $\displaystyle A^2\int_0^L\sin^2\frac{n\pi x}L\dd x=\frac{A^2L}2=1$, so $\psi_n=\sqrt{\dfrac2L}\sin\dfrac{n\pi x}L$.
+\step{Ground energy.} $E_1=\dfrac{(6.626\times10^{-34})^2}{8(9.109\times10^{-31})(10^{-9})^2}=6.02\times10^{-20}\U{J}=0.376\U{eV}$.
+\step{Photon.} $E_2-E_1=3E_1=1.13\U{eV}$, so $\lambda=1240/1.128=1.10\times10^3\U{nm}$ (infrared).
+\step{Probability.} Use $\sin^2\theta=\frac12(1-\cos2\theta)$:
+\[P=\frac2L\int_{L/3}^{2L/3}\sin^2\frac{\pi x}L\dd x=\frac13-\frac1{2\pi}\left[\sin\frac{4\pi}3-\sin\frac{2\pi}3\right]=\frac13+\frac{\sqrt3}{2\pi}=0.609.\]
+\ans{$E_1=0.376\U{eV}$; $1.10\U{\mu m}$; $61\%$ (a classical particle would give $33\%$).}
+\end{prob}
+\begin{center}\begin{tikzpicture}\begin{axis}[xlabel={$x/L$},ylabel={$|\psi|^2L$},xmin=0,xmax=1,ymin=0,ymax=2.8,legend columns=3]
+\addplot[ink,thick,samples=150,domain=0:1]{2*sin(180*x)^2};\addplot[acc,thick,samples=150,domain=0:1]{2*sin(360*x)^2};\addplot[grn,thick,samples=150,domain=0:1]{2*sin(540*x)^2};
+\legend{$n=1$,$n=2$,$n=3$}\end{axis}\end{tikzpicture}\\{\small State $n$ has $n$ peaks and $n-1$ zeros inside the box.}\end{center}
+
+\begin{prob}{Superposition in time}
+A particle in the box starts in $\psi=\frac1{\sqrt2}(\psi_1+\psi_2)$. Find $|\Psi(x,t)|^2$, the average energy and the oscillation period for the box above.
+\sol
+\step{Add time factors.} Each energy state gets $e^{-iE_nt/\hbar}$:
+$\Psi=\frac1{\sqrt2}\left(\psi_1e^{-iE_1t/\hbar}+\psi_2e^{-iE_2t/\hbar}\right)$.
+\step{Square it.} $|\Psi|^2=\frac12\left[\psi_1^2+\psi_2^2+2\psi_1\psi_2\cos\dfrac{(E_2-E_1)t}\hbar\right]$. The cross term makes the electron slosh from side to side.
+\step{Average energy.} Each result has probability $\frac12$: $\langle E\rangle=\frac12(E_1+4E_1)=2.5E_1=0.940\U{eV}$. A single measurement gives $E_1$ or $E_2$, never $2.5E_1$.
+\step{Period.} $T=\dfrac h{E_2-E_1}=\dfrac{6.626\times10^{-34}}{1.128(1.602\times10^{-19})}=3.67\times10^{-15}\U{s}$. Its frequency matches the $2\to1$ photon.
+\ans{Oscillates with period $3.67\U{fs}$; $\langle E\rangle=0.940\U{eV}$.}
+\end{prob}
+
+\begin{prob}{Potential step and its optical twin}
+Electrons with $E=2.0\U{eV}$ meet a step up of $V=1.0\U{eV}$. What fraction is reflected?
+\sol
+\step{Wave numbers.} $k_1\propto\sqrt E$, $k_2\propto\sqrt{E-V}$, so $k_2/k_1=\sqrt{1/2}=0.7071$.
+\step{Match at $x=0$.} $\psi$: $1+r=t$. $\psi'$: $k_1(1-r)=k_2t$.
+\step{Solve.} $r=\dfrac{k_1-k_2}{k_1+k_2}=\dfrac{1-0.7071}{1+0.7071}=0.1716$, so $R=r^2=0.0294$.
+\step{Analogy.} This is the same formula as light at a surface, with $k$ in place of $n$. A classical particle would never reflect here.
+\ans{$2.9\%$ reflected, $97.1\%$ transmitted.}
+\end{prob}
+
+\begin{prob}{Tunnelling}
+An electron with $E=1.0\U{eV}$ meets a barrier of height $V=2.0\U{eV}$ and width $a=0.50\U{nm}$. Find the transmission exactly and with the thick-barrier estimate.
+\sol
+\step{Decay constant.} $\kappa=\dfrac{\sqrt{2m(V-E)}}\hbar=\dfrac{\sqrt{2(9.109\times10^{-31})(1.602\times10^{-19})}}{1.055\times10^{-34}}=5.12\times10^9\U{m^{-1}}$. So $\kappa a=2.56$.
+\step{Exact formula} (from matching at both walls).
+\[T=\left[1+\frac{V^2\sinh^2\kappa a}{4E(V-E)}\right]^{-1}=\left[1+\frac{4\sinh^2(2.56)}{4}\right]^{-1}=\frac1{1+(6.44)^2}=0.0236.\]
+\step{Thick-barrier estimate.} $T\approx\dfrac{16E(V-E)}{V^2}e^{-2\kappa a}=4e^{-5.12}=0.0238$. Very close, since $\kappa a>1$.
+\step{Sensitivity.} Adding $0.1\U{nm}$ multiplies $T$ by $e^{-2\kappa(0.1\,\mathrm{nm})}=0.36$. This is how a scanning tunnelling microscope sees atoms. Frustrated total internal reflection is the optical version.
+\ans{$T\approx2.4\%$ both ways.}
+\end{prob}
+
+\begin{prob}{Quantum harmonic oscillator}
+(a) Use the uncertainty principle to estimate the ground energy. (b) CO absorbs at $2143\U{cm^{-1}}$. Find the quantum of vibration and its zero-point energy in eV (treat it as harmonic).
+\sol
+\step{Energy with uncertainty.} Put $\Delta p=\dfrac\hbar{2\Delta x}$: $E(\Delta x)=\dfrac{\hbar^2}{8m\Delta x^2}+\frac12m\omega^2\Delta x^2$.
+\step{Minimise.} $\dfrac{\dd E}{\dd(\Delta x^2)}=-\dfrac{\hbar^2}{8m\Delta x^4}+\frac12m\omega^2=0$ gives $\Delta x^2=\dfrac\hbar{2m\omega}$.
+\step{Insert.} $E_{\min}=\frac14\hbar\omega+\frac14\hbar\omega=\frac12\hbar\omega$. This matches the exact result $E_n=(n+\frac12)\hbar\omega$ for $n=0$.
+\step{CO.} $\hbar\omega=hc\tilde\nu=(1.240\times10^{-4}\U{eV\,cm})(2143\U{cm^{-1}})=0.266\U{eV}$. Zero-point: $0.133\U{eV}$.
+\ans{(a) $\frac12\hbar\omega$; (b) $0.266\U{eV}$ and $0.133\U{eV}$.}
+\end{prob}
+
+\begin{prob}{Hydrogen lines}
+Find the wavelength of the $n=3\to2$ line of hydrogen. Can this light ionise hydrogen from $n=2$?
+\sol
+\step{Levels.} $E_n=-\dfrac{13.606}{n^2}\U{eV}$: $E_2=-3.40$, $E_3=-1.51\U{eV}$.
+\step{Photon.} $\Delta E=13.606\left(\frac14-\frac19\right)=1.890\U{eV}$, so $\lambda=1239.8/1.890=656\U{nm}$ (red).
+\step{Ionisation from $n=2$.} Needs $3.40\U{eV}$, more than $1.89\U{eV}$. Not possible with one photon.
+\ans{$656\U{nm}$; no.}
+\end{prob}
+
+\section{Lasers}
+Light and atoms interact in three ways:
+\begin{center}\begin{tikzpicture}
+\foreach\x/\t in{0/Absorption,5/Spontaneous emission,10/Stimulated emission}{\draw[thick](\x,0)--(\x+2.4,0);\draw[thick](\x,1.5)--(\x+2.4,1.5);\node at(\x+1.2,-.5){\small\t};}
+\draw[ar](1.2,.05)--(1.2,1.45);\draw[ar](6.2,1.45)--(6.2,.05);\draw[ar](11.2,1.45)--(11.2,.05);
+\tikzset{ph/.style={acc,thick,-{Latex},decorate,decoration={snake,amplitude=1mm,segment length=3mm,post length=2mm}}}
+\draw[ph](-.7,.75)--(.9,.75);\draw[ph](6.6,.75)--(8.2,.75);\draw[ph](9.3,.75)--(10.9,.75);\draw[ph](11.5,.95)--(13.1,.95);\draw[ph](11.5,.55)--(13.1,.55);
+\end{tikzpicture}\end{center}
+\begin{itemize}
+\item Stimulated emission gives a photon with the \textbf{same} frequency, direction, phase and polarisation.
+\item Gain needs population inversion, $N_2>N_1$ (equal degeneracy). In thermal equilibrium $N_2/N_1=e^{-h\nu/k_BT}<1$.
+\item A two-level system cannot be inverted by steady optical pumping. Three or four levels are used. Four-level lasers have a lower threshold because the lower laser level is almost empty.
+\item Laser $=$ gain medium $+$ pump $+$ cavity.
+\end{itemize}
+\begin{keybox}{Laser formulas}
+Gain: $I(z)=I_0e^{\gamma z}$, $\gamma=\sigma(N_2-N_1)$. Einstein: $\dfrac{A_{21}}{B_{21}}=\dfrac{8\pi h\nu^3}{c^3}$, $B_{12}=B_{21}$ (equal degeneracy).\\
+Threshold: $R_1R_2e^{2(\gamma-\alpha)L}=1\ \Rightarrow\ \gamma_{th}=\alpha-\dfrac1{2L}\ln(R_1R_2)$. Mode spacing $\dfrac c{2nL}$.
+\end{keybox}
+
+\begin{prob}{Why thermal light is not laser light}
+(a) Find $N_2/N_1$ for a $633\U{nm}$ transition at $300\U{K}$. (b) At what wavelength are stimulated and spontaneous emission equal at $300\U{K}$?
+\sol
+\step{Photon energy.} $1239.8/633=1.96\U{eV}$.
+\step{Boltzmann factor.} $\dfrac{h\nu}{k_BT}=\dfrac{1.959}{0.02586}=75.7$, so $N_2/N_1=e^{-75.7}\approx1.3\times10^{-33}$. Practically no atoms are excited.
+\step{Rate ratio.} Stimulated/spontaneous $=\dfrac{B_{21}\rho}{A_{21}}$. With Planck's $\rho$ this is $\dfrac1{e^{h\nu/k_BT}-1}$, the average photon number per mode.
+\step{Set equal to 1.} $e^{h\nu/k_BT}=2$, so $h\nu=k_BT\ln2=0.01793\U{eV}$ and $\lambda=1239.8/0.01793=6.92\times10^4\U{nm}$.
+\ans{(a) $\sim10^{-33}$; (b) $69\U{\mu m}$ (far infrared). At visible wavelengths, spontaneous emission wins.}
+\end{prob}
+
+\begin{prob}{Laser threshold}
+A gas laser has $L=0.30\U{m}$, $R_1=1.00$, $R_2=0.98$ and internal loss $\alpha=0.05\U{m^{-1}}$. Take $n=1$. Find the threshold gain, photon lifetime, mode spacing, the number of modes in a $1.5\U{GHz}$ gain band, and the inversion needed if $\sigma=2.8\times10^{-19}\U{cm^2}$.
+\sol
+\step{Round-trip condition.} After one round trip the light must have the same power: $R_1R_2e^{2(\gamma-\alpha)L}=1$.
+\step{Threshold gain.} $\gamma_{th}=0.05-\dfrac{\ln0.98}{2(0.30)}=0.05+0.0337=0.0837\U{m^{-1}}$.
+\step{Photon lifetime.} Loss per metre $\times c$ is the loss rate: $\tau=\dfrac1{c\gamma_{th}}=\dfrac1{(3\times10^8)(0.0837)}=39.8\U{ns}$.
+\step{Mode spacing.} $\dfrac c{2L}=\dfrac{3\times10^8}{0.60}=500\U{MHz}$.
+\step{Modes.} $1.5\U{GHz}/0.5\U{GHz}=3$ modes. For a single mode, use a shorter cavity or add an etalon.
+\step{Inversion.} $\Delta N=\dfrac{\gamma_{th}}\sigma=\dfrac{8.37\times10^{-4}\U{cm^{-1}}}{2.8\times10^{-19}\U{cm^2}}=3.0\times10^{15}\U{cm^{-3}}$.
+\ans{$0.0837\U{m^{-1}}$; $39.8\U{ns}$; $500\U{MHz}$; about 3; $3.0\times10^{15}\U{cm^{-3}}$.}
+\end{prob}
+
+\section{Semiconductors and photonic devices}
+\begin{itemize}
+\item A photon is absorbed if $h\nu\ge E_g$. Cut-off: $\lambda_g(\mathrm{nm})=1240/E_g(\mathrm{eV})$.
+\item \textbf{Direct gap} (GaAs, InP, GaN): efficient light emission. \textbf{Indirect gap} (Si, Ge): a phonon is needed, so they emit poorly, but Si still detects well.
+\item Mass action: $np=n_i^2$. For n-type, $n\approx N_D$ and $p=n_i^2/N_D$.
+\item Diode: $I=I_s(e^{eV/\eta k_BT}-1)$. LED: forward bias, spontaneous. Laser diode: forward bias $+$ cavity, above threshold. Photodiode: reverse bias. Solar cell: no bias, gives power.
+\end{itemize}
+\begin{keybox}{Device formulas}
+$V_{bi}=\dfrac{k_BT}e\ln\dfrac{N_AN_D}{n_i^2}$,\quad $W=\sqrt{\dfrac{2\varepsilon(V_{bi}-V)}e\left(\dfrac1{N_A}+\dfrac1{N_D}\right)}$ ($V<0$ in reverse).\\
+Responsivity $\mathcal R=\eta\dfrac{e\lambda}{hc}=\eta\dfrac{\lambda(\mathrm{nm})}{1240}\U{A/W}$. Shot noise $i_n=\sqrt{2eI\,\Delta f}$.
+\end{keybox}
+
+\begin{prob}{Band gap and colour}
+Find the emission wavelength of GaAs ($1.424\U{eV}$) and GaN ($3.4\U{eV}$). Is silicon ($1.12\U{eV}$) able to detect $1550\U{nm}$ telecom light?
+\sol
+\step{GaAs.} $1239.8/1.424=871\U{nm}$, near infrared.
+\step{GaN.} $1239.8/3.4=365\U{nm}$, ultraviolet. Adding indium lowers the gap and gives blue.
+\step{Silicon.} Its cut-off is $1239.8/1.12=1107\U{nm}$. A $1550\U{nm}$ photon has only $0.80\U{eV}<1.12\U{eV}$, so silicon is transparent.
+\ans{$871\U{nm}$; $365\U{nm}$; no. InGaAs or Ge detectors are used at $1550\U{nm}$.}
+\end{prob}
+
+\begin{prob}{Silicon p--n junction}
+$N_A=10^{17}$, $N_D=10^{16}$, $n_i=10^{10}\U{cm^{-3}}$, $\varepsilon_r=11.7$, $T=300\U{K}$. Find the built-in voltage and the depletion width at zero bias. Which side is wider?
+\sol
+\step{Built-in voltage.} $V_{bi}=0.02586\ln\dfrac{10^{17}\cdot10^{16}}{10^{20}}=0.02586\ln(10^{13})=0.02586(29.93)=0.774\U{V}$.
+\step{Change units.} $\dfrac1{N_A}+\dfrac1{N_D}=(10^{-17}+10^{-16})\U{cm^3}=1.1\times10^{-22}\U{m^3}$.
+\step{Width.}
+\[W=\sqrt{\frac{2(11.7)(8.854\times10^{-12})(0.774)}{1.602\times10^{-19}}(1.1\times10^{-22})}=3.3\times10^{-7}\U{m}.\]
+\step{Sides.} Charge balance $N_Ax_p=N_Dx_n$ gives $x_n=10x_p$. The \textbf{lightly doped} n side holds $10/11$ of the width.
+\step{Reverse bias.} $W$ grows as $\sqrt{V_{bi}+V_R}$, so capacitance falls and a photodiode becomes faster.
+\ans{$0.774\U{V}$; $0.33\U{\mu m}$, mostly on the n side.}
+\end{prob}
+
+\begin{prob}{Photodiode: signal and noise}
+A photodiode with quantum efficiency $\eta=0.80$ receives $1.0\U{\mu W}$ at $850\U{nm}$. Find the responsivity, current, shot noise in $1.0\U{MHz}$ and signal-to-noise ratio (shot noise only).
+\sol
+\step{Photon counting.} Photons per second $=P/h\nu$. A fraction $\eta$ makes electrons: $I=\eta e\dfrac P{h\nu}$.
+\step{Responsivity.} $\mathcal R=0.80\times\dfrac{850}{1240}=0.548\U{A/W}$.
+\step{Current.} $I=0.548\U{\mu A}$.
+\step{Shot noise.} $i_n=\sqrt{2(1.602\times10^{-19})(5.48\times10^{-7})(10^6)}=4.19\times10^{-10}\U{A}$.
+\step{SNR.} $\dfrac I{i_n}=1.31\times10^3$. In dB (electrical power): $20\log_{10}(1308)=62\U{dB}$.
+\ans{$0.548\U{A/W}$; $0.548\U{\mu A}$; $0.42\U{nA}$; $62\U{dB}$.}
+\end{prob}
+
+\begin{prob}{Laser diode efficiency}
+A laser diode has threshold $10\U{mA}$ and slope efficiency $0.90\U{W/A}$. It runs at $50\U{mA}$ and $1.5\U{V}$. Find the optical power, the wall-plug efficiency and the heat.
+\sol
+\step{Optical power.} Above threshold $P=\eta_s(I-I_{th})=0.90(0.050-0.010)=36\U{mW}$.
+\step{Electrical power.} $IV=0.050\times1.5=75\U{mW}$.
+\step{Efficiency.} $36/75=0.48$.
+\step{Heat.} $75-36=39\U{mW}$, which must be removed because heating raises the threshold.
+\ans{$36\U{mW}$; $48\%$; $39\U{mW}$ of heat.}
+\end{prob}
+\begin{center}\begin{tikzpicture}\begin{axis}[xlabel={current (mA)},ylabel={optical power (mW)},xmin=0,xmax=60,ymin=0,ymax=50]
+\addplot[ink,very thick] coordinates{(0,0)(10,0.3)(60,45)};\addplot[only marks,mark=*,acc] coordinates{(50,36)};\node[acc,anchor=south east] at(axis cs:49,36){\small operating point};\end{axis}\end{tikzpicture}\\{\small Laser diode: almost no light below threshold, then a steep straight line.}\end{center}
+
+\begin{warn}\begin{itemize}
+\item Mixing eV and J inside a square root.
+\item Starting the box at $n=0$. The lowest state is $n=1$; for the oscillator it is $n=0$.
+\item Mixing $\mathrm{cm^{-3}}$ and $\mathrm{m^{-3}}$ in the depletion width.
+\item Using the one-way length in the laser threshold. A round trip is $2L$.
+\item Saying silicon is a good light emitter. It has an indirect gap.
+\end{itemize}\end{warn}
+\end{document}

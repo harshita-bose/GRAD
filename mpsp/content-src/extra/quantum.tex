@@ -1,0 +1,77 @@
+\begin{prob}{Photons from a laser pointer}
+\meta{topic=photons; difficulty=1; value=3.19e15; tol=0.02; unit=photons per second; idea=Divide the power by the energy of one photon.; mistake=Using the photon energy in eV together with a power in watts.}
+A laser pointer emits $1.0\U{mW}$ at $633\U{nm}$. How many photons leave it each second? (Type it as 1.2e15.)
+\sol
+\step{Energy of one photon.} \[E=\frac{hc}\lambda=\frac{6.626\times10^{-34}\times2.998\times10^8}{633\times10^{-9}}=3.14\times10^{-19}\U{J}.\]
+\step{Rate.} \[\frac PE=\frac{1.0\times10^{-3}}{3.14\times10^{-19}}=3.19\times10^{15}\U{s^{-1}}.\]
+\ans{$3.19\times10^{15}$ photons per second.}
+\end{prob}
+
+\begin{prob}{A guess for the ground state}
+\meta{topic=schrodinger; difficulty=3; idea=Normalise the guess, then calculate $\langle E\rangle$. It can never be below the true ground energy.; mistake=Forgetting to normalise before calculating the energy.}
+For a box $0<x<L$ with infinite walls, use the simple guess $\psi=Ax(L-x)$. Find $A$ and the average energy. Compare it with the exact ground energy.
+\sol
+\step{Normalise.} \[\int_0^Lx^2(L-x)^2\dd x=\int_0^L(L^2x^2-2Lx^3+x^4)\dd x=L^5\left(\frac13-\frac12+\frac15\right)=\frac{L^5}{30}.\] So $A^2=30/L^5$.
+\step{Second derivative.} $\psi=A(Lx-x^2)$, so $\psi''=-2A$.
+\step{Average energy.} Inside the box $V=0$: \[\langle E\rangle=-\frac{\hbar^2}{2m}\int_0^L\psi\psi''\dd x=\frac{\hbar^2}{2m}\,2A^2\int_0^Lx(L-x)\dd x=\frac{\hbar^2}{2m}\cdot\frac{60}{L^5}\cdot\frac{L^3}6=\frac{10\,\hbar^2}{2mL^2}.\]
+\step{Compare.} The exact value is $E_1=\pi^2\hbar^2/2mL^2$. The ratio is \[\frac{\langle E\rangle}{E_1}=\frac{10}{\pi^2}=1.013.\]
+\ans{$A=\sqrt{30/L^5}$ and $\langle E\rangle=5\hbar^2/mL^2$, only $1.3\%$ above the exact ground energy.}
+\end{prob}
+
+\begin{prob}{Colour of a quantum well}
+\meta{topic=devices; difficulty=2; value=813; tol=0.01; unit=nm; idea=The electron and the hole each need their ground energy in the well. Add both to the band gap.; mistake=Using the free electron mass. In the crystal you need the effective masses.}
+A GaAs layer of $8.0\U{nm}$ lies between layers with a larger gap. Treat it as a box with infinite walls. $E_g=1.424\U{eV}$, $m_e^*=0.067\,m_e$, $m_h^*=0.45\,m_e$. Find the wavelength of the light emitted between the lowest levels, in nm.
+\sol
+\step{Box energy.} For the free electron mass $E_1=\dfrac{h^2}{8m_eL^2}=\dfrac{0.376\U{eV\,nm^2}}{L^2}$. For an effective mass divide by $m^*/m_e$.
+\step{Electron.} \[E_e=\frac{0.376}{0.067\times8.0^2}=0.0877\U{eV}.\]
+\step{Hole.} \[E_h=\frac{0.376}{0.45\times8.0^2}=0.0131\U{eV}.\]
+\step{Photon.} $h\nu=E_g+E_e+E_h=1.424+0.0877+0.0131=1.525\U{eV}$, so \[\lambda=\frac{1240}{1.525}=813\U{nm}.\]
+\ans{$\lambda=813\U{nm}$. Thick GaAs emits at $871\U{nm}$, so a thinner layer gives a shorter wavelength.}
+\end{prob}
+
+\begin{prob}{Pumping a laser crystal}
+\meta{topic=lasers; difficulty=2; idea=Write the change of the upper level per second: pump in, decay out.; mistake=Thinking that a longer lifetime is bad for the gain. It lets more atoms collect in the upper level.}
+In a four-level laser crystal the pump lifts $R_p=5.0\times10^{26}$ atoms per $\U{m^3}$ and second to the upper laser level. The level has a lifetime of $\tau=230\U{\mu s}$, and there is no laser light yet. (a) Find $N_2(t)$ from $N_2(0)=0$. (b) Find the steady value. (c) Find the gain coefficient for $\sigma=2.8\times10^{-23}\U{m^2}$.
+\sol
+\step{Rate equation.} \[\dv{N_2}t=R_p-\frac{N_2}\tau.\]
+\step{Solve.} The steady solution is $R_p\tau$. The solution without pump is $Be^{-t/\tau}$. With $N_2(0)=0$ we get $B=-R_p\tau$: \[N_2(t)=R_p\tau\left(1-e^{-t/\tau}\right).\]
+\step{Steady value.} \[N_2=R_p\tau=5.0\times10^{26}\times230\times10^{-6}=1.15\times10^{23}\U{m^{-3}}.\]
+\step{Gain.} In a four-level laser the lower level is almost empty, so $N_2-N_1\approx N_2$: \[\gamma=\sigma N_2=2.8\times10^{-23}\times1.15\times10^{23}=3.22\U{m^{-1}}.\]
+\ans{$N_2(t)=R_p\tau(1-e^{-t/\tau})$, steady value $1.15\times10^{23}\U{m^{-3}}$, gain $3.22\U{m^{-1}}$.}
+\end{prob}
+
+\begin{mcq}{More light below the threshold}
+\meta{topic=photons; difficulty=1; idea=One electron takes the energy of one photon.; mistake=Thinking of light as a steady flow of energy that an electron can collect over time.}
+Red light falls on a metal and no electrons come out. The intensity of the red light is doubled. What happens?
+\opt{Some slow electrons come out.}{Every photon still has too little energy to free an electron.}
+\correct{Still no electrons come out.}{More intensity means more photons, not more energy per photon. If $h\nu<W$, no photon can free an electron.}
+\opt{Electrons come out after a short delay.}{An electron does not collect energy from many weak photons. In the experiments there is no delay.}
+\opt{Twice as many electrons come out.}{This is right above the threshold. Here the number was zero and stays zero.}
+\end{mcq}
+
+\begin{mcq}{A smaller box}
+\meta{topic=schrodinger; difficulty=1; idea=$E_n=n^2h^2/8mL^2$.; mistake=Taking $E\propto1/L$. The momentum goes as $1/L$, but the energy goes as the momentum squared.}
+An electron is in the ground state of a box with infinite walls. The width of the box is halved. What happens to the ground energy?
+\opt{It becomes half as large.}{A smaller box means a shorter wavelength and more energy, not less.}
+\opt{It becomes twice as large.}{The momentum doubles. The energy goes as the momentum squared.}
+\opt{It does not change.}{The energy depends on the width: $E_1=h^2/8mL^2$.}
+\correct{It becomes four times as large.}{$E_1\propto1/L^2$. Half the width gives $2^2=4$ times the energy.}
+\end{mcq}
+
+\begin{mcq}{Three levels or four}
+\meta{topic=lasers; difficulty=2; idea=Compare the number of atoms in the lower laser level before pumping.; mistake=Thinking that more levels simply give more light. The empty lower level is the reason.}
+Why does a four-level laser usually need less pump power than a three-level laser?
+\correct{Its lower laser level is almost empty.}{In a three-level laser the lower level is the ground state, so about half of all atoms must be lifted before there is any gain. With an empty lower level, a few atoms are enough.}
+\opt{Its photons have less energy.}{The photon energy does not decide how many atoms you must pump.}
+\opt{It has no spontaneous emission.}{Every excited level has spontaneous emission.}
+\opt{It does not need population inversion.}{Every laser of this type needs $N_2>N_1$. In a four-level laser it is only easier to reach.}
+\end{mcq}
+
+\begin{mcq}{Reverse bias}
+\meta{topic=devices; difficulty=1; idea=Reverse bias adds to the built-in voltage.; mistake=Mixing forward and reverse bias. Forward bias makes the barrier smaller.}
+A p--n junction is put under reverse bias. What happens to the depletion region?
+\opt{It becomes narrower.}{This is what forward bias does.}
+\opt{It disappears.}{It almost disappears only when a forward voltage close to the built-in voltage is applied.}
+\correct{It becomes wider.}{The voltage across the junction is $V_{bi}+|V|$, and $W$ goes as its square root. A wider region has a smaller capacitance, which makes photodiodes faster.}
+\opt{Its width stays the same, only the current changes.}{The larger voltage needs more uncovered charge, so the region must grow.}
+\end{mcq}

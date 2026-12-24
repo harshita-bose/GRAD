@@ -1,0 +1,10 @@
+{
+  "2.71": { "course": "Optics", "term": "Spring 2009", "by": "George Barbastathis, Colin Sheppard and Se Baek Oh", "slug": "2-71-optics-spring-2009" },
+  "8.03SC": { "course": "Physics III: Vibrations and Waves", "term": "Fall 2016", "by": "Yen-Jie Lee", "slug": "8-03sc-physics-iii-vibrations-and-waves-fall-2016" },
+  "RES.6-007": { "course": "Signals and Systems", "term": "Spring 2011", "by": "Alan V. Oppenheim", "slug": "res-6-007-signals-and-systems-spring-2011" },
+  "8.02X": { "course": "Physics II: Electricity & Magnetism with an Experimental Focus", "term": "Spring 2005", "by": "Peter Dourmashkin and Gunther M. Roland", "slug": "8-02x-physics-ii-electricity-magnetism-with-an-experimental-focus-spring-2005" },
+  "6.007": { "course": "Electromagnetic Energy: From Motors to Lasers", "term": "Spring 2011", "by": "Vladimir Bulović, Rajeev Ram, Steven Leeb, Jeffrey H. Lang and Yu Gu", "slug": "6-007-electromagnetic-energy-from-motors-to-lasers-spring-2011" },
+  "6.974": { "course": "Fundamentals of Photonics: Quantum Electronics", "term": "Spring 2006", "by": "Franz Kärtner", "slug": "6-974-fundamentals-of-photonics-quantum-electronics-spring-2006" },
+  "8.04": { "course": "Quantum Physics I", "term": "Spring 2013", "by": "Allan Adams, Matthew Evans and Barton Zwiebach", "slug": "8-04-quantum-physics-i-spring-2013" },
+  "3.46": { "course": "Photonic Materials and Devices", "term": "Spring 2006", "by": "Lionel C. Kimerling and Sajan Saini", "slug": "3-46-photonic-materials-and-devices-spring-2006" }
+}

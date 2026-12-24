@@ -1,0 +1,387 @@
+=== mock-1-q1
+I: Light can only be trapped when it tries to leave the slower material at a flat angle.
+F: \sin\theta_c=\frac{n_2}{n_1}\qquad(n_1>n_2)
+P: $n_1$ | index where the light is (larger)
+P: $n_2$ | index outside (smaller)
+U: Check the direction: high index → low index.
+U: Check the angle: above $\theta_c$.
+W: Put both together :: Above $\theta_c$ Snell's law asks for a sine above 1. That is impossible, so nothing gets out.
+H: Way of the light | Total reflection?
+T: glass → air, above $\theta_c$ | yes
+T: air → glass | never
+R: Both conditions are needed.
+C: A large angle alone is not enough. The direction must be right too.
+
+=== mock-1-q2
+I: A diverging lens spreads light. It can never collect it at a point, so you only see a small virtual image.
+F: \frac1{s'}=\frac1f-\frac1s\qquad(f<0)
+P: $f$ | negative for a diverging lens
+P: $s'$ | comes out negative: virtual
+U: Both terms on the right are negative.
+U: So $s'<0$ for every real object.
+W: Size :: $|s'|$ is always smaller than $s$, so $m=-s'/s$ is between 0 and 1: upright and smaller.
+H: Lens | Image of a real object
+T: Diverging | always virtual, upright, smaller
+T: Converging | depends on the distance
+R: The peephole in a door is a diverging lens.
+C: Virtual and larger belongs to a magnifying glass, not to this lens.
+
+=== mock-1-q3
+I: Under water the light waves get shorter, so the stripes move closer together.
+F: \Delta y=\frac{\lambda L}{n\,d}
+P: $\lambda/n$ | wavelength in water
+P: $n$ | $1.33$
+U: Replace $\lambda$ by $\lambda/n$.
+U: Compare with the spacing in air.
+W: Compare :: The spacing is divided by $1.33$.
+H: Where | Stripe spacing
+T: Air | $\lambda L/d$
+T: Water | $1.33$ times smaller
+R: Frequency stays, wavelength shrinks.
+C: “Same laser” means the same frequency, not the same wavelength.
+
+=== mock-1-q4
+I: A bigger telescope and bluer light both see finer details.
+F: \theta=\frac{1.22\,\lambda}D
+P: $\lambda$ | on top: half gives half
+P: $D$ | below: double gives half
+U: Do one change at a time.
+U: Multiply both.
+W: Multiply :: $\frac12\times\frac12=\frac14$.
+H: Change | Angle
+T: $\lambda/2$ | $\times\frac12$
+T: $2D$ | $\times\frac12$
+R: A smaller angle is **better**.
+C: Don't count only one of the two changes.
+
+=== mock-1-q5
+I: Gravity pulls the pendulum back. On the Moon the pull is weaker, so it swings slowly.
+F: T=2\pi\sqrt{\frac lg}
+P: $l$ | length
+P: $g$ | gravity, 6 times smaller
+U: $g$ is under the line and under a root.
+U: So $T$ grows by $\sqrt6$.
+W: Put in $g/6$ :: $\sqrt{6}=2.45$ times longer.
+H: Clock | On the Moon
+T: Pendulum | $2.45$ times slower
+T: Mass on a spring | the same
+R: The mass of the pendulum does not matter.
+C: Don't forget the root. It is not 6 times.
+
+=== mock-1-q6
+I: A string on a ball pulls to the middle and never makes the ball faster. The magnetic force does the same.
+F: W=\mathbf F\cdot\mathbf s=0\qquad(\mathbf F\perp\mathbf v)
+P: $\mathbf F$ | magnetic force, always sideways
+P: $\mathbf s$ | the way the particle goes
+U: Look at the angle between force and motion: always $90^\circ$.
+U: $\cos90^\circ=0$.
+W: Result :: No work in any piece of the circle, so none in the whole circle.
+H: Field | Does work?
+T: Magnetic | never
+T: Electric | yes
+R: No work means the speed stays the same.
+C: Force times length of the circle is wrong. The force must point **along** the way.
+
+=== mock-1-q7
+I: In the centre of a ring the pulls from all sides cancel. But the “height” (potential) from all charges adds up.
+F: V=\frac Q{4\pi\varepsilon_0R},\qquad E=0
+P: $E$ | field, an arrow. Arrows can cancel ← →
+P: $V$ | potential, a number. Equal signs add
+P: $R$ | distance of every charge from the centre
+U: Add arrows for $E$.
+U: Add numbers for $V$.
+W: Field :: For every piece there is one on the other side that pushes the opposite way. Sum: 0.
+W: Potential :: All the charge is at the same distance $R$.
+H: Quantity | In the centre
+T: $E$ | $0$
+T: $V$ | $Q/4\pi\varepsilon_0R$
+R: Zero field does not mean zero potential.
+C: Don't treat $V$ as an arrow.
+
+=== mock-1-q8
+I: A clap is so short that it has no single tone. It holds them all.
+F: \int\delta(t)\,e^{-i\omega t}\,\dd t=1
+P: $\delta(t)$ | infinitely short click at $t=0$
+P: $1$ | the same for every $\omega$
+U: The click picks the value at $t=0$.
+U: $e^0=1$.
+W: Result :: 1 at every frequency: a flat spectrum.
+H: Signal | Spectrum
+T: Click | flat, all tones
+T: Endless tone | one line
+R: Shortest in time = widest in frequency.
+C: One single frequency needs a wave that never ends.
+
+=== mock-1-q9
+I: A faster electron has a shorter wave.
+F: \lambda=\frac h{\sqrt{2mK}}
+P: $K$ | kinetic energy, 4 times larger
+P: $\sqrt{2mK}$ | momentum
+U: Take the root of 4.
+U: The momentum is below the line.
+W: Momentum :: $\sqrt4=2$ times larger. So $\lambda$ is half.
+H: Energy | Wavelength
+T: $K$ | $\lambda$
+T: $4K$ | $\lambda/2$
+R: Energy goes with momentum squared.
+C: Don't say 4 times shorter. The root is important.
+
+=== mock-1-q10
+I: Many electrons are added, and most holes get filled. Only a few holes are left.
+F: np=n_i^2
+P: $n$ | electrons, about the number of donors
+P: $p$ | holes
+P: $n_i$ | carriers in pure silicon
+U: $n=10^{16}$.
+U: $p=n_i^2/n$.
+W: Divide :: $10^{20}/10^{16}=10^4\U{cm^{-3}}$.
+H: Carrier | Density
+T: Electrons | $10^{16}\U{cm^{-3}}$
+T: Holes | $10^4\U{cm^{-3}}$
+R: More of one kind always means less of the other.
+C: The number of holes is small but not zero.
+
+=== mock-1-p2
+I: We build a small projector. First we find the picture, then we shape the glass, then we look for the place that gives a picture twice as big.
+F: \frac1s+\frac1{s'}=\frac1f,\qquad m=-\frac{s'}s,\qquad \frac1f=\frac{n-1}R
+P: $s,\ s'$ | object and image distance
+P: $m$ | magnification
+P: $R$ | radius of the one curved side
+U: Lens formula for the picture.
+U: Lens shape formula for the glass.
+U: For a real picture twice as big use $m=-2$.
+W[3]: Where is the picture? :: $1/s'=1/120-1/300=3/600=1/200$, so $s'=200\U{mm}$.
+W[2]: How big? :: $m=-200/300=-0.667$. Upside down, and $10\times0.667=6.67\U{mm}$ tall. It is real, because $s'>0$.
+W[2]: Shape of the glass :: The flat side does nothing: $R=(n-1)f=0.60\times120=72\U{mm}$.
+W[3]: Twice as big :: Real means upside down, so $m=-2$ and $s'=2s$. Then $\frac1s+\frac1{2s}=\frac3{2s}=\frac1{120}$ gives $s=180\U{mm}$ and $s'=360\U{mm}$.
+T: Image | $200\U{mm}$, real, inverted
+T: Height | $6.67\U{mm}$
+T: Radius | $72\U{mm}$
+T: Object for $m=-2$ | $180\U{mm}$
+R: $180\U{mm}$ is between $f$ and $2f$: the projector place.
+C: $m=+2$ would be a magnifying glass, with no picture on a screen.
+
+=== mock-1-p3
+I: A ray walks a distance, passes a lens and walks again. We multiply three small matrices and learn when all rays meet again.
+F: y_2=Ay_1+B\theta_1
+P: $A$ | how much the start height matters
+P: $B$ | how much the start angle matters
+P: $s,\ s'$ | distance before and after the lens
+U: Put the first element on the right.
+U: Image means the angle must not matter: $B=0$.
+W[3]: Multiply :: $$M=\begin{pmatrix}1&s'\\0&1\end{pmatrix}\begin{pmatrix}1&0\\-1/f&1\end{pmatrix}\begin{pmatrix}1&s\\0&1\end{pmatrix}=\begin{pmatrix}1-\frac{s'}f&s+s'-\frac{ss'}f\\-\frac1f&1-\frac sf\end{pmatrix}$$
+W[2]: When is it an image? :: Rays that leave one point at different angles must meet at one height. So the angle must drop out: $B=0$.
+W[2]: Lens formula :: $s+s'=ss'/f$. Divide by $ss'$ and you get $\frac1{s'}+\frac1s=\frac1f$.
+W[3]: Both planes at the focus :: $A=1-1=0$ and $B=f+f-f=f$. So $y_2=f\theta_1=50\times0.0020=0.10\U{mm}$. The start height is multiplied by $A=0$, so it doesn't matter.
+H: Condition | Meaning
+T: $B=0$ | output is an image
+T: $A=0$ | angles become places
+T: Arrival height | $0.10\U{mm}$
+R: At the focus the lens sorts light by direction. That is the Fourier plane.
+C: The first element goes on the right, not on the left.
+
+=== mock-1-p4
+I: White light falls on a thin oil film. Some colours are helped, others cancel. We find which ones, and what happens when we look at a slant.
+F: \text{strong: }2nt=\left(m+\tfrac12\right)\lambda,\qquad \text{weak: }2nt=m\lambda
+P: $n,\ t$ | oil: $1.45$ and $310\U{nm}$
+P: $m$ | $0,1,2,\dots$
+P: $\theta_t$ | angle inside the oil
+U: Count flips first.
+U: Try $m=0,1,2$ and keep the visible ones.
+U: At a slant the path is $2nt\cos\theta_t$.
+W[2]: Flips :: Air → oil goes up in index: flip. Oil → water goes down: no flip. So only the upper wave flips.
+W[3]: Strongest :: $2nt=899\U{nm}$. Divide by $0.5$, $1.5$, $2.5$: $1798$, $599$, $360\U{nm}$. Only $599\U{nm}$ is visible.
+W[2]: Weakest :: Divide by 1, 2, 3: $899$, $450$, $300\U{nm}$. Only $450\U{nm}$ is visible.
+W[3]: At 40 degrees :: Snell: $\sin\theta_t=0.6428/1.45=0.443$, so $\cos\theta_t=0.896$. Then $\lambda=899\times0.896/1.5=537\U{nm}$.
+T: Strongest | $599\U{nm}$, orange
+T: Weakest | $450\U{nm}$, blue
+T: Strongest at $40^\circ$ | $537\U{nm}$, green
+R: At a slant the colour moves towards blue.
+C: Use the angle **inside** the oil for the cosine.
+
+=== mock-1-p5
+I: A grating spreads light into colours. We find where the green goes, how fine it can separate, and how far apart two colours land on the camera.
+F: d\sin\theta=m\lambda,\qquad \frac\lambda{\Delta\lambda}=mN,\qquad x=f\,\Delta\theta
+P: $d$ | line distance
+P: $N$ | number of lit lines
+P: $f$ | focal length of the camera lens
+U: Find $d$ and $N$.
+U: One formula for each question.
+W[2]: First angle :: $d=1\U{mm}/500=2000\U{nm}$. $\sin\theta=532/2000=0.266$, so $\theta=15.4^\circ$.
+W[2]: Highest order :: $2000/532=3.76$. Round down: 3.
+W[3]: Finest difference :: $N=500\times25=12500$, so $\Delta\lambda=532/12500=0.0426\U{nm}$.
+W[3]: On the camera :: $\Delta\theta=\frac{\Delta\lambda}{d\cos\theta}=\frac1{2000\times0.964}=5.19\times10^{-4}\U{rad}$. Times $200\U{mm}$: $0.104\U{mm}$.
+T: First order | $15.4^\circ$
+T: Highest order | 3
+T: Finest difference | $0.0426\U{nm}$
+T: On the camera | $0.104\U{mm}$
+R: Longer focal length spreads the colours further apart.
+C: Round the order **down**.
+
+=== mock-1-p6
+I: A half-wave plate turns the polarisation, and a polariser lets only one direction pass. Together they are a dimmer for laser light.
+F: P=P_0\sin^2(2\theta),\qquad \Delta n\,t=\frac\lambda2
+P: $\theta$ | angle between the light and the fast axis
+P: $2\theta$ | how far the light is turned
+P: $\Delta n$ | index difference of the crystal
+U: Show the turning by splitting the field.
+U: Use Malus for the horizontal polariser.
+U: Set the delay to half a wave.
+W[3]: Why it turns by $2\theta$ :: Split the field: $E\cos\theta$ along the axis, $E\sin\theta$ across. The plate flips the second part to $-E\sin\theta$. The arrow is mirrored at the axis, from $+\theta$ to $-\theta$. That is a turn by $2\theta$.
+W[3]: Power :: The light started vertical ↕ and is now $2\theta$ away from it. The horizontal part is $\sin2\theta$. So $P=P_0\sin^22\theta$, and for $22.5^\circ$: $10\times\sin^245^\circ=5.0\U{mW}$.
+W[2]: Angle for 2.0 mW :: $\sin2\theta=\sqrt{0.20}=0.447$, so $2\theta=26.6^\circ$ and $\theta=13.3^\circ$.
+W[2]: Thickness :: $t=\frac{633\times10^{-9}}{2\times0.0091}=3.48\times10^{-5}\U{m}=34.8\U{\mu m}$.
+H: $\theta$ | Output
+T: $0^\circ$ | $0$
+T: $13.3^\circ$ | $2.0\U{mW}$
+T: $22.5^\circ$ | $5.0\U{mW}$
+T: $45^\circ$ | $10\U{mW}$, all of it
+R: Turn the plate by $45^\circ$ and the light turns by $90^\circ$.
+C: The light turns by $2\theta$, not by $\theta$.
+
+=== mock-1-p7
+I: Electrons fly → into a short magnet and are bent on a piece of a circle. Then we add an electric field that just cancels the bend.
+F: v=\sqrt{\frac{2eU}m},\qquad r=\frac{mv}{eB},\qquad E=vB
+P: $U$ | accelerating voltage
+P: $r$ | radius of the bent path
+P: $w$ | width of the magnet, $2.0\U{cm}$
+U: Voltage → speed → radius.
+U: Draw the piece of circle: $w=r\sin\theta$.
+U: For a straight beam both forces are equal.
+W[2]: Speed :: $\sqrt{2\times1.602\times10^{-19}\times500/9.109\times10^{-31}}=1.33\times10^7\U{m/s}$.
+W[2]: Radius :: $$r=\frac{9.109\times10^{-31}\times1.326\times10^7}{1.602\times10^{-19}\times10^{-3}}=0.0754\U{m}$$
+W[2]: Angle :: $\sin\theta=2.0/7.54=0.265$, so $\theta=15.4^\circ$.
+W[2]: Shift to the side :: $r(1-\cos\theta)=7.54\times(1-0.9642)=0.270\U{cm}$.
+W[2]: Straight beam :: $eE=evB$, so $E=1.326\times10^7\times10^{-3}=1.33\times10^4\U{V/m}$, at $90^\circ$ to the beam and to $\mathbf B$.
+T: Speed | $1.33\times10^7\U{m/s}$
+T: Radius | $7.54\U{cm}$
+T: Angle | $15.4^\circ$
+T: Shift | $2.7\U{mm}$
+T: Field for a straight beam | $1.33\times10^4\U{V/m}$
+R: The charge cancels in the last step.
+C: The path is a circle here. Between electric plates it would be a parabola.
+
+=== mock-1-p8
+I: Half of the gap is glass. Glass weakens the field, so the voltage over the glass part is small.
+F: C=\frac{\varepsilon_0A}{d-t+t/\varepsilon_r}
+P: $d$ | gap, $2.0\U{mm}$
+P: $t$ | thickness of the glass, $1.0\U{mm}$
+P: $\varepsilon_r$ | glass weakens the field 4 times
+P: $A$ | plate area, $0.0100\U{m^2}$
+U: Find the field in each layer.
+U: Add up the voltages.
+U: Divide charge by voltage.
+W[2]: Fields :: With $\sigma=Q/A$: $E_{air}=\sigma/\varepsilon_0$ and $E_{glass}=\sigma/\varepsilon_r\varepsilon_0$.
+W[2]: Voltage :: Field times thickness for each layer: $V=\frac\sigma{\varepsilon_0}\left(d-t+\frac t{\varepsilon_r}\right)$.
+W[2]: Capacitance :: The bracket is $1.0+0.25=1.25\U{mm}$. $$C=\frac{8.854\times10^{-12}\times0.0100}{1.25\times10^{-3}}=7.08\times10^{-11}\U{F}$$
+W[2]: Field values :: Air: $100/1.25\times10^{-3}=8.0\times10^4\U{V/m}$. Glass: 4 times less, $2.0\times10^4\U{V/m}$.
+W[2]: Energy :: $\frac12\times7.08\times10^{-11}\times100^2=3.54\times10^{-7}\U{J}$.
+T: Capacitance | $70.8\U{pF}$
+T: Field in air | $8.0\times10^4\U{V/m}$
+T: Field in glass | $2.0\times10^4\U{V/m}$
+T: Energy | $3.54\times10^{-7}\U{J}$
+R: Check: $80\U{V}$ over the air plus $20\U{V}$ over the glass is $100\U{V}$.
+C: The field is not $V/d$ everywhere. The layers are different.
+
+=== mock-1-p9
+I: Two equal flashes come one after the other. Their spectra interfere and make fringes, just like a double slit but in time.
+F: |Y|^2=4|X|^2\cos^2\frac{\omega T}2,\qquad T=\frac1{\text{fringe spacing}}
+P: $X$ | spectrum of one flash
+P: $T$ | time between the flashes
+P: $a$ | how fast one flash dies away
+U: Transform one flash.
+U: The second one brings a factor $e^{-i\omega T}$.
+U: Read the delay from the fringes.
+W[3]: One flash :: Left half and right half: $X=\frac1{a-i\omega}+\frac1{a+i\omega}=\frac{2a}{a^2+\omega^2}$.
+W[2]: Two flashes :: The delay adds a phase: $Y=X(1+e^{-i\omega T})$.
+W[2]: Square :: $|1+e^{-i\omega T}|^2=2+2\cos\omega T=4\cos^2\frac{\omega T}2$. So $|Y|^2=\frac{16a^2}{(a^2+\omega^2)^2}\cos^2\frac{\omega T}2$.
+W[3]: Delay :: The fringes repeat every $1/T$ in Hz. So $T=1/(2.0\times10^{12})=0.50\U{ps}$. Light runs $2.998\times10^8\times5.0\times10^{-13}=1.50\times10^{-4}\U{m}$ in this time.
+T: One flash | $2a/(a^2+\omega^2)$
+T: Delay | $0.50\U{ps}$
+T: Path difference | $0.150\U{mm}$
+R: Fringes close together mean a long delay.
+C: In Hz the spacing is $1/T$. With $\omega$ it would be $2\pi/T$.
+
+=== mock-1-p10
+I: First a filter that weakens slow signals, then an amplifier that makes everything 20 times larger.
+F: f_c=\frac1{2\pi RC},\qquad |H|=\frac x{\sqrt{1+x^2}},\qquad \text{gain}=1+\frac{R_f}{R_1}
+P: $f_c$ | border of the filter, $1.0\U{kHz}$
+P: $x=f/f_c$ | how far we are from the border
+P: $R_f,\ R_1$ | feedback resistors
+U: Solve $f_c$ for $R$.
+U: Solve the gain for the resistors.
+U: Multiply filter and amplifier.
+W[2]: Resistor :: $R=1/(2\pi\times10^3\times10^{-8})=1.59\times10^4\U{\Omega}$.
+W[2]: Feedback :: $1+R_f/R_1=20$, so $R_f=19R_1$. For example $19\U{k\Omega}$ and $1.0\U{k\Omega}$.
+W[4]: Gain at 100 Hz :: $x=0.10$, so the filter gives $0.10/\sqrt{1.01}=0.0995$. Together with the amplifier: $20\times0.0995=1.99$. In decibel: $20\log_{10}1.99=5.98\U{dB}$.
+W[2]: Phase :: $90^\circ-\arctan0.10=84.3^\circ$. The output is ahead.
+T: $R$ | $15.9\U{k\Omega}$
+T: $R_f/R_1$ | 19
+T: Gain | $1.99=5.98\U{dB}$
+T: Phase | $+84.3^\circ$
+R: The op-amp takes no current, so it doesn't disturb the filter.
+C: The ratio is 19, not 20. Don't forget the 1.
+
+=== mock-1-p11
+I: A mass on a spring with a little friction. It swings many times while the swings slowly shrink.
+F: x=e^{-\gamma t/2}(A\cos\omega_dt+B\sin\omega_dt),\qquad \omega_d=\sqrt{\omega_0^2-\frac{\gamma^2}4}
+P: $\omega_0=\sqrt{k/m}$ | own frequency
+P: $\gamma=b/m$ | damping rate
+P: $A,\ B$ | from the start
+U: Compare $\gamma$ with $2\omega_0$.
+U: Fit position and speed at the start.
+U: Energy falls as $e^{-\gamma t}$.
+W[2]: Which case? :: $\omega_0=\sqrt{80/0.20}=20$ and $\gamma=0.40/0.20=2.0$. $2.0$ is far below 40, so it is underdamped ($Q=10$).
+W[1]: Real frequency :: $\sqrt{400-1}=19.97\U{s^{-1}}$.
+W[3]: Fit the start :: $x(0)=A=5.0\U{cm}$. Speed zero: $-1.0\times5.0+19.97B=0$, so $B=0.25\U{cm}$. $$x=e^{-t}(5.0\cos19.97t+0.25\sin19.97t)\U{cm}$$
+W[2]: Energy at $1\%$ :: $e^{-2.0t}=0.01$ gives $t=\ln100/2.0=2.30\U{s}$.
+W[2]: Critical friction :: $\gamma=2\omega_0$, so $b=2m\omega_0=2\times0.20\times20=8.0\U{kg/s}$.
+T: $\omega_d$ | $19.97\U{s^{-1}}$
+T: $1\%$ of the energy | after $2.30\U{s}$
+T: Critical $b$ | $8.0\U{kg/s}$
+R: The friction would have to be 20 times stronger to stop the swinging.
+C: $B$ is not zero, even though it starts at rest.
+
+=== mock-1-p12
+I: The electron is on the second floor of a tiny box. Its wave has two humps and is zero in the middle.
+F: \psi_2=\sqrt{\frac2L}\sin\frac{2\pi x}L,\qquad E_n=\frac{n^2h^2}{8mL^2}
+P: $L$ | width, $0.80\U{nm}$
+P: $n=2$ | two half waves
+P: $\langle x\rangle$ | average place
+U: Find $E_1$, then multiply by $n^2$.
+U: Integrate $\psi^2$ for the chance.
+U: Photon energy = difference of two floors.
+W[1]: Wave :: $\psi_2=\sqrt{\frac2L}\sin\frac{2\pi x}L$.
+W[3]: Energy :: $E_1=\frac{(6.626\times10^{-34})^2}{8\times9.109\times10^{-31}\times(0.80\times10^{-9})^2}=9.41\times10^{-20}\U{J}=0.588\U{eV}$. Times 4: $E_2=2.35\U{eV}$.
+W[3]: First quarter :: Use $\sin^2a=\frac12(1-\cos2a)$: $P=\frac1L\left[x-\frac L{4\pi}\sin\frac{4\pi x}L\right]_0^{L/4}=0.25$.
+W[1]: Average place :: The picture is the same left and right, so $L/2$. But the wave is zero there: the electron is almost never at its average place.
+W[2]: Up to floor 3 :: $(9-4)\times0.588=2.94\U{eV}$, so $\lambda=1240/2.94=422\U{nm}$.
+T: $E_2$ | $2.35\U{eV}$
+T: Chance for the first quarter | $0.25$
+T: Average place | $L/2$, chance zero there
+T: Wavelength | $422\U{nm}$
+R: An average is not always a likely value.
+C: The step from 2 to 3 is $5E_1$, not $E_1$.
+
+=== mock-1-p13
+I: A laser crystal must make up for the light that leaves and gets lost. We find the gain, then the atoms, then the pump power.
+F: R_1R_2\,e^{2\gamma l-2\times0.020}=1,\qquad \Delta N=\frac\gamma\sigma,\qquad P=\frac{\Delta N\,V}\tau\,\frac{hc}{\lambda_p}
+P: $\gamma$ | gain per metre in the crystal
+P: $l$ | length of the crystal, $0.10\U{m}$
+P: $\Delta N$ | extra atoms in the upper level
+P: $V$ | volume of the crystal
+P: $\tau$ | lifetime of the upper level
+U: One round trip: gain = loss.
+U: Divide by $\sigma$ for the atoms.
+U: Replace the atoms that fall down.
+W[3]: Gain :: The total loss (as an exponent) is $0.040-\ln0.90=0.145$. Spread over two passes of the crystal: $0.145/0.20=0.727\U{m^{-1}}$.
+W[1]: Atoms :: $0.727/(2.8\times10^{-23})=2.60\times10^{22}\U{m^{-3}}$.
+W[3]: Cavity :: One round trip is $1.0\U{m}$. Mode spacing: $c/1.0\U{m}=300\U{MHz}$. The trip takes $3.34\U{ns}$ and loses $0.145$, so a photon stays $3.34/0.145=23\U{ns}$.
+W[3]: Pump power :: $V=\pi(2.0\times10^{-3})^2\times0.10=1.26\times10^{-6}\U{m^3}$. One pump photon has $2.46\times10^{-19}\U{J}$. $$P=\frac{2.60\times10^{22}\times1.26\times10^{-6}}{230\times10^{-6}}\times2.46\times10^{-19}=35\U{W}$$
+T: Gain | $0.727\U{m^{-1}}$
+T: Inversion | $2.60\times10^{22}\U{m^{-3}}$
+T: Mode spacing | $300\U{MHz}$
+T: Photon lifetime | $23\U{ns}$
+T: Pump power | $35\U{W}$
+R: The gain only works in the crystal ($0.10\U{m}$), but the modes depend on the whole cavity ($0.50\U{m}$).
+C: The $2\%$ loss happens on **each** pass, so twice per round trip.

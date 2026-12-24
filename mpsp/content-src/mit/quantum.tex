@@ -1,0 +1,116 @@
+% Questions adapted from MIT OpenCourseWare, CC BY-NC-SA 4.0. Every question carries its own credit in \mit{...}.
+\begin{prob}{Photons of light, of a microwave oven and of a laser}
+\mit{id=mit-804-s13-ps1-q3a; course=8.04; ref=Problem Set 1, question 3 (a); file=mit8_04s13_ps1; sol=mit; changes=Units are changed from erg to joule. The cell phone and parts iii and iv are left out.}
+\meta{topic=photons; difficulty=1; idea=One photon has the energy $h\nu=hc/\lambda$. The number per second is the power divided by this energy.; mistake=Mixing eV and J in the last division.}
+\textbf{(a)} Visible light has wavelengths from $400$ to $700\U{nm}$. Find the frequency and the energy of the photons at both ends.
+\textbf{(b)} How many photons per second come from a microwave oven ($2.5\U{GHz}$, $750\U{W}$) and from a small laser ($633\U{nm}$, $1\U{mW}$)?
+\sol
+\step{Frequencies.} $\nu=c/\lambda$:
+\[\nu_{400}=\frac{2.998\times10^8}{4\times10^{-7}}=7.5\times10^{14}\U{Hz},\qquad\nu_{700}=\frac{2.998\times10^8}{7\times10^{-7}}=4.3\times10^{14}\U{Hz}.\]
+\step{Energies.} The shortcut $E(\mathrm{eV})=1240/\lambda(\mathrm{nm})$ gives $1240/400=3.1\U{eV}$ and $1240/700=1.77\U{eV}$. In joule these are $5.0\times10^{-19}\U{J}$ and $2.8\times10^{-19}\U{J}$.
+\step{Microwave oven.} One photon has $E=h\nu=6.626\times10^{-34}\times2.5\times10^9=1.66\times10^{-24}\U{J}$. So
+\[\frac PE=\frac{750}{1.66\times10^{-24}}=4.5\times10^{26}\U{photons/s}.\]
+\step{Laser.} $E=\dfrac{hc}\lambda=\dfrac{6.626\times10^{-34}\times2.998\times10^8}{633\times10^{-9}}=3.14\times10^{-19}\U{J}$. So
+\[\frac{10^{-3}}{3.14\times10^{-19}}=3.2\times10^{15}\U{photons/s}.\]
+\step{Check.} Microwave photons have very little energy, so even a normal power needs a huge number. This is why radio and microwaves look like classical waves.
+\ans{(a) $400\U{nm}$: $7.5\times10^{14}\U{Hz}$, $3.1\U{eV}$. $700\U{nm}$: $4.3\times10^{14}\U{Hz}$, $1.8\U{eV}$. (b) Oven $4.5\times10^{26}$ per second, laser $3.2\times10^{15}$ per second.}
+\end{prob}
+
+\begin{prob}{Double slit with electrons}
+\mit{id=mit-804-s13-ps1-q4; course=8.04; ref=Problem Set 1, question 4 (a, b); file=mit8_04s13_ps1; sol=mit; changes=Part (c) is left out. Lengths are in SI units.}
+\meta{topic=photons; difficulty=2; value=5.49; tol=0.03; unit=pm; idea=Get the momentum from the voltage. Then $\lambda=h/p$ works in the normal double-slit formula.; mistake=Using $\lambda=hc/E$ for electrons. This formula is only for photons.}
+\textbf{(a)} Electrons with momentum $p$ hit two narrow slits with the distance $d$. Find the distance $w$ between neighbouring maxima on a screen at the distance $D$.
+\textbf{(b)} In the experiment of Jönsson (1961) the electrons were accelerated by $50\U{kV}$. The slits were $d=2\U{\mu m}$ apart and the screen was $D=35\U{cm}$ away. Find the de Broglie wavelength (type this one, without relativity) and $w$.
+\sol
+\step{Fringe distance.} Maxima are at $d\sin\theta=m\lambda$. For small angles $\sin\theta\approx y/D$, so $y_m=m\lambda D/d$. With $\lambda=h/p$
+\[w=\frac{\lambda D}d=\frac{hD}{pd}.\]
+\step{Momentum.} The electron gets the energy $eV=p^2/2m_e$:
+\[p=\sqrt{2m_eeV}=\sqrt{2\times9.109\times10^{-31}\times1.602\times10^{-19}\times5\times10^4}=1.21\times10^{-22}\U{kg\,m/s}.\]
+\step{Wavelength.}
+\[\lambda=\frac hp=\frac{6.626\times10^{-34}}{1.21\times10^{-22}}=5.49\times10^{-12}\U{m}=5.49\U{pm}.\]
+\step{Fringes.}
+\[w=\frac{5.49\times10^{-12}\times0.35}{2\times10^{-6}}=9.6\times10^{-7}\U{m}=0.96\U{\mu m}.\]
+\step{Check.} $50\U{keV}$ is about $10\%$ of $m_ec^2=511\U{keV}$. So relativity changes the result a little: the exact value is $5.36\U{pm}$, only $2\%$ less. The fringes are smaller than a wavelength of visible light. Jönsson had to enlarge them with electron lenses.
+\ans{(a) $w=\dfrac{hD}{pd}$. (b) $\lambda=5.49\U{pm}$, $w=0.96\U{\mu m}$.}
+\end{prob}
+
+\begin{prob}{Photons from the sun}
+\mit{id=mit-6007-s11-ps9-q1; course=6.007; ref=Problem Set 9, question 9.1; file=mit6_007s11_ps9; sol=site; changes=MIT asks in part (b) for the energy that is transferred. Here the momentum is asked, because it gives the push.}
+\meta{topic=photons; difficulty=2; idea=Power divided by photon energy gives the number. Power divided by $c$ gives the force.; mistake=Using the full surface $4\pi R^2$ of the earth. The sunlight meets only the disk $\pi R^2$.}
+Sunlight brings about $1000\U{W/m^2}$ to the ground. Take all of it at $\lambda=500\U{nm}$.
+
+\textbf{(a)} How many photons hit $1\U{m^2}$ per second?
+\textbf{(b)} How much momentum does one photon give if it is reflected straight back, and if it is absorbed?
+\textbf{(c)} The earth has the radius $6371\U{km}$. $30\%$ of the light is reflected and the rest is absorbed. How large is the force of the sunlight on the earth?
+\sol
+\step{Energy of one photon.}
+\[E=\frac{hc}\lambda=\frac{6.626\times10^{-34}\times2.998\times10^8}{5\times10^{-7}}=3.97\times10^{-19}\U{J}.\]
+\step{Number of photons.}
+\[N=\frac{1000}{3.97\times10^{-19}}=2.5\times10^{21}\U{m^{-2}s^{-1}}.\]
+\step{Momentum of one photon.}
+\[p=\frac h\lambda=\frac{6.626\times10^{-34}}{5\times10^{-7}}=1.33\times10^{-27}\U{kg\,m/s}.\]
+Absorbed: the photon gives $p$. Reflected: its momentum turns from $+p$ to $-p$, so it gives $2p=2.65\times10^{-27}\U{kg\,m/s}$.
+\step{Pressure.} The momentum per second and area is $Np=I/c$ for absorbed light, and $2I/c$ for reflected light. With the two parts
+\[P_{rad}=\frac Ic(0.7+2\times0.3)=1.3\,\frac Ic=1.3\times\frac{1000}{2.998\times10^8}=4.3\times10^{-6}\U{Pa}.\]
+\step{Force.} The light meets the disk $\pi R^2=\pi\times(6.371\times10^6)^2=1.28\times10^{14}\U{m^2}$:
+\[F=4.3\times10^{-6}\times1.28\times10^{14}=5.5\times10^8\U{N}.\]
+Here we treat all reflected light as if it went straight back.
+\step{Check.} The gravity between sun and earth is $3.5\times10^{22}\U{N}$, more than $10^{13}$ times larger. The light does not push the earth away.
+\ans{(a) $2.5\times10^{21}$ per second. (b) $2.65\times10^{-27}\U{kg\,m/s}$ reflected, $1.33\times10^{-27}\U{kg\,m/s}$ absorbed. (c) About $5.5\times10^8\U{N}$.}
+\end{prob}
+
+\begin{prob}{Superposition in the infinite well}
+\mit{id=mit-804-s13-ps4-q3; course=8.04; ref=Problem Set 4, question 3 (a, b, d, e); file=mit8_04s13_ps4; sol=mit; changes=Parts (c), (f) and (g) are left out. The states are counted from $n=1$, as in the rest of this site. MIT counts from 0.}
+\meta{topic=schrodinger; difficulty=2; value=6; tol=0.01; unit=E₁; idea=Each part of the state turns with its own phase. The squares of the coefficients are the probabilities.; mistake=Using the coefficients themselves as probabilities. You have to square them.}
+A particle in an infinite well has the energies $E_n=n^2E_1$, $n=1,2,3,\dots$ At $t=0$ its state is
+\[\psi(x,0)=\frac1{\sqrt6}\phi_1(x)+\frac1{\sqrt3}\phi_2(x)+\frac1{\sqrt2}\phi_3(x).\]
+\textbf{(a)} Write $\psi(x,t)$. \textbf{(b)} Which energies can be measured, and with which probabilities? \textbf{(c)} What is the average energy, in units of $E_1$? (Type this one.) \textbf{(d)} A measurement at $t_1$ gives $E_3$. What is the state after this?
+\sol
+\step{Time dependence.} Every state with a definite energy gets the factor $e^{-iE_nt/\hbar}$:
+\[\psi(x,t)=\frac1{\sqrt6}\phi_1e^{-iE_1t/\hbar}+\frac1{\sqrt3}\phi_2e^{-4iE_1t/\hbar}+\frac1{\sqrt2}\phi_3e^{-9iE_1t/\hbar}.\]
+\step{Probabilities.} They are the squares of the coefficients:
+\[P(E_1)=\tfrac16,\qquad P(4E_1)=\tfrac13,\qquad P(9E_1)=\tfrac12 .\]
+The sum is $\frac16+\frac26+\frac36=1$. Good. The phase factors have the size 1, so the probabilities do not change with time.
+\step{Average energy.}
+\[\langle E\rangle=\tfrac16E_1+\tfrac13\cdot4E_1+\tfrac12\cdot9E_1=\frac{1+8+27}6E_1=6E_1 .\]
+It is constant in time.
+\step{After the measurement.} The state is now the one that belongs to the measured energy: $\psi(x,t)=\phi_3(x)\,e^{-iE_3(t-t_1)/\hbar}$, up to a constant phase. Every later measurement gives $E_3=9E_1$ with certainty.
+\step{Check.} $6E_1$ lies between $E_1$ and $9E_1$. But no single measurement can ever give $6E_1$, because it is not one of the allowed energies.
+\ans{(a) See step 1. (b) $E_1$, $4E_1$, $9E_1$ with $\frac16$, $\frac13$, $\frac12$. (c) $\langle E\rangle=6E_1$. (d) $\phi_3$, and the energy stays $9E_1$.}
+\end{prob}
+
+\begin{prob}{Pump power at the laser threshold}
+\mit{id=mit-6974-s06-final-q8; course=6.974; ref=Final exam, question 8 (b); file=final_exam; sol=site; changes=Only part (b) is used. The rate equations are explained in words.}
+\meta{topic=lasers; difficulty=2; value=0.415; tol=0.02; unit=W; idea=At threshold the gain per round trip is equal to the loss per round trip.; mistake=Counting the length twice. In a ring the light passes the output mirror and the medium once per round trip.}
+A four-level ring laser has the cross section $\sigma=3\times10^{-19}\U{cm^2}$ for stimulated emission, the upper-level lifetime $\tau_L=3\U{\mu s}$, the mode area $A=10^{-4}\U{cm^2}$, the cavity length $L=1\U{m}$ and one output mirror with $1\%$ transmission. There are no other losses. $N_2$ is the number of atoms in the upper level in the mode, and the lower level is empty.
+
+Find the smallest pump rate $R_P$ (atoms per second) for laser action. Which pump power is this for pump photons of $532\U{nm}$? (Type the power.)
+\sol
+\step{Gain per round trip.} The $N_2$ atoms are spread over the area $A$. One photon that passes them meets the total cross section $\sigma N_2$ on the area $A$. So the gain per round trip is $\sigma N_2/A$.
+\step{Loss per round trip.} $1\%$ leaves through the mirror. The loss is $T=0.01$.
+\step{Threshold.} Gain equals loss:
+\[\frac{\sigma N_2}A=T\ \Rightarrow\ N_2=\frac{TA}\sigma=\frac{0.01\times10^{-4}\U{cm^2}}{3\times10^{-19}\U{cm^2}}=3.33\times10^{12}.\]
+\step{Pump rate.} Just below threshold there is almost no light in the cavity. Atoms leave the upper level only by spontaneous decay, at the rate $N_2/\tau_L$. The pump must replace them:
+\[R_P=\frac{N_2}{\tau_L}=\frac{3.33\times10^{12}}{3\times10^{-6}\U{s}}=1.11\times10^{18}\U{s^{-1}}.\]
+\step{Pump power.} One pump photon has $E=hc/\lambda=3.73\times10^{-19}\U{J}$. If every photon lifts one atom,
+\[P=R_PE=1.11\times10^{18}\times3.73\times10^{-19}=0.415\U{W}.\]
+\step{Check with the photon lifetime.} In a ring $\tau_p=L/(cT)$, and the condition from the rate equation is $\sigma cN_2/V=1/\tau_p$ with $V=AL$. Put $\tau_p$ in: $\sigma cN_2/(AL)=cT/L$. The factors $c$ and $L$ cancel, and we get the same threshold. The cavity length does not matter.
+\ans{$R_P=1.11\times10^{18}\U{s^{-1}}$, which is a pump power of $0.42\U{W}$.}
+\end{prob}
+
+\begin{prob}{Band gap and current of an LED}
+\mit{id=mit-6007-s11-ps10-q1; course=6.007; ref=Problem Set 10, question 10.1 (a, b and last part); file=mit6_007s11_ps10; sol=site; changes=The part on lumens is left out. The drawing of part (a) is described in words.}
+\meta{topic=devices; difficulty=1; value=1.91; tol=0.01; unit=eV; idea=The photon energy is close to the band gap. The resistor fixes the current.; mistake=Putting the full $30\U{V}$ on the LED. Almost all of the voltage is across the resistor.}
+\textbf{(a)} What happens to the energy bands of a p--n LED when a forward voltage is applied?
+\textbf{(b)} Which band gap is needed for red light at $650\U{nm}$ (type this one) and for green light at $510\U{nm}$?
+\textbf{(c)} An LED burns out above $65\U{mA}$. It is in series with $400\U{\Omega}$ and a supply of $30\U{V}$. Its own voltage is small compared with that of the resistor. Is it safe?
+\sol
+\step{Bands.} Without a voltage the Fermi level is the same everywhere. The bands on the p side are higher by $eV_{bi}$. This step keeps electrons on the n side and holes on the p side. A forward voltage $V$ (plus on the p side) makes the step smaller: $e(V_{bi}-V)$. The Fermi levels of the two sides are now $eV$ apart. Electrons and holes meet in the junction and give photons.
+\step{Band gaps.} $E_g\approx h\nu=1240/\lambda(\mathrm{nm})$ in eV:
+\[E_{650}=\frac{1240}{650}=1.91\U{eV},\qquad E_{510}=\frac{1240}{510}=2.43\U{eV}.\]
+\step{Current.} With a small LED voltage nearly all of the $30\U{V}$ is on the resistor:
+\[I\approx\frac{30\U{V}}{400\U{\Omega}}=75\U{mA}>65\U{mA}.\]
+\step{Decide.} It is not safe. To stay below $65\U{mA}$ the resistor must be at least $30/0.065=462\U{\Omega}$, or the voltage at most $0.065\times400=26\U{V}$.
+\step{Check.} A real red LED has about $2\U{V}$. Then $I=28/400=70\U{mA}$. This is still too much, so the answer does not depend on the approximation.
+\ans{(a) The step between the bands gets smaller by $eV$, and carriers flow into the junction. (b) $1.91\U{eV}$ and $2.43\U{eV}$. (c) No. The current is about $75\U{mA}$.}
+\end{prob}

@@ -1,0 +1,10 @@
+---
+const d: Record<string, string> = {
+  optics: 'M0 36H340M110 8c14 18 14 38 0 56c-14-18-14-38 0-56ZM0 18H110L260 54M0 54H110L260 18',
+  fourier: 'M0 60H60V18H100V60H140 M170 60' + Array.from({ length: 81 }, (_, i) => { const x = (i - 40) / 5; return `L${170 + i * 2} ${(56 - 44 * (x ? Math.sin(x) / x : 1)).toFixed(1)}`; }).join(''),
+  waves: 'M0 36' + Array.from({ length: 171 }, (_, i) => `L${i * 2} ${(36 - 28 * Math.exp(-i / 70) * Math.cos(i / 6)).toFixed(1)}`).join(''),
+  em: 'M20 58' + Array.from({ length: 151 }, (_, i) => { const t = i / 8; return `L${(20 + 16 * (t - Math.sin(t))).toFixed(1)} ${(58 - 22 * (1 - Math.cos(t))).toFixed(1)}`; }).join('') + 'M0 58H340',
+  quantum: 'M90 64V8M250 64V8M90 64H250M90 50' + Array.from({ length: 41 }, (_, i) => `L${90 + i * 4} ${(50 - 12 * Math.sin((i / 40) * Math.PI)).toFixed(1)}`).join('') + 'M90 24' + Array.from({ length: 41 }, (_, i) => `L${90 + i * 4} ${(24 - 11 * Math.sin((i / 20) * Math.PI)).toFixed(1)}`).join(''),
+};
+---
+<svg class="art" viewBox="0 0 340 72" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><path d={d[Astro.props.id]} fill="none" stroke="currentColor" stroke-width="1.8" /></svg>

@@ -1,0 +1,127 @@
+% Questions adapted from MIT OpenCourseWare, CC BY-NC-SA 4.0. Every question carries its own credit in \mit{...}.
+\begin{prob}{Fourier coefficients without integrals}
+\mit{id=mit-res6007-hw07-p3; course=RES.6-007; ref=Lecture 7 problems, P7.3 (a, b); file=mitres_6_007s11_hw07; sol=mit; changes=Part (c) is left out. The imaginary unit is written as $i$ and the coefficients as $c_k$.}
+\meta{topic=series; difficulty=1; idea=Write every sine and cosine with Euler’s formula. Then read off the coefficients.; mistake=Starting long integrals. A sum of a few sines already is its Fourier series.}
+Find the coefficients $c_k$ of the Fourier series $x(t)=\sum_kc_ke^{ik\omega_0t}$ for
+
+\textbf{(a)} $x(t)=\sin\left(10\pi t+\dfrac\pi6\right)$, \textbf{(b)} $x(t)=1+\cos(2\pi t)$.
+\sol
+\step{Use Euler’s formula.}
+\[\cos\phi=\frac{e^{i\phi}+e^{-i\phi}}2,\qquad\sin\phi=\frac{e^{i\phi}-e^{-i\phi}}{2i}.\]
+\step{Signal (a).} The fundamental frequency is $\omega_0=10\pi$. Then
+\[x(t)=\frac{e^{i\pi/6}}{2i}e^{i\omega_0t}-\frac{e^{-i\pi/6}}{2i}e^{-i\omega_0t}.\]
+Compare with the series. The factor of $e^{i\omega_0t}$ is $c_1$ and the factor of $e^{-i\omega_0t}$ is $c_{-1}$.
+\step{Simplify.} Use $\frac1i=e^{-i\pi/2}$ and $-\frac1i=e^{i\pi/2}$:
+\[c_1=\tfrac12e^{i(\pi/6-\pi/2)}=\tfrac12e^{-i\pi/3},\qquad c_{-1}=\tfrac12e^{i\pi/3}.\]
+All other $c_k$ are zero.
+\step{Signal (b).} Now $\omega_0=2\pi$ and
+\[x(t)=1+\tfrac12e^{i\omega_0t}+\tfrac12e^{-i\omega_0t}.\]
+So $c_0=1$ and $c_1=c_{-1}=\frac12$.
+\step{Check.} For a real signal $c_{-1}$ must be the complex conjugate of $c_1$. This is true in both cases. Also $c_0$ is the average: $0$ for (a) and $1$ for (b).
+\ans{(a) $\omega_0=10\pi$, $c_{\pm1}=\frac12e^{\mp i\pi/3}$, all others 0. (b) $\omega_0=2\pi$, $c_0=1$, $c_{\pm1}=\frac12$, all others 0.}
+\end{prob}
+
+\begin{prob}{Three simple transforms}
+\mit{id=mit-res6007-hw08-p2; course=RES.6-007; ref=Lecture 8 problems, P8.2; file=mitres_6_007s11_hw08; sol=mit; changes=The imaginary unit is written as $i$. Size and phase are given as formulas, not as sketches.}
+\meta{topic=transform; difficulty=1; idea=Put the signal in the definition. A delta function or a step makes the integral short.; mistake=Forgetting that the step function changes the lower limit of the integral to 0.}
+Find the Fourier transform of each signal, and its size and phase:
+
+\textbf{(a)} $\delta(t-5)$, \textbf{(b)} $e^{-at}u(t)$ with $a>0$, \textbf{(c)} $e^{(-1+2i)t}u(t)$.
+\sol
+\step{Signal (a).} The delta function picks out the value of the rest at $t=5$:
+\[X(\omega)=\int\delta(t-5)e^{-i\omega t}\dd t=e^{-5i\omega}.\]
+The size is $1$ at all frequencies. The phase is $-5\omega$, a straight line. A delay changes only the phase.
+\step{Signal (b).} The step function is zero for $t<0$, so the integral starts at 0:
+\[X(\omega)=\int_0^\infty e^{-(a+i\omega)t}\dd t=\left[-\frac{e^{-(a+i\omega)t}}{a+i\omega}\right]_0^\infty=\frac1{a+i\omega}.\]
+The upper limit gives 0 because $e^{-at}\to0$.
+\step{Size and phase of (b).}
+\[|X|=\frac1{\sqrt{a^2+\omega^2}},\qquad\arg X=-\arctan\frac\omega a .\]
+The size is largest at $\omega=0$. This is a low-pass shape.
+\step{Signal (c).} The exponent is $-(1+i(\omega-2))t$. This is signal (b) with $a=1$ and with $\omega-2$ in the place of $\omega$:
+\[X(\omega)=\frac1{1+i(\omega-2)},\qquad|X|=\frac1{\sqrt{1+(\omega-2)^2}},\qquad\arg X=-\arctan(\omega-2).\]
+The factor $e^{2it}$ moves the whole spectrum by 2 to the right.
+\step{Check.} $X(0)$ must be the area of $x(t)$. For (b) the area is $\int_0^\infty e^{-at}\dd t=1/a$, and $X(0)=1/a$. Good.
+\ans{(a) $e^{-5i\omega}$. (b) $\dfrac1{a+i\omega}$. (c) $\dfrac1{1+i(\omega-2)}$.}
+\end{prob}
+
+\begin{prob}{Solve a differential equation with the transform}
+\mit{id=mit-res6007-hw09-p7; course=RES.6-007; ref=Lecture 9 problems, P9.7; file=mitres_6_007s11_hw09; sol=mit; changes=The imaginary unit is written as $i$.}
+\meta{topic=transform; difficulty=2; idea=The transform turns $\dd/\dd t$ into the factor $i\omega$. The differential equation becomes a normal equation.; mistake=Transforming back $\frac1{(1+i\omega)(2+i\omega)}$ as a product. Use partial fractions first.}
+The output $y(t)$ of a system and its input $x(t)$ are related by
+\[\dv yt+2y=x(t).\]
+\textbf{(a)} Find the frequency response $H(\omega)=Y(\omega)/X(\omega)$. \textbf{(b)} The input is $x(t)=e^{-t}u(t)$. Find $Y(\omega)$. \textbf{(c)} Find $y(t)$.
+\sol
+\step{Transform the equation.} The derivative gives $i\omega Y$:
+\[i\omega Y+2Y=X\ \Rightarrow\ H(\omega)=\frac YX=\frac1{2+i\omega}.\]
+Its size is $\dfrac1{\sqrt{4+\omega^2}}$ and its phase is $-\arctan\dfrac\omega2$.
+\step{Transform the input.} From the table, $e^{-t}u(t)$ has the transform $\dfrac1{1+i\omega}$. So
+\[Y(\omega)=H(\omega)X(\omega)=\frac1{(2+i\omega)(1+i\omega)}.\]
+\step{Split into partial fractions.} Write
+\[\frac1{(2+i\omega)(1+i\omega)}=\frac A{1+i\omega}+\frac B{2+i\omega}.\]
+Multiply by both brackets: $1=A(2+i\omega)+B(1+i\omega)$. The terms with $i\omega$ give $A+B=0$. The other terms give $2A+B=1$. So $A=1$ and $B=-1$.
+\step{Go back to time.}
+\[Y=\frac1{1+i\omega}-\frac1{2+i\omega}\ \Rightarrow\ y(t)=\left(e^{-t}-e^{-2t}\right)u(t).\]
+\step{Check.} For $t>0$: $\dot y+2y=-e^{-t}+2e^{-2t}+2e^{-t}-2e^{-2t}=e^{-t}$, which is $x(t)$. Also $y(0)=0$, as it must be for a system that starts at rest.
+\ans{(a) $H=\dfrac1{2+i\omega}$. (b) $Y=\dfrac1{(1+i\omega)(2+i\omega)}$. (c) $y(t)=(e^{-t}-e^{-2t})u(t)$.}
+\end{prob}
+
+\begin{prob}{At which frequency is the output one third?}
+\mit{id=mit-res6007-hw09-p11; course=RES.6-007; ref=Lecture 9 problems, P9.11; file=mitres_6_007s11_hw09; sol=mit; changes=Units are added to the answer.}
+\meta{topic=circuits; difficulty=1; value=2.236; tol=0.01; unit=rad/s; idea=A cosine stays a cosine. Its amplitude is multiplied by $|H(\omega_0)|$.; mistake=Setting $H=\frac13$ instead of $|H|=\frac13$.}
+A system obeys $\dv yt+2y=A\cos\omega_0t$ ($t$ in seconds). For which $\omega_0$ has $y(t)$ the amplitude $A/3$?
+\sol
+\step{Find the frequency response.} Use $x=Ae^{i\omega_0t}$ and $y=Ye^{i\omega_0t}$. The equation becomes $(i\omega_0+2)Y=A$, so
+\[H(\omega_0)=\frac YA=\frac1{2+i\omega_0}.\]
+\step{Take the size.}
+\[|H|=\frac1{\sqrt{4+\omega_0^2}}.\]
+\step{Set it to one third.} $\sqrt{4+\omega_0^2}=3$, so $\omega_0^2=9-4=5$ and $\omega_0=\sqrt5=2.236\U{rad/s}$.
+\step{Check.} At $\omega_0=0$ the amplitude is $A/2$, the largest value. $A/3$ is smaller, so a solution exists. The equation is the same as for an RC low-pass filter with $1/RC=2\U{s^{-1}}$.
+\ans{$\omega_0=\sqrt5\approx2.24\U{rad/s}$.}
+\end{prob}
+
+\begin{prob}{Different cosines, same samples}
+\mit{id=mit-res6007-hw16-p1; course=RES.6-007; ref=Lecture 16 problems, P16.1; file=mitres_6_007s11_hw16; sol=mit; changes=None apart from small edits of the wording.}
+\meta{topic=sampling; difficulty=1; idea=A cosine does not change when you add $2\pi$ to its phase from one sample to the next.; mistake=Giving only the lowest frequency. Samples alone never tell you which of the many frequencies was there.}
+The samples $x[n]=(-1)^n$ come from the signal $x(t)=\cos\omega_0t$, taken every $T=10^{-3}\U{s}$. So $\cos(\omega_0nT)=(-1)^n$. Find three different possible values of $\omega_0$.
+\sol
+\step{Write the condition.} $(-1)^n=\cos(\pi n)$. So we need $\cos(\omega_0Tn)=\cos(\pi n)$ for all whole $n$.
+\step{Add full turns.} The cosine is the same if the phase per sample is larger by a multiple of $2\pi$:
+\[\omega_0T=\pi+2\pi k,\qquad k=0,1,2,\dots\]
+\step{Put in the numbers.} With $T=10^{-3}\U{s}$
+\[\omega_0=(1+2k)\,1000\pi\U{rad/s}=1000\pi,\ 3000\pi,\ 5000\pi\U{rad/s}.\]
+\step{Say it with $f$.} These are $500$, $1500$ and $2500\U{Hz}$. The sampling rate is $1000\U{Hz}$. They differ by exactly the sampling rate. This is aliasing.
+\step{Check.} For $1500\U{Hz}$ the phase per sample is $3\pi$, and $\cos3\pi n=(-1)^n$. Correct.
+\ans{$\omega_0=1000\pi$, $3000\pi$ and $5000\pi\U{rad/s}$ ($500$, $1500$, $2500\U{Hz}$).}
+\end{prob}
+
+\begin{prob}{Sample and rebuild a cosine}
+\mit{id=mit-res6007-hw16-p3; course=RES.6-007; ref=Lecture 16 problems, P16.3; file=mitres_6_007s11_hw16; sol=mit; changes=The block diagram is described in words.}
+\meta{topic=sampling; difficulty=2; idea=Compare each frequency with half the sampling rate. Above it, the filter gives back the alias.; mistake=Forgetting that the phase changes its sign when the alias is folded back.}
+The signal $x(t)=\cos(2\pi f_0t+\theta)$ is sampled every $T=1\U{ms}$. An ideal low-pass filter with the cut-off $1/(2T)=500\U{Hz}$ builds a signal $x_r(t)$ from the samples. Find $x_r(t)$ for
+
+\textbf{(a)} $f_0=250\U{Hz}$, $\theta=\pi/4$, \textbf{(b)} $f_0=750\U{Hz}$, $\theta=\pi/2$, \textbf{(c)} $f_0=500\U{Hz}$, $\theta=\pi/2$.
+\sol
+\step{Find the limit.} The sampling rate is $f_s=1/T=1000\U{Hz}$. Signals below $f_s/2=500\U{Hz}$ come back unchanged.
+\step{Case (a).} $250<500$, so nothing is lost: $x_r(t)=\cos(500\pi t+\frac\pi4)$.
+\step{Case (b).} $750>500$. The alias has the frequency $750-1000=-250\U{Hz}$. The samples are
+\[\cos\left(2\pi\cdot750\,nT+\tfrac\pi2\right)=\cos\left(-2\pi\cdot250\,nT+\tfrac\pi2\right)=\cos\left(2\pi\cdot250\,nT-\tfrac\pi2\right).\]
+The first step takes away $2\pi n$. The last step uses $\cos(-\phi)=\cos\phi$. So $x_r(t)=\cos(500\pi t-\frac\pi2)=\sin(500\pi t)$.
+\step{Case (c).} The samples are $\cos(\pi n+\frac\pi2)$. This is zero for every $n$, because the samples are taken exactly where the signal crosses zero. So $x_r(t)=0$.
+\step{Check.} Case (c) shows why the rule is $f_s>2f_{max}$ and not $f_s=2f_{max}$. At exactly two samples per period the signal can be lost completely.
+\ans{(a) $\cos(500\pi t+\pi/4)$. (b) $\cos(500\pi t-\pi/2)$, an alias at $250\U{Hz}$. (c) $0$.}
+\end{prob}
+
+\begin{prob}{Data rate of a long fibre}
+\mit{id=mit-346-s06-hw2-q2; course=3.46; ref=Homework 2, question 2; file=3_46homework_2; sol=site; changes=The criterion for the maximum rate is stated.}
+\meta{topic=pulses; difficulty=2; value=0.62; tol=0.05; unit=Gbit/s; idea=Turn the line width in Hz into nm. Then dispersion gives the time spread.; mistake=Using $\Delta\nu$ directly in $\Delta t=D\,L\,\Delta\lambda$. The unit of $D$ asks for nm.}
+A fibre link is $100\U{km}$ long. The laser has $\lambda=1.55\U{\mu m}$ and a line width of $\Delta\nu=100\U{GHz}$. The dispersion of the material is $D=20\U{ps/(km\,nm)}$. Estimate the maximum data rate in Gbit/s. Use the rule that a pulse may spread by at most one bit period.
+\sol
+\step{Convert the line width.} From $\nu=c/\lambda$ the sizes of small changes are related by $\Delta\nu=c\,\Delta\lambda/\lambda^2$. So
+\[\Delta\lambda=\frac{\lambda^2\Delta\nu}c=\frac{(1.55\times10^{-6})^2\times10^{11}}{2.998\times10^8}=8.0\times10^{-10}\U{m}=0.80\U{nm}.\]
+\step{Find the time spread.}
+\[\Delta t=D\,L\,\Delta\lambda=20\times100\times0.80=1.6\times10^3\U{ps}=1.6\U{ns}.\]
+\step{Find the data rate.} One bit must last at least as long as the spread:
+\[B\approx\frac1{\Delta t}=\frac1{1.6\times10^{-9}\U{s}}=0.62\times10^9\U{s^{-1}}=0.62\U{Gbit/s}.\]
+\step{Check.} Some books are stricter and use $B=\frac1{2\Delta t}$ or $\frac1{4\Delta t}$. Then the number is 2 or 4 times smaller. The order of magnitude is the same. A laser with a narrow line, or fibre with small $D$, allows much more.
+\ans{$\Delta\lambda=0.80\U{nm}$, $\Delta t=1.6\U{ns}$, so about $0.6\U{Gbit/s}$.}
+\end{prob}

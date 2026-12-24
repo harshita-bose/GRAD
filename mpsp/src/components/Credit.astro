@@ -1,0 +1,10 @@
+---
+import type { Problem } from '../content.config';
+import Md from './Md.astro';
+interface Props { s: NonNullable<Problem['source']> }
+const { s } = Astro.props;
+---
+<div class="credit" data-no-index>
+  <p><strong>Source.</strong> Adapted from {s.by}, <em><a href={s.home}>{s.course}</a></em>, {s.term}, MIT OpenCourseWare. <a href={s.url}>{s.ref}</a>. Licence: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license">CC BY-NC-SA 4.0</a> (<a href="https://ocw.mit.edu/terms">OCW terms</a>).</p>
+  <p>Changes: <Md text={s.changes} inline /> The explanation was rewritten for this version in a simple step-by-step style{s.solution === 'mit' && ', based on the solution MIT published'}. It is not by MIT.</p>
+</div>

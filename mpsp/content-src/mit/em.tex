@@ -1,0 +1,129 @@
+% Questions adapted from MIT OpenCourseWare, CC BY-NC-SA 4.0. Every question carries its own credit in \mit{...}.
+\begin{prob}{From a capacitor into a magnetic field}
+\mit{id=mit-802x-s05-pq3a-p2; course=8.02X; ref=Practice Quiz 3 (version a), problem 2; file=802_05_prct_qz3a; sol=site; changes=The sketches are described in words, and formulas for the results are asked.}
+\meta{topic=motion; difficulty=2; idea=The electric field gives the energy. The magnetic field only bends the path.; mistake=Letting the magnetic field change the kinetic energy. Its force is always at right angles to the velocity.}
+A particle with charge $Q>0$ and mass $m$ starts from rest at the positive plate of a capacitor. The voltage is $\Delta V=1000\U{V}$ and the plates are $D=1\U{mm}$ apart. It flies to the right through a small hole in the second plate, into a uniform magnetic field $B$ that points out of the page. The particle is slow compared with light.
+
+\textbf{(a)} How does the kinetic energy change along the path? \textbf{(b)} What is the path in the magnetic field? \textbf{(c)} A second particle has the charge $4Q$ and the same mass. Compare its path.
+\sol
+\step{Energy in the capacitor.} The field between the plates is uniform, $E=\Delta V/D$. The force is $QE$, so after the path $L$ the energy is
+\[K(L)=QE\,L=Q\,\Delta V\,\frac LD\qquad(0\le L\le D).\]
+It grows in a straight line up to $K=Q\,\Delta V$ at the hole.
+\step{Energy in the magnetic field.} The force $Q\,\mathbf v\times\mathbf B$ is at right angles to $\mathbf v$. It does no work. So $K=Q\,\Delta V$ stays constant.
+\step{Direction of the force.} $\mathbf v$ points to the right ($\hat x$) and $\mathbf B$ out of the page ($\hat z$). $\hat x\times\hat z=-\hat y$. So the force is down, and the particle turns clockwise.
+\step{Radius.} From $Q\,\Delta V=\frac12mv^2$ we get $v=\sqrt{2Q\,\Delta V/m}$. The magnetic force keeps the particle on a circle:
+\[QvB=\frac{mv^2}r\ \Rightarrow\ r=\frac{mv}{QB}=\frac1B\sqrt{\frac{2m\,\Delta V}Q}.\]
+\step{Charge $4Q$.} In the formula $r\propto1/\sqrt Q$. So the radius is half as large. The kinetic energy is four times as large and the speed twice as large.
+\step{Check.} The voltage gives the energy, so $D$ does not appear in $r$. For a proton in $B=0.1\U{T}$ the radius is $4.6\U{cm}$, a sensible size for a laboratory.
+\ans{(a) It grows linearly to $Q\,\Delta V$ at the second plate and then stays constant. (b) A circle (clockwise) with $r=\frac1B\sqrt{2m\Delta V/Q}$. (c) Also a clockwise circle, with half the radius.}
+\end{prob}
+
+\begin{prob}{Field of a straight and of a bent wire}
+\mit{id=mit-802x-s05-pq3b-p2; course=8.02X; ref=Practice Quiz 3 (version b), problem 2; file=802_05_prct_qz3b; sol=site; changes=The figures are drawn again as one figure.}
+\meta{topic=statics; difficulty=1; idea=A current that points straight at you makes no field at your place.; mistake=Using Ampère’s law for the bent wire. There is no symmetry any more.}
+\textbf{(a)} A very long thin straight wire carries the current $I$ upwards. What are the direction and the size of the magnetic field at a point X, at the distance $R$ to the right of the wire?
+
+\textbf{(b)} The wire is now bent by $90^\circ$ at the height of X. The lower half is still vertical. The upper half now runs horizontally, away from X. What is the size of the field at X?
+\fig{BentWire}{}
+\sol
+\step{Direction.} Point the right thumb upwards, along $I$. The fingers show the field. To the right of the wire they go into the page.
+\step{Size for the straight wire.} Take a circle of radius $R$ around the wire. By symmetry $B$ has the same size on the whole circle and runs along it. Ampère’s law gives
+\[\oint\mathbf B\cdot\dd\mathbf l=B\,2\pi R=\mu_0I\ \Rightarrow\ B=\frac{\mu_0I}{2\pi R}.\]
+\step{Split the bent wire.} Biot--Savart says that a piece of wire gives $\dd\mathbf B\propto I\,\dd\mathbf l\times\hat r$.
+\begin{itemize}
+\item The horizontal half lies on a line through X. For all its pieces $\dd\mathbf l$ is parallel to $\hat r$, so the cross product is zero. It gives nothing.
+\item The vertical half is the lower half of the old wire. In the old wire the upper and the lower half gave equal parts, by symmetry. So the lower half gives half of the old field.
+\end{itemize}
+\step{Result.} $B=\dfrac12\cdot\dfrac{\mu_0I}{2\pi R}=\dfrac{\mu_0I}{4\pi R}$, still into the page.
+\step{Check.} For $I=1\U{A}$ and $R=1\U{cm}$ the straight wire gives $2\times10^{-5}\U{T}$ and the bent wire $1\times10^{-5}\U{T}$. The bent wire must give less, because half of it points at X.
+\ans{(a) Into the page, $B=\dfrac{\mu_0I}{2\pi R}$. (b) Half as large, $B=\dfrac{\mu_0I}{4\pi R}$, into the page.}
+\end{prob}
+
+\begin{prob}{Two current loops}
+\mit{id=mit-802x-s05-pq3a-p4; course=8.02X; ref=Practice Quiz 3 (version a), problem 4; file=802_05_prct_qz3a; sol=site; changes=The drawing is described in words.}
+\meta{topic=statics; difficulty=2; idea=When the loops are very close, each piece of one loop sees the other as a long straight wire.; mistake=Using the length $R$ or the area of the loop. The wire has the length $2\pi R$.}
+Two flat circular loops of radius $R$ lie one above the other, with the distance $d\ll R$. Each carries the current $I_0$. The currents run in opposite directions.
+
+\textbf{(a)} Find the size of the field of loop 1 at the wire of loop 2. \textbf{(b)} Find the size of the force between the loops. Is it attractive or repulsive?
+\sol
+\step{Use the approximation.} Because $d\ll R$, a piece of loop 2 sees only the part of loop 1 right above it. This part looks like a long straight wire at the distance $d$. Ampère’s law on a circle of radius $d$ gives
+\[B\,2\pi d=\mu_0I_0\ \Rightarrow\ B=\frac{\mu_0I_0}{2\pi d}.\]
+\step{Find the force.} The field is at right angles to the wire of loop 2. The force per length is $I_0B$. The wire has the length $2\pi R$:
+\[F=I_0B\,2\pi R=I_0\,\frac{\mu_0I_0}{2\pi d}\,2\pi R=\frac{\mu_0I_0^2R}d .\]
+\step{Direction.} Parallel currents attract each other. Opposite currents repel. So the loops push each other apart.
+\step{Check.} Another way: each loop is a small magnet. Opposite currents mean that equal poles face each other, and equal poles repel. The numbers: $I_0=10\U{A}$, $R=10\U{cm}$, $d=1\U{cm}$ give $F=1.3\times10^{-3}\U{N}$.
+\ans{(a) $B=\dfrac{\mu_0I_0}{2\pi d}$. (b) $F=\dfrac{\mu_0I_0^2R}d$, repulsive.}
+\end{prob}
+
+\begin{prob}{Pulling the plates of a capacitor apart}
+\mit{id=mit-802x-s05-pq2b-p1; course=8.02X; ref=Practice Quiz 2 (version b), problem 1; file=pract_qz2b_2005; sol=site; changes=Small edits of the wording.}
+\meta{topic=statics; difficulty=1; idea=First ask what stays constant. Without the supply it is the charge. With the supply it is the voltage.; mistake=Using $\frac12CV^2$ with the old voltage after the supply is gone.}
+A parallel-plate capacitor $C_0$ is charged by an ideal supply with the voltage $\Delta V$ to the charge $Q$. The supply is disconnected. Then the distance between the plates is doubled.
+
+\textbf{(a)} What is the new voltage? \textbf{(b)} What is the new stored energy? \textbf{(c)} Where does the energy come from? \textbf{(d)} What is the stored energy if the supply stays connected while the plates are moved?
+\sol
+\step{New capacitance.} $C=\varepsilon_0A/d$. Twice the distance gives $C=C_0/2$.
+\step{Voltage without the supply.} The charge cannot leave, so $Q$ is constant:
+\[V=\frac Q{C_0/2}=\frac{2Q}{C_0}=2\,\Delta V .\]
+\step{Energy without the supply.} With constant $Q$ use $U=Q^2/2C$:
+\[U=\frac{Q^2}{2(C_0/2)}=\frac{Q^2}{C_0}=2U_0,\qquad U_0=\tfrac12C_0\Delta V^2 .\]
+\step{Source of the energy.} The plates have opposite charges and attract each other. The person who pulls them apart does work. This work, $U_0$, is stored in the field.
+\step{Energy with the supply.} Now $\Delta V$ is constant. Use $U=\frac12CV^2$:
+\[U=\tfrac12\cdot\tfrac{C_0}2\,\Delta V^2=\tfrac12U_0 .\]
+The charge falls to $Q/2$. The other half flows back into the supply.
+\step{Check.} In the first case the field $E=\sigma/\varepsilon_0$ does not change, but the volume doubles. The energy density is the same, so the energy doubles.
+\ans{(a) $2\,\Delta V$. (b) $C_0\Delta V^2=2U_0$. (c) From the work done against the attraction of the plates. (d) $\frac14C_0\Delta V^2=\frac12U_0$.}
+\end{prob}
+
+\begin{prob}{Loop falling through a magnetic field}
+\mit{id=mit-802x-s05-pq3b-p3; course=8.02X; ref=Practice Quiz 3 (version b), problem 3; file=802_05_prct_qz3b; sol=site; changes=The drawing is made again.}
+\meta{topic=induction; difficulty=1; idea=Only a change of the flux makes a current.; mistake=Thinking that a loop inside the field always has a current because it moves.}
+A conducting loop falls through a region with a uniform magnetic field into the page. There is no mechanical friction. Look at three moments: (I) it enters the field, (II) it is completely inside, (III) it leaves the field.
+\fig{FallingLoop}{}
+\textbf{(a)} Is the size of the flux growing, constant or falling? \textbf{(b)} Is the induced current clockwise, counter-clockwise or zero? \textbf{(c)} How does the speed change while the loop is completely inside?
+\sol
+\step{Flux.} $\Phi=B\times$ (area inside the field). In (I) this area grows. In (II) it is the whole loop and stays the same. In (III) it gets smaller.
+\step{Current while entering.} The flux into the page grows. By Lenz’s law the current works against this. Its own field inside the loop must point out of the page. The right-hand rule gives a \emph{counter-clockwise} current.
+\step{Current inside.} $\dd\Phi/\dd t=0$. No voltage, no current.
+\step{Current while leaving.} The flux into the page falls. The current tries to keep it. Its own field points into the page, so the current is \emph{clockwise}.
+\step{Speed inside.} Without a current there is no magnetic force. The only force is the weight. The loop falls freely, and its speed grows by $g\approx9.8\U{m/s}$ each second.
+\step{Check with the force.} In (I) the current in the lower side runs to the right. With $\mathbf B$ into the page the force on it is up. In (III) the current in the upper side runs to the right, and the force is also up. The force always brakes the motion, as energy conservation asks.
+\ans{(a) I growing, II constant, III falling. (b) I counter-clockwise, II zero, III clockwise. (c) It grows with the constant acceleration $g$.}
+\end{prob}
+
+\begin{prob}{Fields of sunlight}
+\mit{id=mit-6007-s11-ps5-q3a; course=6.007; ref=Problem Set 5, question 5.3 (a); file=mit6_007s11_ps5; sol=site; changes=Only part (a) is used.}
+\meta{topic=maxwell; difficulty=2; value=1014; tol=0.01; unit=V/m; idea=Direction: $\mathbf E\times\mathbf H$ points along the motion. Size: the average power is $\frac12E_0H_0$.; mistake=Forgetting the factor $\frac12$ from the time average.}
+A plane wave in free space has the magnetic field $\mathbf H=\hat yH_0\cos(kz-\omega t)$ with positive $k$ and $\omega$.
+
+\textbf{(a)} In which direction does it travel? \textbf{(b)} Write its electric field. \textbf{(c)} The average power is $1366\U{W/m^2}$, like sunlight at the top of the atmosphere. Find the electric amplitude $E_0$ (type this one) and $H_0$.
+\sol
+\step{Direction.} A point of constant phase has $kz-\omega t=$ const. When $t$ grows, $z$ must grow. The wave travels along $+z$.
+\step{Direction of $\mathbf E$.} $\mathbf E$, $\mathbf H$ and the direction of motion are at right angles to each other, and $\mathbf E\times\mathbf H$ points along $+z$. Since $\hat x\times\hat y=\hat z$, the electric field is along $\hat x$:
+\[\mathbf E=\hat xE_0\cos(kz-\omega t),\qquad E_0=Z_0H_0,\quad Z_0=\sqrt{\frac{\mu_0}{\varepsilon_0}}=377\U{\Omega}.\]
+\step{Average power.} The Poynting vector has the size $EH=E_0H_0\cos^2(kz-\omega t)$. The average of $\cos^2$ is $\frac12$:
+\[I=\tfrac12E_0H_0=\frac{E_0^2}{2Z_0}.\]
+\step{Solve for the amplitudes.}
+\[E_0=\sqrt{2Z_0I}=\sqrt{2\times376.7\times1366}=1014\U{V/m},\]
+\[H_0=\frac{E_0}{Z_0}=\frac{1014}{376.7}=2.69\U{A/m}.\]
+\step{Check.} $\frac12\times1014\times2.69=1364\U{W/m^2}$, equal to the given value within rounding. The magnetic field is $B_0=\mu_0H_0=3.4\times10^{-6}\U{T}$, much smaller than the field of the earth.
+\ans{(a) Along $+z$. (b) $\mathbf E=\hat xE_0\cos(kz-\omega t)$ with $E_0=377\U{\Omega}\times H_0$. (c) $E_0=1014\U{V/m}$, $H_0=2.69\U{A/m}$.}
+\end{prob}
+
+\begin{prob}{Radio wave in the ionosphere}
+\mit{id=mit-803-f16-ps9-q1; course=8.03SC; ref=Problem Set 9, question 9.1; file=mit8_03scf16_problemset9; sol=site; changes=The plot is replaced by the formula and a description.}
+\meta{topic=maxwell; difficulty=2; idea=Get $k(\omega)$ from the refractive index. Then $v_p=\omega/k$ and $v_g=\dd\omega/\dd k$.; mistake=Thinking that $v_p>c$ breaks relativity. Signals travel with $v_g$, which is smaller than $c$.}
+The ionosphere has the refractive index $n=\sqrt{1-\omega_p^2/\omega^2}$ with a constant plasma frequency $\omega_p$.
+
+\textbf{(a)} Find $k$ as a function of $\omega$. \textbf{(b)} Find the phase velocity and the group velocity at $\omega=\sqrt2\,\omega_p$. \textbf{(c)} What happens to a wave with $\omega<\omega_p$?
+\sol
+\step{Wave number.} $k=n\omega/c$, so
+\[k=\frac1c\sqrt{\omega^2-\omega_p^2}.\]
+It starts at $k=0$ for $\omega=\omega_p$ and comes close to the line $k=\omega/c$ for large $\omega$.
+\step{Phase velocity.} At $\omega=\sqrt2\,\omega_p$ the index is $n=\sqrt{1-\frac12}=\frac1{\sqrt2}$. So $v_p=c/n=\sqrt2\,c$.
+\step{Group velocity.} Write $\omega^2=\omega_p^2+c^2k^2$ and differentiate both sides:
+\[2\omega\,\dd\omega=2c^2k\,\dd k\ \Rightarrow\ v_g=\dv\omega k=\frac{c^2k}\omega=\frac{c^2}{v_p}=nc=\frac c{\sqrt2}.\]
+\step{Below the plasma frequency.} For $\omega<\omega_p$ the root is imaginary: $k=i\kappa$ with $\kappa=\frac1c\sqrt{\omega_p^2-\omega^2}$. The wave $e^{ikz}$ becomes $e^{-\kappa z}$. It decays and carries no power. The wave is reflected.
+\step{Check.} $v_pv_g=\sqrt2c\cdot c/\sqrt2=c^2$, as it must be. Part (c) is the reason why long radio waves are reflected by the ionosphere and can travel around the earth, while higher frequencies reach satellites.
+\ans{(a) $k=\frac1c\sqrt{\omega^2-\omega_p^2}$. (b) $v_p=\sqrt2\,c$, $v_g=c/\sqrt2$. (c) It decays as $e^{-\kappa z}$ and is reflected.}
+\end{prob}

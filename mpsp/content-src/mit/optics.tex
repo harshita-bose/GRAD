@@ -1,0 +1,173 @@
+% Questions adapted from MIT OpenCourseWare, CC BY-NC-SA 4.0. Every question carries its own credit in \mit{...}.
+\begin{prob}{Fish, light beam and fly}
+\mit{id=mit-6007-s11-ps8-q1; course=6.007; ref=Problem Set 8, question 8.1; file=mit6_007s11_ps8; sol=site; changes=The two drawings are described in words.}
+\meta{topic=fibres; difficulty=2; value=15.9; tol=0.02; unit=cm; idea=Find where the beam crosses the surface first. Then use Snell’s law and one more triangle.; mistake=Using an angle that is measured from the surface in Snell’s law. The law needs the angle from the normal.}
+The index of air is 1 and the index of water is 1.33.
+
+\textbf{(a)} A narrow parallel beam starts $5\U{cm}$ above the water. It goes down at $45^\circ$ from the normal. A fish swims at a horizontal distance of $15\U{cm}$ from the light source. At what depth will the fish see the beam? (Type this answer.)
+
+\textbf{(b)} Now the fish is $15\U{cm}$ deep. It looks up along a line that makes $30^\circ$ with the \emph{horizontal}. A fly moves along the water, $1\U{cm}$ above it. Can the fish see the fly in this direction?
+\sol
+\step{Find where the beam meets the water.} In air the beam moves sideways by
+\[x_1=5\U{cm}\times\tan45^\circ=5\U{cm}.\]
+So $15-5=10\U{cm}$ of the horizontal distance are left for the path in the water.
+\step{Find the angle in the water.}
+\[\sin\theta_2=\frac{1\times\sin45^\circ}{1.33}=\frac{0.7071}{1.33}=0.5317\ \Rightarrow\ \theta_2=32.1^\circ .\]
+\step{Find the depth.} In water the horizontal distance is $x_2=d\tan\theta_2$. With $\tan32.1^\circ=0.628$,
+\[d=\frac{x_2}{\tan\theta_2}=\frac{10\U{cm}}{0.628}=15.9\U{cm}.\]
+\step{Turn the angle of part (b) into an angle from the normal.} The line of sight makes $30^\circ$ with the horizontal. The normal to the water is vertical. So the angle from the normal is $\theta_w=90^\circ-30^\circ=60^\circ$.
+\step{Compare with the critical angle.} Light can go from water to air only below
+\[\theta_c=\arcsin\frac1{1.33}=48.8^\circ .\]
+Here $60^\circ>48.8^\circ$. A ray that travels backwards from the eye along this line is totally reflected at the surface. By reversibility, no light from the air can reach the eye along this line.
+\step{Check.} Put $60^\circ$ in Snell’s law: $\sin\theta_{air}=1.33\times0.866=1.15>1$. There is no such angle in air, so the result is confirmed.
+\ans{(a) $15.9\U{cm}$. (b) No. The line of sight is $60^\circ$ from the normal, above the critical angle $48.8^\circ$. The fish sees only a mirror image of the water below. To see the fly it must look up inside a cone of half angle $48.8^\circ$ around the vertical.}
+\end{prob}
+
+\begin{prob}{Plate between two materials}
+\mit{id=mit-803-f16-ps8-q2; course=8.03SC; ref=Problem Set 8, question 8.2; file=mit8_03scf16_problemset8; sol=site; changes=None apart from small edits of the wording.}
+\meta{topic=fibres; difficulty=1; value=1.732; tol=0.01; unit=; idea=A flat plate in the middle does not change the relation between the first and the last angle. It only has to let the light through.; mistake=Looking for a value of $n_2$. The plate cancels out. Only a lower limit follows.}
+A light beam travels through vacuum ($n_1=1$) and reaches a transparent flat plate with index $n_2$ at an angle $\alpha=60^\circ$ from the normal. It crosses the plate and enters a new material with index $n_3$ at an angle $\beta=30^\circ$ from the normal.
+
+\textbf{(a)} What is the possible range of values for $n_2$? \textbf{(b)} What is the value of $n_3$? (Type $n_3$.)
+\sol
+\step{Write Snell’s law at both surfaces.} Let $\theta_2$ be the angle in the plate. The surfaces are parallel, so the same $\theta_2$ is used twice:
+\[n_1\sin\alpha=n_2\sin\theta_2,\qquad n_2\sin\theta_2=n_3\sin\beta .\]
+\step{Find $n_3$.} The middle term is common, so it drops out:
+\[n_3=\frac{n_1\sin\alpha}{\sin\beta}=\frac{\sin60^\circ}{\sin30^\circ}=\frac{0.8660}{0.5}=1.732=\sqrt3 .\]
+\step{Find the limit for $n_2$.} The light has to enter the plate. From the first equation
+\[\sin\theta_2=\frac{\sin60^\circ}{n_2}<1\ \Rightarrow\ n_2>\sin60^\circ=0.866 .\]
+\step{Discuss the limit.} Normal transparent materials have $n\ge1$ for visible light. Then the condition is always true, and every ordinary material can be the plate. A plasma, or a metal for X-rays, can have $n<1$. For such a plate the limit $0.866$ is important: below it the first surface reflects all the light.
+\step{Check.} Take $n_2=1.5$. Then $\sin\theta_2=0.577$, $\theta_2=35.3^\circ$, and $n_3\sin\beta=1.5\times0.577=0.866$. With $\sin\beta=0.5$ this gives $n_3=1.732$, as before.
+\ans{(a) $n_2>0.866$. (b) $n_3=\sqrt3\approx1.73$, for any allowed $n_2$.}
+\end{prob}
+
+\begin{prob}{Thick lens and candle}
+\mit{id=mit-271-s09-prac1-q2; course=2.71; ref=Practice Exam 1, question 2; file=mit2_71s09_practice1; sol=mit; changes=The magnification is added.}
+\meta{topic=lenses; difficulty=2; value=74.6; tol=0.01; unit=cm; idea=The thin-lens formula also works for a thick lens if you measure from the principal planes.; mistake=Measuring the distances from the glass surfaces. The formula needs distances from the principal planes.}
+Sunlight is focused to a spot $29.6\U{cm}$ behind the back face of a thick lens. The first principal plane P$_1$ is $0.2\U{cm}$ behind the front face. The second principal plane P$_2$ is $0.4\U{cm}$ in front of the back face. A candle is placed $49.8\U{cm}$ in front of the front face. Where is its image, measured from the back face?
+\sol
+\step{Find the focal length.} The sun is at infinity, so the spot is one focal length behind P$_2$. P$_2$ is $0.4\U{cm}$ inside the lens:
+\[f=29.6+0.4=30\U{cm}.\]
+\step{Measure the object distance from P$_1$.} P$_1$ is $0.2\U{cm}$ inside the glass, further from the candle:
+\[s=49.8+0.2=50\U{cm}.\]
+\step{Use the lens formula.}
+\[\frac1{s'}=\frac1f-\frac1s=\frac1{30}-\frac1{50}=\frac{5-3}{150}=\frac1{75}\ \Rightarrow\ s'=75\U{cm}\ \text{behind P}_2 .\]
+\step{Go back to the glass.} From the back face it is $75-0.4=74.6\U{cm}$.
+\step{Check and add the magnification.} The candle is between $f$ and $2f$ from the lens. Then the image must be further away than $2f=60\U{cm}$ and larger than the candle. Yes: $m=-s'/s=-75/50=-1.5$.
+\ans{The image is real, $74.6\U{cm}$ behind the back face ($75\U{cm}$ behind P$_2$). It is inverted and $1.5$ times as large.}
+\end{prob}
+
+\begin{prob}{Single-lens imaging system}
+\mit{id=mit-271-s09-final-q2; course=2.71; ref=Final exam (undergraduate version), question 2; file=mit2_71s09_ufinal; sol=mit; changes=None in the question. Part (d) of the solution uses the usual form of the Rayleigh limit. MIT prints $1.22\lambda/\mathrm{NA}=12.2$ µm there.}
+\meta{topic=diffraction; difficulty=2; value=4.8; tol=0.01; unit=cm; idea=The first parts are geometry. Only the resolution needs the wavelength.; mistake=Mixing the radius and the diameter of the Airy disk. The Rayleigh limit is the radius, $0.61\lambda/\mathrm{NA}$.}
+In a single-lens imaging system in air, the object is $12\U{cm}$ to the left and the image plane is $8\U{cm}$ to the right of the lens.
+
+\textbf{(a)} What must the focal length be, so that the image is in focus? (Type this one.)
+\textbf{(b)} What is the lateral magnification?
+\textbf{(c)} The numerical aperture on the object side shall be $0.1$ and there is no other aperture. What is the diameter of the lens?
+\textbf{(d)} The object is lit with spatially incoherent light of $\lambda=1\U{\mu m}$. What is the Rayleigh two-point resolution limit?
+\textbf{(e)} Which distances give a magnification of size 1?
+\sol
+\step{Focal length.}
+\[\frac1f=\frac1{12}+\frac18=\frac{2+3}{24}=\frac5{24}\ \Rightarrow\ f=4.8\U{cm}.\]
+\step{Magnification.} $m=-\dfrac{s'}s=-\dfrac8{12}=-\dfrac23$. The image is inverted and smaller.
+\step{Lens diameter.} The largest cone from a point on the axis has the half angle $\alpha$ with $\sin\alpha\approx\tan\alpha=\dfrac{D/2}s$. So
+\[D=2s\,\mathrm{NA}=2\times12\U{cm}\times0.1=2.4\U{cm}.\]
+\step{Resolution.} A circular lens makes an Airy pattern of every point. Seen from the lens, the first dark ring is at the angle $1.22\lambda/D$. Two points are just resolved if their angular distance is this large. At the object this is the distance
+\[\Delta x=1.22\frac{\lambda s}D=1.22\,\frac{\lambda}{2\,\mathrm{NA}}=\frac{0.61\lambda}{\mathrm{NA}}=\frac{0.61\times1\U{\mu m}}{0.1}=6.1\U{\mu m}.\]
+The MIT solution writes $1.22\lambda/\mathrm{NA}=12.2\U{\mu m}$. This is the full diameter of the central spot, a factor 2 larger. In a test, write down which definition you use.
+\step{Unit magnification.} $|m|=1$ needs $s=s'$. Then $\frac2s=\frac1f$, so $s=s'=2f=9.6\U{cm}$.
+\step{Check.} At $|m|=1$ the total length is $4f=19.2\U{cm}$. This is the shortest possible distance between an object and its real image. The original length, $20\U{cm}$, is a little longer. Good.
+\ans{(a) $f=4.8\U{cm}$. (b) $m=-2/3$. (c) $D=2.4\U{cm}$. (d) $6.1\U{\mu m}$. (e) $s=s'=9.6\U{cm}$.}
+\end{prob}
+
+\begin{prob}{Point source in front of a metal mirror}
+\mit{id=mit-803-f16-ps10-q1; course=8.03SC; ref=Problem Set 10, question 10.1; file=mit8_03scf16_problemset10; sol=site; changes=The drawing is described in words.}
+\meta{topic=interference; difficulty=2; idea=The mirror acts like a second source behind it, with opposite sign.; mistake=Forgetting the phase $\pi$ at the metal. Then maxima and minima change places.}
+A point source of light with frequency $\nu$ is in air at a distance $L$ from a perfect conductor. An observer is far away, on the line through the source at right angles to the conductor. The source is between the conductor and the observer. Ignore any absorption of the reflected light by the source.
+
+\textbf{(a)} For which $L$ does the observer see a maximum?
+\textbf{(b)} For which $L$ does the observer see a minimum?
+\textbf{(c)} A glass plate of index $n$ is put between the source and the conductor. What is its smallest thickness so that a maximum becomes a minimum, and the reverse? (No reflection at the glass surfaces.)
+\sol
+\step{Compare the two paths.} Light goes to the observer directly. Light also goes back to the mirror and then to the observer. The second path is longer by $2L$. With $\lambda=c/\nu$ this gives the phase $2\pi\cdot2L/\lambda$.
+\step{Add the phase of the reflection.} At a perfect conductor the total tangential field is zero. So the reflected field is minus the incident field. This is an extra phase $\pi$. The total difference is
+\[\delta=\frac{4\pi L}\lambda+\pi .\]
+\step{Maximum.} $\delta=2\pi m$ with $m=1,2,\dots$ gives
+\[\frac{4L}\lambda=2m-1\ \Rightarrow\ L=(2m-1)\frac\lambda4=(2m-1)\frac c{4\nu}.\]
+\step{Minimum.} $\delta=(2m+1)\pi$ gives $\dfrac{4L}\lambda=2m$, so $L=m\dfrac\lambda2=m\dfrac c{2\nu}$ with $m=0,1,2,\dots$
+\step{Glass plate.} The light passes the plate twice. In glass of thickness $t$ the optical path is $nt$ instead of $t$. The extra path is $2(n-1)t$. A maximum turns into a minimum when this is half a wavelength:
+\[2(n-1)t=\frac\lambda2\ \Rightarrow\ t=\frac\lambda{4(n-1)}=\frac c{4\nu(n-1)} .\]
+\step{Check.} Put $L\to0$. The source and its image have opposite sign and cancel, so the observer sees nothing. This agrees with $m=0$ for the minimum. For glass with $n=1.5$ the thickness is $\lambda/2$, a sensible size.
+\ans{(a) $L=\dfrac{c}{4\nu},\ \dfrac{3c}{4\nu},\ \dfrac{5c}{4\nu},\dots$ (b) $L=0,\ \dfrac c{2\nu},\ \dfrac c\nu,\dots$ (c) $t=\dfrac{c}{4\nu(n-1)}$.}
+\end{prob}
+
+\begin{prob}{Oil film on a lake}
+\mit{id=mit-803-f16-ps10-q4; course=8.03SC; ref=Problem Set 10, question 10.4; file=mit8_03scf16_problemset10; sol=site; changes=The table of colours is written in the text.}
+\meta{topic=interference; difficulty=2; value=2241; tol=0.01; unit=nm; idea=First count the phase jumps. Then one step from minimum to minimum is one wavelength of optical path.; mistake=Using the wavelength in air for the thickness in the film. The path in the film is $2nt$.}
+A little oil ($n=1.45$) drops on a smooth lake ($n=1.33$). The film gets thinner as it spreads. An observer looks at the reflected white skylight at nearly normal incidence. Use blue $480\U{nm}$, green $530\U{nm}$ and red $650\U{nm}$.
+
+\textbf{(a)} Through a narrow red filter the reflection starts bright, goes through 10 minima, and returns to a maximum. How much has the thickness changed? (Type this one.)
+\textbf{(b)} The film looks coloured only when it is thin enough. For which order $m$ is the thickness for a red maximum larger than the thickness for the next higher blue maximum?
+\textbf{(c)} The film looks green. A small water wave tilts the surface. Towards which end of the spectrum does the colour change?
+\sol
+\step{Count the phase jumps.} At the top surface light goes from air ($1$) to oil ($1.45$), a higher index: jump of $\pi$. At the bottom it goes from oil ($1.45$) to water ($1.33$), a lower index: no jump. So there is one extra $\pi$.
+\step{Write the conditions.} The path in the film is $2nt$. With the extra $\pi$
+\[\text{bright: }2nt=\left(m+\tfrac12\right)\lambda,\qquad\text{dark: }2nt=m\lambda,\qquad m=0,1,2,\dots\]
+\step{Count the wavelengths.} From one maximum over one minimum to the next maximum, $2nt$ changes by one $\lambda$. Ten minima between the first and the last maximum means a change of $10\lambda$:
+\[2n\,\Delta t=10\lambda\ \Rightarrow\ \Delta t=\frac{10\times650\U{nm}}{2\times1.45}=2241\U{nm}=2.24\U{\mu m}.\]
+\step{Overlap of the orders.} Compare red of order $m$ with blue of order $m+1$:
+\[\left(m+\tfrac12\right)650>\left(m+\tfrac32\right)480 .\]
+\[650m+325>480m+720\ \Rightarrow\ 170m>395\ \Rightarrow\ m>2.3 .\]
+The first whole number is $m=3$. For $m=3$ red needs $2nt=2275\U{nm}$ and the next blue needs $2160\U{nm}$. From here on the colours of different orders mix, and the film looks white.
+\step{Tilted surface.} With the angle $\theta_t$ inside the film the path is $2nt\cos\theta_t$. It becomes smaller when the angle grows. Then the wavelength of the maximum, $\lambda=2nt\cos\theta_t/(m+\frac12)$, also becomes smaller. The colour moves from green towards blue.
+\step{Check.} When $t\to0$ the bright condition cannot be met, so a very thin oil film is dark. This is what one sees just before a soap or oil film disappears.
+\ans{(a) The film is thinner by $2241\U{nm}$, about $2.2\U{\mu m}$. (b) From $m=3$ (counting from $m=0$). (c) Towards the blue end.}
+\end{prob}
+
+\begin{prob}{Calcite wave plates}
+\mit{id=mit-6007-s11-ps6-q3q5; course=6.007; ref=Problem Set 6, questions 6.3 (c, d) and 6.5 (b); file=mit6_007s11_ps6; sol=site; changes=Parts of two questions on wave plates are joined. The indices are given in the text and not in a graph.}
+\meta{topic=polarisation; difficulty=2; value=0.936; tol=0.01; unit=µm; idea=The two polarisations collect different phases. A plate is named after this phase difference.; mistake=Using the wavelength inside the crystal. The formula needs the vacuum wavelength and the index difference.}
+\textbf{(a)} Calcite has $n_e=1.485$ and $n_o=1.656$ at the vacuum wavelength $\lambda_0=640\U{nm}$. Find the speed and the wavelength of each polarisation in the crystal.
+\textbf{(b)} How thick must a calcite slab be to be a $\lambda/4$ plate at this wavelength? (Type this one, lowest order.)
+\textbf{(c)} Another wave plate is $105\U{\mu m}$ thick and has an index difference of $0.2$ between the $x$ and $y$ polarisations. What kind of plate is it for $\lambda=0.5\U{\mu m}$?
+\sol
+\step{Speeds and wavelengths.} Use $v=c/n$ and $\lambda=\lambda_0/n$:
+\[v_o=\frac{2.998\times10^8}{1.656}=1.81\times10^8\U{m/s},\qquad v_e=\frac{2.998\times10^8}{1.485}=2.02\times10^8\U{m/s},\]
+\[\lambda_o=\frac{640}{1.656}=386\U{nm},\qquad\lambda_e=\frac{640}{1.485}=431\U{nm}.\]
+The extraordinary wave has the smaller index. It is faster, so its axis is the fast axis.
+\step{Phase difference.} After the thickness $t$ the phases are $2\pi n_ot/\lambda_0$ and $2\pi n_et/\lambda_0$. The difference is
+\[\Gamma=\frac{2\pi}{\lambda_0}|n_o-n_e|\,t .\]
+\step{Quarter-wave plate.} $\Gamma=\pi/2$ means $|n_o-n_e|\,t=\lambda_0/4$:
+\[t=\frac{640\U{nm}}{4\times0.171}=936\U{nm}=0.936\U{\mu m}.\]
+Such a thin slab breaks easily. In practice one makes it thicker so that $|\Delta n|t=\left(m+\frac14\right)\lambda_0$. The effect is the same at this wavelength.
+\step{The second plate.} The path difference in wavelengths is
+\[\frac{\Delta n\,t}\lambda=\frac{0.2\times105\U{\mu m}}{0.5\U{\mu m}}=42 .\]
+This is a whole number. The two polarisations come out in phase, so the polarisation does not change. It is a full-wave plate.
+\step{Check.} The plate in (c) is full-wave only for some colours. At $\lambda=0.506\U{\mu m}$ the number is $41.5$, and the same plate is a half-wave plate. High-order plates are very sensitive to the wavelength.
+\ans{(a) $v_o=1.81\times10^8\U{m/s}$, $\lambda_o=386\U{nm}$; $v_e=2.02\times10^8\U{m/s}$, $\lambda_e=431\U{nm}$. (b) $0.936\U{\mu m}$. (c) A full-wave plate (42 waves): it does not change the polarisation.}
+\end{prob}
+
+\begin{prob}{Two polarisers and a quarter-wave plate}
+\mit{id=mit-803-f16-ps9-q2; course=8.03SC; ref=Problem Set 9, question 9.2; file=mit8_03scf16_problemset9; sol=site; changes=The drawings are described in words.}
+\meta{topic=polarisation; difficulty=2; idea=Split the field along the axes of each element. Follow the two parts, then project again.; mistake=Using Malus’s law twice with angles from the $y$ axis. The second angle is measured from the first polariser.}
+A light beam moves along $z$. It is linearly polarised along $y$ and has the intensity $I_0$. The easy axes of two ideal polarisers A and B make the angles $\theta_A$ and $\theta_B$ with the $y$ axis.
+
+\textbf{(a)} What is the intensity after A? \textbf{(b)} What is the intensity after A and B?
+
+Polariser A is replaced by a quarter-wave plate C. Its fast axis makes the angle $\theta_C$ with $y$. The slow component is delayed by $\pi/2$. \textbf{(c)} What is the intensity after C? \textbf{(d)} Polariser B now has its easy axis along $y$ ($\theta_B=0$). What is the intensity after B?
+\sol
+\step{First polariser.} Only the part of the field along the easy axis passes: $E_A=E_0\cos\theta_A$. The intensity goes with the square: $I_a=I_0\cos^2\theta_A$.
+\step{Second polariser.} The light is now polarised along $\theta_A$. The angle between this direction and B is $\theta_B-\theta_A$. So
+\[I_b=I_0\cos^2\theta_A\cos^2(\theta_B-\theta_A).\]
+\step{Quarter-wave plate.} Split the field along the fast and the slow axis: $E_f=E_0\cos\theta_C$ and $E_s=E_0\sin\theta_C$. The plate changes only a phase. The intensity is
+\[I_c=I_0(\cos^2\theta_C+\sin^2\theta_C)=I_0 .\]
+\step{Project on the $y$ axis.} After the plate the slow part carries the factor $e^{-i\pi/2}=-i$. The part of each component along $y$ is again multiplied by $\cos\theta_C$ or $\sin\theta_C$:
+\[E_y=E_0\left(\cos^2\theta_C-i\sin^2\theta_C\right).\]
+\step{Square it.}
+\[I_b=I_0\left(\cos^4\theta_C+\sin^4\theta_C\right).\]
+Use $(\cos^2+\sin^2)^2=1=\cos^4+\sin^4+2\sin^2\cos^2$ and $2\sin\theta\cos\theta=\sin2\theta$:
+\[I_b=I_0\left(1-\tfrac12\sin^22\theta_C\right).\]
+\step{Check.} For $\theta_C=0$ or $90^\circ$ the light is along one axis and nothing changes: $I_b=I_0$. For $\theta_C=45^\circ$ the light is circular and a polariser lets half of it through: $I_b=I_0/2$. Both are right.
+\ans{(a) $I_0\cos^2\theta_A$. (b) $I_0\cos^2\theta_A\cos^2(\theta_B-\theta_A)$. (c) $I_0$. (d) $I_0(\cos^4\theta_C+\sin^4\theta_C)=I_0\left(1-\frac12\sin^22\theta_C\right)$.}
+\end{prob}

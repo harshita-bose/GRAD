@@ -1,0 +1,26 @@
+---
+import type { Problem } from '../content.config';
+import Blocks from './Blocks.astro';
+import Md from './Md.astro';
+import Table from './Table.astro';
+/** Order: what is going on, boxed formula, how to use it, worked steps, small table, answer, what to remember, one caution. */
+interface Props { p: Problem; guide?: boolean }
+const { p, guide = false } = Astro.props;
+const g = p.guide, lead = [['What’s going on?', g.intro], ['The formula', g.formula], ['How to use it', g.use]];
+const at = (k: number | string) => (guide ? undefined : k);
+---
+<ol class="steps">
+  {lead.map(([title, text], i) => <li class="lead" data-reveal={at(i + 1)} hidden={!guide}><h3>{title}</h3><Md text={text} /></li>)}
+  {p.steps.map((s, i) => (
+    <li data-reveal={at(i + 1 + lead.length)} hidden={!guide}>
+      <h3><span>Step {i + 1}. </span><Md text={s.title} inline />{guide && s.marks && <small class="tag ml-2">{s.marks} {s.marks === 1 ? 'mark' : 'marks'}</small>}</h3>
+      <Blocks blocks={s.body} />
+    </li>
+  ))}
+</ol>
+<div class="box answer" data-reveal={at('end')} hidden={!guide}><h4>Answer</h4><p><Md text={p.answer} inline /></p></div>
+<div data-reveal={at('end')} hidden={!guide}>
+  <Table><thead><tr>{g.head.map((h) => <th><Md text={h} inline /></th>)}</tr></thead><tbody>{g.rows.map((r) => <tr>{r.map((c) => <td><Md text={c} inline /></td>)}</tr>)}</tbody></Table>
+  <div class="box remember"><h4>What to remember</h4><ul>{g.remember.map((r) => <li><Md text={r} inline /></li>)}</ul></div>
+  <div class="box mistakes"><h4>One caution</h4><p><Md text={p.mistake} inline /></p></div>
+</div>

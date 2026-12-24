@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}\newcommand{\booktitle}{Oscillations, Waves and Maths Tools}\usepackage{mpsp}\begin{document}
+\maketop{2}{Differential equations, harmonic oscillators, normal modes, waves, eigenvalues}
+
+\section{Solving the differential equations you will meet}
+\begin{center}\begin{tikzpicture}[node distance=7mm and 6mm]
+\node[fbox](a){Look at the equation};
+\node[fbox,below left=8mm and 12mm of a](b){First order\\$y'+p\,y=q(t)$};
+\node[fbox,below right=8mm and 12mm of a](c){Second order, constant\\ coefficients};
+\node[fbox,below=of b](b2){Multiply by $e^{\int p\,\dd t}$,\\then integrate};
+\node[fbox,below=of c](c2){Try $x=e^{rt}$:\\ $ar^2+br+c=0$};
+\node[fbox,below=of c2](c3){Real roots: exponentials\\Complex $-\alpha\pm i\beta$: $e^{-\alpha t}\cos,\sin$\\Equal roots: $(A+Bt)e^{rt}$};
+\node[fbox,left=14mm of c3](d){Driving term present?\\Add one particular solution};
+\node[fbox,below=6mm of d](f){Apply initial conditions \textbf{last}};
+\draw[ar](a)--(b);\draw[ar](a)--(c);\draw[ar](b)--(b2);\draw[ar](c)--(c2);\draw[ar](c2)--(c3);\draw[ar](c3)--(d);\draw[ar](d)--(f);
+\end{tikzpicture}\end{center}
+
+\begin{prob}{First-order equation}
+Solve $y'+2y=e^{-t}$ with $y(0)=0$ and find the maximum of $y$. (Such equations describe populations of energy levels.)
+\sol
+\step{Integrating factor.} $p=2$, so the factor is $e^{\int2\dd t}=e^{2t}$.
+\step{Multiply.} $e^{2t}y'+2e^{2t}y=e^{t}$. The left side is exactly $\dv{}{t}\left(e^{2t}y\right)$.
+\step{Integrate.} $e^{2t}y=e^t+C$, so $y=e^{-t}+Ce^{-2t}$.
+\step{Initial condition.} $0=1+C$, so $C=-1$: $y=e^{-t}-e^{-2t}$.
+\step{Maximum.} $y'=-e^{-t}+2e^{-2t}=0$ gives $e^{t}=2$, $t=\ln2=0.693$. Then $y_{\max}=\frac12-\frac14=\frac14$.
+\ans{$y=e^{-t}-e^{-2t}$, with maximum $0.25$ at $t=\ln2$.}
+\end{prob}
+
+\section{Simple harmonic motion}
+Any system with a restoring force proportional to displacement obeys $\ddot x+\omega_0^2x=0$. The solution is
+\[x=A\cos\omega_0t+B\sin\omega_0t=C\cos(\omega_0t-\phi),\quad C=\sqrt{A^2+B^2},\ \tan\phi=B/A.\]
+\begin{itemize}
+\item Mass on spring: $\omega_0=\sqrt{k/m}$. Pendulum (small angle): $\sqrt{g/l}$. LC circuit: $1/\sqrt{LC}$.
+\item Energy $\frac12m\dot x^2+\frac12kx^2=\frac12kC^2$ is constant.
+\item Any smooth potential near its minimum acts like a spring with $k=V''(x_0)$.
+\end{itemize}
+
+\begin{prob}{SHM with initial conditions}
+Solve $\ddot x+9x=0$, $x(0)=2$, $\dot x(0)=3$. Write it with a single cosine.
+\sol
+\step{Characteristic equation.} $r^2+9=0$, so $r=\pm3i$ and $x=A\cos3t+B\sin3t$.
+\step{Position condition.} $x(0)=A=2$.
+\step{Velocity condition.} $\dot x=-3A\sin3t+3B\cos3t$, so $\dot x(0)=3B=3$ and $B=1$.
+\step{Single cosine.} $C=\sqrt{4+1}=\sqrt5$ and $\tan\phi=1/2$, so $\phi=26.6^\circ=0.464\U{rad}$.
+\ans{$x=2\cos3t+\sin3t=\sqrt5\cos(3t-0.464)$.}
+\end{prob}
+
+\section{Damped oscillator}
+With friction force $-b\dot x$: $\ddot x+\gamma\dot x+\omega_0^2x=0$, where $\gamma=b/m$. Try $e^{rt}$:
+\[r=-\frac\gamma2\pm\sqrt{\frac{\gamma^2}4-\omega_0^2}.\]
+\begin{itemize}
+\item $\gamma<2\omega_0$, \textbf{underdamped}: $x=Ce^{-\gamma t/2}\cos(\omega_dt-\phi)$ with $\omega_d=\sqrt{\omega_0^2-\gamma^2/4}$.
+\item $\gamma=2\omega_0$, \textbf{critical}: $x=(A+Bt)e^{-\omega_0t}$. Fastest return without oscillating.
+\item $\gamma>2\omega_0$, \textbf{overdamped}: two decaying exponentials.
+\end{itemize}
+\begin{center}\begin{tikzpicture}\begin{axis}[xlabel={$\omega_0t$},ylabel={$x/x_0$},xmin=0,xmax=16,ymin=-.9,ymax=1.1]
+\addplot[ink,thick,samples=300,domain=0:16]{exp(-.1*x)*(cos(deg(.99499*x))+.1005*sin(deg(.99499*x)))};
+\addplot[acc,thick,samples=100,domain=0:16]{(1+x)*exp(-x)};
+\addplot[grn,thick,samples=100,domain=0:16]{1.07735*exp(-.26795*x)-.07735*exp(-3.73205*x)};
+\legend{underdamped,critical,overdamped}\end{axis}\end{tikzpicture}\\{\small All three start from rest at $x_0$.}\end{center}
+\begin{keybox}{Quality factor}
+$Q=\omega_0/\gamma$. Energy decays as $e^{-\gamma t}$; amplitude decays as $e^{-\gamma t/2}$. $Q=2\pi\times\dfrac{\text{energy stored}}{\text{energy lost per cycle}}$ (high $Q$).
+\end{keybox}
+
+\begin{prob}{Underdamped motion}
+Solve $\ddot x+4\dot x+13x=0$, $x(0)=1$, $\dot x(0)=0$.
+\sol
+\step{Roots.} $r^2+4r+13=0$ gives $r=\dfrac{-4\pm\sqrt{16-52}}2=-2\pm3i$.
+\step{General solution.} $x=e^{-2t}(A\cos3t+B\sin3t)$.
+\step{Position.} $x(0)=A=1$.
+\step{Velocity.} By the product rule, $\dot x(0)=-2A+3B=0$, so $B=2/3$.
+\step{Check.} Decay is $\gamma/2=2$ and $\omega_d=\sqrt{13-4}=3$. Both agree.
+\ans{$x=e^{-2t}\left(\cos3t+\frac23\sin3t\right)$.}
+\end{prob}
+
+\begin{prob}{Critical damping}
+Solve $\ddot x+6\dot x+9x=0$, $x(0)=1$, $\dot x(0)=0$. Does $x$ ever cross zero for $t>0$?
+\sol
+\step{Roots.} $(r+3)^2=0$, a double root $r=-3$.
+\step{General solution.} With equal roots the second solution is $te^{-3t}$, so $x=(A+Bt)e^{-3t}$.
+\step{Conditions.} $A=1$. $\dot x(0)=B-3A=0$, so $B=3$.
+\step{Zero crossing.} $1+3t=0$ only at $t=-1/3$, which is before the start. No crossing.
+\ans{$x=(1+3t)e^{-3t}$; it never crosses zero.}
+\end{prob}
+
+\begin{prob}{Q of a tuning fork}
+A $440\U{Hz}$ fork loses energy so that it falls to $1/e$ in $4.0\U{s}$. Find $\gamma$, $Q$, and the time for the \emph{amplitude} to fall to $1/e$.
+\sol
+\step{Damping rate.} Energy $\propto e^{-\gamma t}$, so $\gamma=1/4.0=0.25\U{s^{-1}}$.
+\step{Quality factor.} $Q=\dfrac{\omega_0}{\gamma}=\dfrac{2\pi(440)}{0.25}=1.1\times10^4$.
+\step{Amplitude time.} Amplitude $\propto e^{-\gamma t/2}$, so the time is $2/\gamma=8.0\U{s}$, twice as long.
+\ans{$\gamma=0.25\U{s^{-1}}$, $Q\approx1.1\times10^4$, $8.0\U{s}$.}
+\end{prob}
+
+\section{Driven oscillator and resonance}
+For $\ddot x+\gamma\dot x+\omega_0^2x=\dfrac{F_0}m\cos\omega t$, use complex numbers. Put $x=\mathrm{Re}(Xe^{i\omega t})$:
+\[(-\omega^2+i\gamma\omega+\omega_0^2)X=\frac{F_0}m\ \Rightarrow\ |X|=\frac{F_0/m}{\sqrt{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}},\quad \tan\delta=\frac{\gamma\omega}{\omega_0^2-\omega^2}.\]
+Here $\delta$ is how far $x$ lags behind the force.
+\begin{itemize}
+\item $\omega\ll\omega_0$: $x$ follows the force, amplitude $F_0/k$.
+\item $\omega=\omega_0$: lag is $90^\circ$, amplitude $Q\,F_0/k$.
+\item $\omega\gg\omega_0$: lag tends to $180^\circ$, amplitude falls as $1/\omega^2$.
+\item Power resonance has full width at half maximum $\Delta\omega=\gamma=\omega_0/Q$.
+\end{itemize}
+\textbf{Link to optics:} electrons in glass are driven oscillators. This model gives the refractive index, dispersion and absorption lines.
+\begin{center}\begin{tikzpicture}\begin{axis}[xlabel={$\omega/\omega_0$},ylabel={$|X|/(F_0/k)$},xmin=0,xmax=2,ymin=0,ymax=11]
+\addplot[ink,thick,samples=400,domain=0:2]{1/sqrt((1-x^2)^2+(x/10)^2)};
+\addplot[acc,thick,samples=200,domain=0:2]{1/sqrt((1-x^2)^2+(x/4)^2)};
+\addplot[grn,thick,samples=200,domain=0:2]{1/sqrt((1-x^2)^2+(x/1)^2)};
+\legend{$Q=10$,$Q=4$,$Q=1$}\end{axis}\end{tikzpicture}\end{center}
+
+\begin{prob}{Resonance numbers}
+$m=0.50\U{kg}$, $k=200\U{N/m}$, $b=1.0\U{kg/s}$, force amplitude $F_0=4.0\U{N}$. Find $\omega_0$, $Q$, the static deflection, the amplitude at $\omega=\omega_0$, the exact peak frequency, the bandwidth and the average power at resonance.
+\sol
+\step{Natural frequency.} $\omega_0=\sqrt{200/0.50}=20\U{rad/s}$.
+\step{Damping and Q.} $\gamma=b/m=2.0\U{s^{-1}}$, so $Q=20/2=10$.
+\step{Static deflection.} $F_0/k=4/200=0.020\U{m}$.
+\step{Amplitude at $\omega_0$.} The bracket vanishes: $|X|=\dfrac{F_0/m}{\gamma\omega_0}=\dfrac{8}{40}=0.20\U{m}$. This is $Q$ times the static value, as expected.
+\step{Exact amplitude peak.} Minimise $(\omega_0^2-\omega^2)^2+\gamma^2\omega^2$ with respect to $\omega^2$: $\omega_{pk}^2=\omega_0^2-\gamma^2/2=398$, so $\omega_{pk}=19.95\U{rad/s}$.
+\step{Bandwidth.} $\Delta\omega=\gamma=2.0\U{rad/s}$.
+\step{Average power.} At resonance the velocity is in phase with the force with amplitude $\omega_0|X|=4.0\U{m/s}$. $\langle P\rangle=\frac12F_0v_0=\frac12(4)(4)=8.0\U{W}$.
+\ans{$20\U{rad/s}$; $Q=10$; $2.0\U{cm}$; $20\U{cm}$; $19.95\U{rad/s}$; $2.0\U{rad/s}$; $8.0\U{W}$.}
+\end{prob}
+
+\begin{prob}{Undamped oscillator driven from rest}
+Solve $\ddot x+4x=\cos\omega t$ with $x(0)=\dot x(0)=0$ for $\omega\ne2$. Then find the result for $\omega=2$.
+\sol
+\step{Homogeneous part.} $A\cos2t+B\sin2t$.
+\step{Particular part.} Try $x_p=C\cos\omega t$: $(-\omega^2+4)C=1$, so $C=\dfrac1{4-\omega^2}$.
+\step{Initial conditions.} $x(0)=A+C=0$ gives $A=-C$. $\dot x(0)=2B=0$ gives $B=0$.
+\[x=\frac{\cos\omega t-\cos2t}{4-\omega^2}.\]
+\step{Beats.} Use $\cos a-\cos b=2\sin\frac{a+b}2\sin\frac{b-a}2$: a fast oscillation inside a slow envelope.
+\step{Limit $\omega\to2$.} Top and bottom both go to zero. Differentiate both with respect to $\omega$ (L'H\^opital): $\dfrac{-t\sin\omega t}{-2\omega}\to\dfrac{t\sin2t}{4}$.
+\ans{$x=\dfrac{\cos\omega t-\cos2t}{4-\omega^2}$; at resonance $x=\frac14t\sin2t$, which grows without limit.}
+\end{prob}
+
+\section{Coupled oscillators, matrices and eigenvalues}
+In a \textbf{normal mode} all parts move at one frequency. To find modes: write Newton's law for each mass, put $x_j=a_je^{i\omega t}$, and solve $\det(K-\omega^2M)=0$. This is an eigenvalue problem.
+
+\begin{prob}{Two masses, three springs}
+Two masses $m=1.0\U{kg}$ are each joined to a wall by a spring $k=100\U{N/m}$ and to each other by $k_c=10\U{N/m}$. Find the modes. If only mass 1 is displaced and released, how long until all the energy is in mass 2?
+\begin{center}\begin{tikzpicture}[scale=.9]
+\fill[gray!40](-.2,-.5)rectangle(0,.7);\fill[gray!40](9,-.5)rectangle(9.2,.7);
+\foreach\a/\b/\l in{0/2/k,3/6/k_c,7/9/k}{\draw[decorate,decoration={coil,aspect=.4,segment length=2.2mm,amplitude=1.5mm}](\a,.1)--(\b,.1);\node at({(\a+\b)/2},.7){$\l$};}
+\draw[fill=ink!15](2,-.4)rectangle(3,.6);\draw[fill=ink!15](6,-.4)rectangle(7,.6);\node at(2.5,.1){$m$};\node at(6.5,.1){$m$};
+\end{tikzpicture}\end{center}
+\sol
+\step{Equations of motion.}
+\[m\ddot x_1=-kx_1-k_c(x_1-x_2),\qquad m\ddot x_2=-kx_2-k_c(x_2-x_1).\]
+\step{Matrix form.} With $x_j=a_je^{i\omega t}$:
+\[\begin{pmatrix}k+k_c&-k_c\\-k_c&k+k_c\end{pmatrix}\binom{a_1}{a_2}=m\omega^2\binom{a_1}{a_2}.\]
+\step{Determinant.} $(k+k_c-m\omega^2)^2=k_c^2$, so $m\omega^2=k$ or $m\omega^2=k+2k_c$.
+\step{Mode shapes.} For $m\omega^2=k$: $a_1=a_2$ (together; the middle spring is not stretched). For $k+2k_c$: $a_1=-a_2$ (opposite).
+\step{Numbers.} $\omega_1=\sqrt{100}=10.00$, $\omega_2=\sqrt{120}=10.95\U{rad/s}$.
+\step{Energy transfer.} Displacing only mass 1 means equal amounts of both modes:
+$x_1=\frac A2(\cos\omega_1t+\cos\omega_2t)$, $x_2=\frac A2(\cos\omega_1t-\cos\omega_2t)$. The envelope of $x_1$ is $\cos\frac{(\omega_2-\omega_1)t}2$, which is zero when $(\omega_2-\omega_1)t=\pi$:
+\[t=\frac{\pi}{0.954}=3.3\U{s}.\]
+\ans{$10.0\U{rad/s}$ (in phase) and $10.95\U{rad/s}$ (opposite); energy fully transferred after $3.3\U{s}$. Two coupled waveguides exchange light in the same way.}
+\end{prob}
+
+\begin{prob}{Eigenvalues of a matrix}
+Find eigenvalues and normalised eigenvectors of $A=\begin{pmatrix}2&1\\1&2\end{pmatrix}$. Then find $A^{5}$.
+\sol
+\step{Characteristic equation.} $\det(A-\lambda I)=(2-\lambda)^2-1=0$, so $\lambda=3$ or $1$. Check: the sum is $4$ (trace) and the product is $3$ (determinant).
+\step{Vector for $\lambda=3$.} $-v_1+v_2=0$, so $\frac1{\sqrt2}\binom11$.
+\step{Vector for $\lambda=1$.} $v_1+v_2=0$, so $\frac1{\sqrt2}\binom1{-1}$. They are orthogonal, as for every real symmetric matrix with distinct eigenvalues.
+\step{Power.} $A^5=\sum\lambda^5\,vv^T$ with $3^5=243$ and $1^5=1$:
+\[A^5=\frac{243}2\begin{pmatrix}1&1\\1&1\end{pmatrix}+\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}=\begin{pmatrix}122&121\\121&122\end{pmatrix}.\]
+\ans{$\lambda=3,1$ with $\frac1{\sqrt2}(1,\pm1)$; $A^5=\begin{pmatrix}122&121\\121&122\end{pmatrix}$.}
+\end{prob}
+
+\section{Waves}
+\begin{keybox}{Wave formulas}
+Wave equation $\displaystyle\pd{^2y}{x^2}=\frac1{v^2}\pd{^2y}{t^2}$; any $f(x\pm vt)$ solves it. String: $v=\sqrt{T/\mu}$.\\
+Plane wave $e^{i(kx-\omega t)}$, $k=2\pi/\lambda$. Phase velocity $v_p=\omega/k$; group velocity $v_g=\dd\omega/\dd k$.\\
+Both ends fixed (or both ends same type): $L=n\lambda/2$. One fixed, one free: $L=(2n-1)\lambda/4$.\\
+Boundary: $r=\dfrac{Z_1-Z_2}{Z_1+Z_2}$, $t=\dfrac{2Z_1}{Z_1+Z_2}$ (displacement), with $Z=\mu v=\sqrt{T\mu}$ for a string.
+\end{keybox}
+\textbf{Wave equation for a string, derived.} Take a small piece of length $\dd x$ under tension $T$. For small slopes the net vertical force is $T\left(\pd yx\big|_{x+\dd x}-\pd yx\big|_x\right)=T\pd{^2y}{x^2}\dd x$. The mass is $\mu\,\dd x$. Newton's law: $\mu\pd{^2y}{t^2}=T\pd{^2y}{x^2}$, so $v^2=T/\mu$.
+
+\begin{prob}{String instrument}
+A string $0.65\U{m}$ long has $\mu=4.0\times10^{-4}\U{kg/m}$ and fundamental $440\U{Hz}$. Find the tension and the third harmonic. Where must a finger touch to leave the third harmonic undisturbed?
+\sol
+\step{Wavelength.} Fundamental: $L=\lambda/2$, so $\lambda=1.30\U{m}$.
+\step{Speed.} $v=f\lambda=440(1.30)=572\U{m/s}$.
+\step{Tension.} $T=\mu v^2=(4.0\times10^{-4})(572)^2=131\U{N}$.
+\step{Third harmonic.} $f_3=3f_1=1320\U{Hz}$. Its nodes are at $L/3=0.217\U{m}$ and $2L/3=0.433\U{m}$. Touching a node does not disturb that mode.
+\ans{$T=131\U{N}$, $f_3=1320\U{Hz}$, touch at $21.7$ or $43.3\U{cm}$.}
+\end{prob}
+
+\begin{prob}{Wave at a junction}
+A light string $\mu_1=0.010\U{kg/m}$ is tied to a heavy one $\mu_2=0.040\U{kg/m}$ under the same tension. A wave comes from the light side. Find $r$, $t$ and the reflected and transmitted power fractions.
+\sol
+\step{Impedances.} $Z=\sqrt{T\mu}$, so $Z_2/Z_1=\sqrt{4}=2$.
+\step{Conditions at the knot.} Displacement is continuous: $1+r=t$. Slope is continuous, since the tension is equal and the knot has no mass: $k_1(1-r)=k_2t$, and $k\propto Z$ here.
+\step{Solve.} $1-r=2(1+r)$ gives $r=-\frac13$ and $t=\frac23$.
+\step{Power.} Power $\propto Z\times\text{amplitude}^2$. Reflected: $r^2=\frac19$. Transmitted: $\dfrac{Z_2}{Z_1}t^2=2\cdot\frac49=\frac89$. The sum is 1, so energy is conserved.
+\step{Meaning.} $r<0$ means the reflected pulse is upside down. Light reflecting from a higher index does the same.
+\ans{$r=-1/3$, $t=2/3$; $11\%$ reflected, $89\%$ transmitted.}
+\end{prob}
+
+\begin{prob}{Phase and group velocity}
+(a) For $\omega^2=\omega_p^2+c^2k^2$ (plasma, or hollow waveguide) show $v_pv_g=c^2$ and evaluate both at $\omega=1.25\,\omega_p$. (b) Glass has $n=1.50+B/\lambda^2$ with $B=4.5\times10^{-15}\U{m^2}$. Find the group velocity at $600\U{nm}$.
+\sol
+\step{Differentiate.} $2\omega\,\dd\omega=2c^2k\,\dd k$, so $\dfrac{\dd\omega}{\dd k}=\dfrac{c^2k}\omega$. Therefore $v_g\cdot v_p=\dfrac{c^2k}\omega\cdot\dfrac\omega k=c^2$.
+\step{Numbers.} $ck=\sqrt{1.25^2-1}\,\omega_p=0.75\,\omega_p$. So $v_p=\dfrac{1.25}{0.75}c=1.67c$ and $v_g=0.60c$. The signal travels at $v_g<c$, so relativity is safe.
+\step{Glass: group index.} From $v_g=\dd\omega/\dd k$ with $k=n\omega/c$: $n_g=n-\lambda\dfrac{\dd n}{\dd\lambda}$. Since $\dfrac{\dd n}{\dd\lambda}=-\dfrac{2B}{\lambda^3}$, $n_g=1.50+\dfrac{3B}{\lambda^2}$.
+\step{Numbers.} $B/\lambda^2=\dfrac{4.5\times10^{-15}}{3.6\times10^{-13}}=0.0125$. So $n=1.5125$ and $n_g=1.5375$.
+\step{Velocity.} $v_g=c/1.5375=1.95\times10^8\U{m/s}$.
+\ans{(a) $1.67c$ and $0.60c$; (b) $1.95\times10^8\U{m/s}$.}
+\end{prob}
+
+\section{Complex numbers and quick maths tools}
+\begin{keybox}{Tools}
+$e^{i\theta}=\cos\theta+i\sin\theta$;\quad $|z|^2=zz^*$;\quad $1/i=-i$.\\
+Taylor (small $x$): $\sin x\approx x-\frac{x^3}6$, $\cos x\approx1-\frac{x^2}2$, $(1+x)^n\approx1+nx$, $e^x\approx1+x$, $\ln(1+x)\approx x$.\\
+Gaussian integral: $\displaystyle\int_{-\infty}^{\infty}e^{-ax^2}\dd x=\sqrt{\pi/a}$,\quad $\displaystyle\int_{-\infty}^\infty x^2e^{-ax^2}\dd x=\frac1{2a}\sqrt{\pi/a}$.\\
+Also $\int_0^\infty x^ne^{-ax}\dd x=n!/a^{n+1}$.\\
+$\nabla\times(\nabla\phi)=0$, $\nabla\cdot(\nabla\times\mathbf A)=0$, $\nabla\times(\nabla\times\mathbf A)=\nabla(\nabla\cdot\mathbf A)-\nabla^2\mathbf A$.
+\end{keybox}
+
+\begin{prob}{Adding N waves with phasors}
+$N$ equal waves, each shifted by phase $\delta$ from the previous one, are added. Find the total intensity. Check $N=2$ and find the peak value.
+\sol
+\step{Geometric series.} $E=E_0\sum_{n=0}^{N-1}e^{in\delta}=E_0\dfrac{e^{iN\delta}-1}{e^{i\delta}-1}$.
+\step{Useful trick.} $e^{i\alpha}-1=e^{i\alpha/2}\,(2i\sin\frac\alpha2)$. So $|e^{i\alpha}-1|=2\left|\sin\frac\alpha2\right|$.
+\step{Intensity.} \[I=I_0\frac{\sin^2(N\delta/2)}{\sin^2(\delta/2)}.\]
+\step{Check $N=2$.} $\sin\delta=2\sin\frac\delta2\cos\frac\delta2$, so $I=4I_0\cos^2(\delta/2)$. This is the double-slit result.
+\step{Peak.} As $\delta\to0$, $\sin x\approx x$ gives $I\to N^2I_0$.
+\ans{$I=I_0\sin^2(N\delta/2)/\sin^2(\delta/2)$ with peaks $N^2I_0$ at $\delta=2\pi m$. This is the diffraction grating formula.}
+\end{prob}
+
+\begin{warn}\begin{itemize}
+\item Applying initial conditions before adding the particular solution.
+\item Mixing the energy decay rate $\gamma$ with the amplitude decay rate $\gamma/2$.
+\item Using $f$ where $\omega=2\pi f$ is needed.
+\item Forgetting the factor $Z_2/Z_1$ in transmitted power. $r^2+t^2$ is not 1 in general.
+\item Leaving out the $Bt$ term when the roots are equal.
+\end{itemize}\end{warn}
+\end{document}

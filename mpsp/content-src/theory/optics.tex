@@ -1,0 +1,205 @@
+\topic{fibres}
+\subsection{Why light bends}
+The frequency of light is fixed by the source. In a material the wave is slower, $v=c/n$, so the wavelength is shorter, $\lambda/n$. Look at the surface between two materials. The wave crests must fit together along the surface at every moment. Along the surface the distance between two crests is $\lambda_1/\sin\theta_1$ on one side and $\lambda_2/\sin\theta_2$ on the other side. They must be equal:
+\[\frac{\lambda_0}{n_1\sin\theta_1}=\frac{\lambda_0}{n_2\sin\theta_2}\ \Rightarrow\ n_1\sin\theta_1=n_2\sin\theta_2 .\]
+This is Snell’s law. It says that $n\sin\theta$ does not change at a flat surface. For a stack of parallel layers it is the same in \emph{every} layer. So you can compare the first and the last layer directly.
+
+\subsection{Total internal reflection, step by step}
+Light goes from a high index $n_1$ to a low index $n_2$. Then $\theta_2>\theta_1$.
+\begin{enumerate}
+\item Make $\theta_1$ larger. $\theta_2$ grows faster and reaches $90^\circ$ first.
+\item At this moment $\sin\theta_1=n_2/n_1$. This is the critical angle $\theta_c$.
+\item Beyond it Snell’s law would need $\sin\theta_2>1$. There is no refracted ray. All power is reflected.
+\end{enumerate}
+A field still exists behind the surface. It falls off as $e^{-z/d}$ within about one wavelength and carries no power away. It is called the evanescent wave. If a second piece of glass comes this close, some light crosses the gap. This is used in fibre couplers.
+
+\textbf{Example.} For glass ($1.50$) to air, $\theta_c=\arcsin(1/1.5)=41.8^\circ$. A $45^\circ$ prism therefore reflects all light without any metal.
+
+\subsection{Reading the fibre formulas}
+\fig{FibreRay}{A ray inside the acceptance cone hits the wall above the critical angle and stays in the core.}
+\begin{itemize}
+\item \textbf{NA} tells you how wide the cone of accepted light is. For a small index step $\Delta=(n_1-n_2)/n_1$ use $n_1^2-n_2^2=(n_1-n_2)(n_1+n_2)\approx2n_1^2\Delta$, so $\mathrm{NA}\approx n_1\sqrt{2\Delta}$.
+\item \textbf{V} compares the core with the wavelength. Large $V$ means many modes. Below $V=2.405$ only one mode is left.
+\item \textbf{Cut-off wavelength.} Set $V=2.405$: $\lambda_c=2\pi a\,\mathrm{NA}/2.405$. The fibre has one mode for $\lambda>\lambda_c$.
+\end{itemize}
+\textbf{Example.} $n_1=1.450$, $n_2=1.445$, $a=4.0\U{\mu m}$. Then $\mathrm{NA}=\sqrt{1.450^2-1.445^2}=0.120$, the acceptance angle is $6.9^\circ$, and $\lambda_c=1.26\U{\mu m}$. At $1.55\U{\mu m}$ the fibre has a single mode.
+
+\textbf{Loss and pulse spreading.} Loss is given in dB per km: $P_{out}=P_{in}\,10^{-\alpha L/10}$. With $0.2\U{dB/km}$ half of the light is left after $15\U{km}$. In a fibre with many modes the steep rays take a longer path. The largest delay is $\Delta t\approx\dfrac{L}{c}\,\dfrac{n_1}{n_2}(n_1-n_2)$. This is why long links use single-mode fibre.
+
+\topic{lenses}
+\subsection{How to solve any lens problem}
+\begin{enumerate}
+\item Draw the axis, the lens and both focal points. Mark the object distance $s$.
+\item Draw two rays: the parallel ray and the ray through the centre. This tells you if the image is real, and where it is roughly.
+\item Calculate $s'$ from $\frac1s+\frac1{s'}=\frac1f$. Keep the sign.
+\item Calculate $m=-s'/s$. A negative $m$ means an inverted image.
+\item With two lenses, the image of lens 1 is the object of lens 2: $s_2=d-s_1'$. If $s_2$ is negative, the object is virtual. The formula still works.
+\end{enumerate}
+
+\subsection{Where is the image? All cases for a converging lens}
+\begin{center}\begin{tabular}{lll}\toprule
+Object distance&Image&Use\\\midrule
+very far&at $f$, a point&telescope, focusing a laser\\
+$s>2f$&real, inverted, smaller&camera, eye\\
+$s=2f$&real, inverted, same size at $2f$&copying 1:1\\
+$f<s<2f$&real, inverted, larger&projector, microscope objective\\
+$s=f$&at infinity&collimating a source\\
+$s<f$&virtual, upright, larger&magnifying glass\\\bottomrule
+\end{tabular}\end{center}
+A diverging lens always makes a virtual, upright, smaller image of a real object.
+
+\subsection{Beam expander and telescope}
+Put two lenses at the distance $f_1+f_2$. A parallel beam goes in and a parallel beam comes out. From the two similar triangles at the common focus
+\[\frac{D_2}{D_1}=\frac{f_2}{f_1}.\]
+The beam gets wider by this factor and its divergence gets smaller by the same factor. For looking at stars the angular magnification is $-f_1/f_2$, with the objective $f_1$ and the eyepiece $f_2$.
+
+\subsection{Depth and resolution of a lens}
+The $f$-number is $N=f/D$. The light on the detector goes as $1/N^2$. One full camera stop is a factor $\sqrt2$ in $N$ and a factor 2 in light. A small $N$ gives a sharp focus but a small depth of field. Even a perfect lens makes a spot of radius $1.22\lambda N$. So an aberration only matters if its blur is larger than this.
+
+\topic{abcd}
+\subsection{Two lenses, with matrices}
+A ray first meets lens 1, then travels the distance $d$, then meets lens 2. The first element goes on the right:
+\[M=\begin{pmatrix}1&0\\-1/f_2&1\end{pmatrix}\begin{pmatrix}1&d\\0&1\end{pmatrix}\begin{pmatrix}1&0\\-1/f_1&1\end{pmatrix}.\]
+Multiply the two matrices on the right:
+\[\begin{pmatrix}1&d\\0&1\end{pmatrix}\begin{pmatrix}1&0\\-1/f_1&1\end{pmatrix}=\begin{pmatrix}1-d/f_1&d\\-1/f_1&1\end{pmatrix}.\]
+Now multiply by lens 2 from the left. The top row does not change. The bottom row is
+\[C=-\frac1{f_2}\left(1-\frac d{f_1}\right)-\frac1{f_1},\qquad D=1-\frac d{f_2}.\]
+For any system $C=-1/f$, so
+\[\frac1f=\frac1{f_1}+\frac1{f_2}-\frac d{f_1f_2}.\]
+A ray parallel to the axis enters at height $y$. It leaves lens 2 at height $(1-d/f_1)y$ with angle $-y/f$. It reaches the axis after the distance (height)/(angle size):
+\[\text{lens 2 to image}=f\left(1-\frac d{f_1}\right).\]
+
+\subsection{What each matrix element tells you}
+Write $y_2=Ay_1+B\theta_1$ and $\theta_2=Cy_1+D\theta_1$. Now set one element to zero:
+\begin{itemize}
+\item $A=0$: $y_2$ depends only on the input angle. Parallel light meets in one point. The output plane is the back focal plane.
+\item $B=0$: all rays from one point meet again in one point, whatever their angle. This is an image, with the magnification $A$.
+\item $C=0$: parallel light stays parallel. This is a telescope, with the angular magnification $D$.
+\item $D=0$: light from one point leaves parallel. The input plane is the front focal plane.
+\end{itemize}
+\textbf{Two checks.} The determinant is $AD-BC=n_1/n_2$. It is 1 if the light starts and ends in the same medium. And the first element of the light path must be on the right.
+
+\subsection{Is a laser cavity stable?}
+Light goes to and fro between two mirrors. The cavity is stable if a ray near the axis stays near the axis. Let $M$ be the matrix of one round trip. After many round trips the ray stays bounded if $|A+D|/2\le1$. For two mirrors with radii $R_1$, $R_2$ at the distance $L$ this gives
+\[0\le g_1g_2\le1,\qquad g_i=1-\frac L{R_i}.\]
+\textbf{Example.} A flat mirror ($g_1=1$) and a mirror with $R=1\U{m}$ at $L=0.4\U{m}$: $g_2=0.6$, so $g_1g_2=0.6$. The cavity is stable. For $L>1\U{m}$ it is not.
+
+\topic{interference}
+\subsection{Where the interference term comes from}
+Let two fields at one point be $E_1\cos\omega t$ and $E_2\cos(\omega t+\delta)$. A detector measures the average of the square:
+\[\langle(E_1\cos\omega t+E_2\cos(\omega t+\delta))^2\rangle=\tfrac12E_1^2+\tfrac12E_2^2+E_1E_2\cos\delta .\]
+We used $\langle\cos^2\rangle=\frac12$ and $\langle\cos\omega t\cos(\omega t+\delta)\rangle=\frac12\cos\delta$. With $I=\frac12E^2$ this is $I=I_1+I_2+2\sqrt{I_1I_2}\cos\delta$. If $\delta$ changes fast and at random, $\cos\delta$ averages to zero. Then only the intensities add. This is why two separate lamps make no fringes.
+
+\subsection{Double slit, derived}
+\fig{DoubleSlit}{The path difference is the short side of the small triangle: $d\sin\theta$.}
+On a far screen both rays leave at nearly the same angle $\theta$. One path is longer by $d\sin\theta$. Bright: $d\sin\theta=m\lambda$. For small angles $\sin\theta\approx y/L$, so $y_m=m\lambda L/d$ and the distance between fringes is $\lambda L/d$. Closer slits give wider fringes.
+
+\subsection{Thin films: a safe recipe}
+\fig{ThinFilm}{Ray 1 is reflected at the top, ray 2 at the bottom. Ray 2 travels the extra optical path $2nt$.}
+\begin{enumerate}
+\item The path in the film is $2nt$ (near normal incidence).
+\item At each of the two surfaces ask: does the light go to a \emph{higher} index? If yes, add a phase jump $\pi$.
+\item \textbf{No jump or two jumps:} bright for $2nt=m\lambda$. \textbf{One jump:} bright for $2nt=(m+\frac12)\lambda$.
+\end{enumerate}
+\textbf{Anti-reflection layer.} Take air, a layer with $n$, then glass with $n_g>n$. Both reflections have a jump. They cancel for $2nt=\lambda/2$, so $t=\lambda/4n$. They cancel completely if both reflections are equally strong. This needs $n=\sqrt{n_g}$. For glass ($1.5$) this is $1.22$. The common material is $\mathrm{MgF_2}$ with $1.38$.
+
+\subsection{Michelson interferometer and coherence}
+One beam is split, runs in two arms and is joined again. If one mirror moves by $\Delta x$, the path changes by $2\Delta x$. So each fringe is $\lambda/2$ of motion. A source with the line width $\Delta\nu$ makes wave trains that last about $1/\Delta\nu$. Their length is $L_c\approx c/\Delta\nu$. When the arms differ by more than this, the two parts of the same wave train do not meet, and the fringes disappear. White light has $L_c$ of about $1\U{\mu m}$. A good laser reaches many metres.
+
+\topic{fabry-perot}
+\subsection{Transmission of a Fabry--Perot cavity}
+Each mirror reflects the power fraction $R$ and transmits $T=1-R$. One round trip adds the phase $\delta=4\pi nL/\lambda$. The wave that crosses the cavity directly has amplitude $T E_0$. Every further round trip multiplies it by $Re^{i\delta}$. Add all the waves as a geometric series:
+\[E_t=TE_0\left(1+Re^{i\delta}+R^2e^{2i\delta}+\dots\right)=\frac{TE_0}{1-Re^{i\delta}}.\]
+Take the square of the size of the bottom part:
+\[|1-Re^{i\delta}|^2=1+R^2-2R\cos\delta=(1-R)^2+4R\sin^2\frac\delta2,\]
+where we used $\cos\delta=1-2\sin^2(\delta/2)$. With $T=1-R$ the result is
+\[\frac{I_t}{I_0}=\frac1{1+F\sin^2(\delta/2)},\qquad F=\frac{4R}{(1-R)^2}.\]
+At $\delta=2\pi m$ all the light passes, even if $R$ is close to 1. The intensity is half when $F\sin^2(\delta/2)=1$. For a narrow peak $\sin(\delta/2)\approx\delta/2$, so the half point is at $\delta=2/\sqrt F$ from the centre and the full width is $4/\sqrt F$. The peaks are $2\pi$ apart. Therefore
+\[\text{finesse}=\frac{2\pi}{4/\sqrt F}=\frac{\pi\sqrt F}2=\frac{\pi\sqrt R}{1-R}.\]
+
+\subsection{What a Fabry--Perot cavity does}
+Light goes round in the cavity many times. Each round trip adds the phase $\delta=2\pi\cdot2nL/\lambda$. If $\delta$ is a multiple of $2\pi$, all the partial waves add up in phase. Then the cavity transmits everything, even if each mirror alone reflects $99\%$. So the resonances are
+\[2nL=m\lambda\quad\text{or}\quad\nu_m=m\,\frac c{2nL}.\]
+\begin{itemize}
+\item \textbf{Free spectral range} is the distance between two resonances. Short cavity, large distance.
+\item \textbf{Finesse} is the distance divided by the width. It depends only on the mirrors (and the loss). It is about the number of round trips that take part, times a small number.
+\item \textbf{Line width} is their quotient. A long cavity with good mirrors has a very narrow line.
+\end{itemize}
+\textbf{Example.} $L=1\U{cm}$, $n=1$, $R=0.98$: the free spectral range is $15\U{GHz}$, the finesse is $\pi\sqrt{0.98}/0.02\approx156$ and the line width is $96\U{MHz}$.
+
+\subsection{Line width from the photon lifetime}
+In one round trip the light loses the part $1-R^2$ (two mirrors). For good mirrors this is about $2(1-R)$. A round trip takes $2nL/c$. So the energy decays with the time $\tau=\dfrac{nL}{c(1-R)}$. A decay with time $\tau$ has the line width $1/(2\pi\tau)$. This gives $\delta\nu=\dfrac{c(1-R)}{2\pi nL}$, the same as FSR divided by finesse for $R\approx1$. The same cavity is the heart of every laser.
+
+\topic{diffraction}
+\subsection{Single-slit pattern}
+Divide a slit of width $a$ into small pieces $\dd x$. Light from position $x$ has the extra phase $-kx\sin\theta$ in the direction $\theta$. Add all pieces:
+\[E\propto\int_{-a/2}^{a/2}e^{-ikx\sin\theta}\dd x=\frac{2\sin\left(\tfrac12ka\sin\theta\right)}{k\sin\theta}=a\,\frac{\sin\beta}\beta,\qquad\beta=\frac{\pi a\sin\theta}\lambda.\]
+So $I=I_0(\sin\beta/\beta)^2$. The dark directions are $\beta=m\pi$, which means $a\sin\theta=m\lambda$ with $m=\pm1,\pm2,\dots$ The value $m=0$ is not dark. It is the bright centre.
+
+\subsection{Three patterns to know by heart}
+\begin{itemize}
+\item \textbf{Slit of width $a$:} zeros at $a\sin\theta=m\lambda$. The central peak has the full width $2\lambda L/a$. A narrow slit gives a wide pattern.
+\item \textbf{Two slits of width $a$, distance $d$:} fringes $\cos^2(\pi d\sin\theta/\lambda)$ inside the envelope of the single slit. If $d/a$ is a whole number, the fringe of this order falls on a zero and is missing.
+\item \textbf{Grating with $N$ lines:} sharp maxima at $d\sin\theta=m\lambda$, as for two slits. But each maximum is $N$ times narrower.
+\end{itemize}
+
+\subsection{Why many lines give sharp maxima}
+At a maximum all $N$ waves are in phase. Move away a little, until the first and the last line differ by one full wavelength more. Then line 1 and line $N/2+1$ differ by half a wavelength and cancel. So do line 2 and line $N/2+2$, and so on. The first zero is there. This happens for a path change of only $\lambda/N$ between neighbours. A neighbouring wavelength $\lambda+\Delta\lambda$ has its maximum at this place if $m\,\Delta\lambda=\lambda/N$. So the resolving power is $\lambda/\Delta\lambda=mN$.
+
+\textbf{Example.} To separate the two yellow sodium lines ($589.0$ and $589.6\U{nm}$) you need $589/0.6\approx980$ lines in first order, or $490$ in second order.
+
+\subsection{Near field or far field?}
+The simple formulas hold in the far field, $L\gg a^2/\lambda$. A slit of $0.1\U{mm}$ with $\lambda=500\U{nm}$ needs $L\gg2\U{cm}$. A slit of $1\U{mm}$ needs $L\gg2\U{m}$. A lens behind the slit solves the problem: it brings the far field to its focal plane, and you replace $L$ by $f$.
+
+\subsection{Resolution}
+A lens of diameter $D$ turns a star into a disk with the angular radius $1.22\lambda/D$. Rayleigh’s rule says: two stars are just separated when the centre of one disk is on the first dark ring of the other. A microscope collects a cone with half angle $\alpha$ and has $\Delta x=0.61\lambda/\mathrm{NA}$ with $\mathrm{NA}=n\sin\alpha$. To see smaller things you need a shorter wavelength or a larger NA. Oil between the lens and the sample makes $n$, and so the NA, larger.
+
+\topic{polarisation}
+\subsection{The kinds of polarisation}
+Light moves along $z$. Its field has an $x$ and a $y$ part:
+\[E_x=E_{0x}\cos(kz-\omega t),\qquad E_y=E_{0y}\cos(kz-\omega t+\varphi).\]
+\begin{itemize}
+\item $\varphi=0$ or $\pi$: the tip of the field moves on a line. \textbf{Linear.}
+\item $\varphi=\pm\frac\pi2$ and equal amplitudes: the tip moves on a circle. \textbf{Circular.}
+\item anything else: an ellipse.
+\item $\varphi$ changes at random: \textbf{unpolarised}. Sun and lamps give this light.
+\end{itemize}
+
+\subsection{How to work with Jones vectors}
+Write the two amplitudes as a column. Each optical element is a matrix. The first element stands on the right. A polariser along $x$ is $\begin{pmatrix}1&0\\0&0\end{pmatrix}$. An element that is turned by $\theta$ becomes $R(-\theta)\,M\,R(\theta)$. This means: turn to the axes of the element, apply it, turn back. The intensity is $|E_x|^2+|E_y|^2$.
+
+\textbf{Two facts for tests.}
+\begin{itemize}
+\item A \textbf{half-wave plate} at the angle $\theta$ turns linear light by $2\theta$. The part along the fast axis stays, the other part changes its sign. This is a mirror image at the axis.
+\item A \textbf{quarter-wave plate} at $45^\circ$ turns linear light into circular light, and circular light into linear light.
+\end{itemize}
+
+\textbf{Example.} Two crossed polarisers let nothing through. Put a third one between them at $45^\circ$. Then unpolarised light $I_0$ becomes $\frac12I_0$, then $\frac12I_0\cos^245^\circ=\frac14I_0$, then $\frac18I_0$. More filters give more light.
+
+\subsection{Reflection and Brewster’s angle}
+For $s$ light (field at right angles to the plane of incidence) and $p$ light (field in the plane) the amplitudes are
+\[r_s=\frac{n_1\cos\theta_1-n_2\cos\theta_2}{n_1\cos\theta_1+n_2\cos\theta_2},\qquad r_p=\frac{n_2\cos\theta_1-n_1\cos\theta_2}{n_2\cos\theta_1+n_1\cos\theta_2}.\]
+At $\theta_1=\theta_2=0$ both give $R=\left(\frac{n_1-n_2}{n_1+n_2}\right)^2$, which is $4\%$ for glass. $r_p$ is zero when the reflected and the refracted ray are at right angles, $\theta_1+\theta_2=90^\circ$. The electrons in the glass then swing along the direction of the reflected ray, and a dipole does not radiate along its own axis. Put $\theta_2=90^\circ-\theta_B$ in Snell’s law:
+\[n_1\sin\theta_B=n_2\sin(90^\circ-\theta_B)=n_2\cos\theta_B\ \Rightarrow\ \tan\theta_B=\frac{n_2}{n_1}.\]
+Laser tubes have windows at this angle. They have no loss for $p$ light, so the laser is polarised.
+
+\topic{gaussian}
+\subsection{A picture of the beam}
+A laser beam is narrowest at its waist $w_0$. Its intensity across the beam is
+\[I(r,z)=I_0\left(\frac{w_0}{w(z)}\right)^2e^{-2r^2/w(z)^2}.\]
+$w$ is the radius where the intensity has fallen to $1/e^2=13.5\%$. A hole with the radius $w$ lets $86.5\%$ of the power through. The peak intensity is $I_0=2P/(\pi w_0^2)$, twice the simple value ``power by area''.
+
+\subsection{The Rayleigh range}
+\begin{itemize}
+\item At $z=z_R$ the radius is $\sqrt2\,w_0$ and the peak intensity is one half.
+\item For $z\ll z_R$ the beam is almost parallel.
+\item For $z\gg z_R$ it opens as a cone: $w\approx w_0z/z_R=\theta z$ with $\theta=\lambda/(\pi w_0)$.
+\end{itemize}
+At the waist the wavefronts are flat. Very far away they are large spheres around the waist. The radius of curvature is $R(z)=z(1+z_R^2/z^2)$, with the strongest curvature at $z_R$. In a laser cavity the mirrors must fit these wavefronts. A flat mirror is always at the waist.
+
+\subsection{Focusing a laser beam}
+A wide parallel beam of radius $w$ meets a lens. Behind the lens it is a cone with the half angle $\theta\approx w/f$. Use $w_0'\theta=\lambda/\pi$:
+\[w_0'=\frac{\lambda f}{\pi w}.\]
+For a small spot use a short focal length and a \emph{wide} beam. This is why a beam expander stands in front of a focusing lens.
+
+\textbf{Example.} $\lambda=633\U{nm}$, $w=1\U{mm}$, $f=50\U{mm}$: $w_0'=633\times10^{-9}\times0.05/(\pi\times10^{-3})=10\U{\mu m}$. The new Rayleigh range is $\pi w_0'^2/\lambda=0.50\U{mm}$. The target must be placed this exactly.

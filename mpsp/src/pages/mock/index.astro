@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/site';
+const ms = await getCollection('mocks');
+---
+<Base title="Mock test"><div class="narrow">
+  <h1 class="title">Mock test</h1>
+  <p class="muted mt-1 mb-5 text-[17px]">90 minutes, 13 problems, one try at a time. Take paper, a pen and a calculator.</p>
+  <div class="grid gap-3">{ms.map((m) => <a class="card flex items-center justify-between gap-4 p-5" style="color:var(--text)" href={url(`mock/${m.data.n}/`)}><span><strong class="text-[18px]">Mock test {m.data.n}</strong><span class="muted block">{m.data.mcqs.length} multiple-choice questions and {m.data.written.length} written problems</span></span><span class="btn">Open</span></a>)}</div>
+  <div class="prose mt-8">
+    <h2>How it works</h2>
+    <ul><li>You first see all problems, so you can choose your order.</li><li>Problem 1 is multiple choice and is marked automatically.</li><li>You solve problems 2 to 13 on paper. The page shows only the question.</li><li>The clock keeps running if you reload or close the page.</li><li>At the end you mark your paper with the model solutions.</li></ul>
+    <h2>What is assumed</h2>
+    <p>MPSP does not publish the number of multiple-choice questions or the marks. This site assumes 10 questions with 1 mark each and 10 marks for every written problem. The real test can be different.</p>
+  </div>
+</div></Base>

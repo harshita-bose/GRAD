@@ -1,0 +1,519 @@
+=== waves-01
+I: Something is filled by a flow that dies away, while it leaks at the same time. So it first rises ↑ and then falls ↓.
+F: \frac{\dd}{\dd t}\left(e^{2t}y\right)=e^{2t}\,q(t)
+P: $e^{2t}$ | integrating factor. It turns the left side into one single slope
+P: $q(t)=e^{-t}$ | the right side, the flow in
+P: $C$ | constant, fixed by the start
+U: Multiply everything by $e^{2t}$.
+U: Integrate and divide by $e^{2t}$.
+U: Use $y(0)=0$.
+W: Multiply :: $e^{2t}y'+2e^{2t}y=e^t$. The left side is exactly the slope of $e^{2t}y$.
+W: Integrate :: $e^{2t}y=e^t+C$, so $y=e^{-t}+Ce^{-2t}$.
+W: Start value :: $0=1+C$, so $C=-1$ and $y=e^{-t}-e^{-2t}$.
+W: Highest point :: The slope is zero: $-e^{-t}+2e^{-2t}=0$, so $e^t=2$ and $t=\ln2=0.693$. Then $y=\frac12-\frac14=\frac14$.
+H: Time | $y$
+T: $0$ | $0$
+T: $\ln2=0.693$ | $0.25$, the maximum
+T: very late | $0$
+R: Filling and leaking always gives a rise and then a fall.
+C: Don't forget the constant $C$. Without it you can't start at zero.
+
+=== waves-02
+I: A mass on a spring starts away from the middle and is already moving. We find its swing and write it as one clean cosine.
+F: x=A\cos\omega_0t+B\sin\omega_0t,\qquad x=C\cos(\omega_0t-\phi)
+P: $\omega_0$ | $\sqrt9=3$
+P: $A$ | start position
+P: $B$ | start speed divided by $\omega_0$
+P: $C,\ \phi$ | total size of the swing and its phase
+U: Read $\omega_0$ from the equation.
+U: Fit $A$ and $B$ at $t=0$.
+U: Combine with Pythagoras.
+W: Frequency :: $\omega_0^2=9$, so $x=A\cos3t+B\sin3t$.
+W: Position :: At $t=0$ the sine is 0, so $A=2$.
+W: Speed :: The speed at $t=0$ is $3B$. It must be 3, so $B=1$.
+W: One cosine :: $C=\sqrt{2^2+1^2}=\sqrt5$ and $\tan\phi=\frac12$, so $\phi=26.6^\circ=0.464\U{rad}$.
+T: $A$ | 2
+T: $B$ | 1
+T: Size $C$ | $\sqrt5=2.24$
+T: Phase $\phi$ | $0.464\U{rad}$
+R: $A$ and $B$ are like two sides of a right triangle. $C$ is the long side.
+C: The slope of $\sin3t$ brings a factor 3. Without it you get $B=3$.
+
+=== waves-03
+I: A spring with friction. It still swings, but each swing is smaller.
+F: x=e^{-\gamma t/2}(A\cos\omega_dt+B\sin\omega_dt)
+P: $\gamma/2$ | how fast the swings shrink
+P: $\omega_d$ | swing frequency with friction
+P: $A,\ B$ | fixed by the start
+U: Put in $e^{rt}$ and solve the quadratic.
+U: Real part gives the shrinking, imaginary part the swinging.
+U: Fit the start.
+W: Roots :: $r^2+4r+13=0$ gives $r=-2\pm3i$. So it shrinks as $e^{-2t}$ and swings with 3.
+W: Shape :: $x=e^{-2t}(A\cos3t+B\sin3t)$.
+W: Position :: $x(0)=A=1$.
+W: Speed :: Both factors have a slope: $\dot x(0)=-2A+3B=0$, so $B=\frac23$.
+T: Shrinking rate | 2
+T: Swing frequency | 3
+T: $A$, $B$ | $1$ and $\frac23$
+R: Complex roots mean it swings.
+C: $B$ is not zero, even though the start speed is zero. The shrinking part also pulls the slope down.
+
+=== waves-04
+I: Friction is just strong enough to stop the swinging. Like a good door closer: it goes home fast and doesn't bounce.
+F: x=(A+Bt)\,e^{rt}\qquad\text{(two equal roots)}
+P: $r$ | the double root
+P: $Bt$ | extra term, needed because one root gives only one solution
+P: $A,\ B$ | fixed by the start
+U: Solve the quadratic and see that both roots are equal.
+U: Use the special form with $Bt$.
+U: Fit the start and look for $x=0$.
+W: Roots :: $r^2+6r+9=(r+3)^2=0$, so $r=-3$ twice.
+W: Shape :: $x=(A+Bt)e^{-3t}$.
+W: Start :: $A=1$. Speed: $B-3A=0$, so $B=3$.
+W: Zero crossing :: $1+3t=0$ needs $t=-\frac13$. That is before the start, so it never crosses.
+T: Root | $-3$ (double)
+T: Solution | $(1+3t)e^{-3t}$
+T: Crosses zero? | never
+R: Critical damping: fastest return without swinging.
+C: With only $Ae^{-3t}$ you can't fit both the position and the speed.
+
+=== waves-05
+I: A tuning fork rings for seconds. It loses only a tiny bit of energy per swing, so its quality is huge.
+F: Q=\frac{\omega_0}\gamma,\qquad E\propto e^{-\gamma t},\qquad \text{amplitude}\propto e^{-\gamma t/2}
+P: $\gamma$ | how fast the energy is lost, per second
+P: $\omega_0=2\pi f$ | swing frequency in rad/s
+P: $Q$ | quality factor
+U: The energy time gives $\gamma$.
+U: Divide $\omega_0$ by it.
+U: The amplitude falls half as fast.
+W: Damping rate :: Energy falls to $1/e$ in $4.0\U{s}$, so $\gamma=1/4.0=0.25\U{s^{-1}}$.
+W: Quality :: $2\pi\times440/0.25=1.1\times10^4$.
+W: Amplitude :: It falls as $e^{-\gamma t/2}$, so it needs $2/\gamma=8.0\U{s}$.
+T: $\gamma$ | $0.25\U{s^{-1}}$
+T: $Q$ | $1.1\times10^4$
+T: Energy time | $4.0\U{s}$
+T: Amplitude time | $8.0\U{s}$
+R: Energy goes with amplitude squared, so it dies twice as fast.
+C: Use $2\pi f$ in $Q$, not $f$.
+
+=== waves-x01
+I: A particle sits in a valley. Push it a little and it rolls back and forth, just like a spring.
+F: k=V''(x_{min}),\qquad T=2\pi\sqrt{\frac mk}
+P: $x_{min}$ | bottom of the valley, where $V'=0$
+P: $V''$ | how curved the valley is. It acts as the spring constant
+P: $T$ | time for one swing
+U: Find the bottom.
+U: Find the curvature there.
+U: Use the spring formula.
+W: Bottom :: $V'=V_0\left(\frac{2x}{a^2}-\frac{2a^2}{x^3}\right)=0$ gives $x^4=a^4$, so $x=a$.
+W: Curvature :: $V''(a)=V_0\left(\frac2{a^2}+\frac6{a^2}\right)=\frac{8V_0}{a^2}=\frac{8\times0.10}{0.040}=20\U{N/m}$.
+W: Period :: $\omega=\sqrt{20/0.50}=6.32\U{rad/s}$ and $T=2\pi/6.32=0.993\U{s}$.
+T: Bottom | $x=a=0.20\U{m}$
+T: $k$ | $20\U{N/m}$
+T: $\omega$ | $6.32\U{rad/s}$
+T: $T$ | $0.993\U{s}$
+R: Every smooth valley is a spring near its bottom.
+C: Take $V''$ at the bottom $x=a$, not at $x=0$.
+
+=== waves-x02
+I: We count swings until the motion is half as big. From this one number we get all about the friction.
+F: e^{-\gamma t/2}=\tfrac12,\qquad Q=\frac{\omega_0}\gamma,\qquad b=\gamma m
+P: $t$ | time for the 20 swings
+P: $\gamma$ | damping rate
+P: $b$ | friction constant
+U: Turn swings into seconds.
+U: Solve for $\gamma$ with a logarithm.
+U: The rest follows.
+W: Time :: $20/2.0=10\U{s}$.
+W: Damping :: $\gamma=2\ln2/10=0.139\U{s^{-1}}$.
+W: Quality :: $\omega_0=2\pi\times2.0=12.57$, so $Q=12.57/0.1386=90.6$.
+W: Friction :: $b=0.1386\times0.10=0.0139\U{kg/s}$.
+W: Energy :: It falls twice as fast as the amplitude, so it is half after 10 swings.
+T: $\gamma$ | $0.139\U{s^{-1}}$
+T: $Q$ | $90.6$
+T: $b$ | $0.0139\U{kg/s}$
+T: Energy half after | 10 swings
+R: When the **amplitude** is half, the **energy** is only a quarter.
+C: $e^{-\gamma t}$ is for the energy. The amplitude has $\gamma/2$.
+
+=== waves-x06
+I: Two springs in a row are like one long, soft spring. Softer means slower.
+F: \frac1{k_{tot}}=\frac1k+\frac1k,\qquad T=2\pi\sqrt{\frac mk}
+P: $k_{tot}$ | stiffness of both springs together
+P: $T$ | period
+U: In a row: add $1/k$.
+U: The period goes with $1/\sqrt k$.
+W: Total stiffness :: $\frac1{k_{tot}}=\frac2k$, so $k_{tot}=k/2$.
+W: Period :: Half the stiffness gives $\sqrt2$ times the period.
+H: Springs | Period
+T: One | $T$
+T: Two in a row | $\sqrt2\,T$
+T: Two side by side | $T/\sqrt2$
+R: In a row: softer. Side by side: stiffer.
+C: Adding $k+k$ is for springs side by side.
+
+=== waves-m01
+I: The block sits between two springs. Move it right → and one spring pulls it back ← while the other pushes it back ←. Both help.
+F: \omega=\sqrt{\frac{K+2K}M},\qquad \tfrac12Mv^2=\tfrac12(3K)A^2
+P: $3K$ | total stiffness
+P: $M$ | mass of the block
+P: $v$ | speed in the middle (the largest speed)
+P: $A$ | amplitude, the largest distance
+U: Add the two forces.
+U: Compare with a spring.
+U: Use energy for the amplitude.
+W: Force :: Moved by $x$: $F=-Kx-2Kx=-3Kx$.
+W: Frequency :: $\ddot x+\frac{3K}Mx=0$, so $\omega=\sqrt{3K/M}$.
+W: Amplitude :: In the middle all is motion, at the end all is in the springs. $A=v\sqrt{M/3K}=v/\omega$.
+W: Motion :: Start in the middle, moving →: $$x=A\sin\omega t=\mathrm{Re}\left[Ae^{i(\omega t-\pi/2)}\right]$$
+T: Total stiffness | $3K$
+T: $\omega$ | $\sqrt{3K/M}$
+T: Amplitude | $v/\omega$
+R: A spring on each side counts like springs side by side.
+C: These springs are not in a row. Both act on the block directly, so add them.
+
+=== waves-m02
+I: The landscape has two valleys with a hill between them. A ball can rest in a valley but not on the hill.
+F: V'(x_0)=0,\qquad V''(x_0)>0,\qquad \omega=\sqrt{\frac{V''(x_0)}m}
+P: $V'=0$ | flat place: valley or hill
+P: $V''>0$ | it is a valley (stable)
+P: $V''<0$ | it is a hill (unstable)
+U: Find all flat places.
+U: Test each one with $V''$.
+U: Use the spring formula in the valleys.
+W: Flat places :: $V'=\frac{4E_0}{a^4}\,x(x-a)(x+4a)=0$ at $x=0$, $a$ and $-4a$.
+W: Curvature :: $V''=\frac{E_0}{a^4}(12x^2+24ax-16a^2)$.
+W: Test :: $x=0$: $-16E_0/a^2$, a hill. $x=a$: $(12+24-16)=+20$, a valley. $x=-4a$: $(192-96-16)=+80$, a valley.
+W: Frequencies :: $\omega(a)=\sqrt{20E_0/ma^2}$ and $\omega(-4a)=\sqrt{80E_0/ma^2}$, twice as fast.
+H: Place | Result
+T: $x=0$ | hill, unstable
+T: $x=a$ | valley, $\sqrt{20E_0/ma^2}$
+T: $x=-4a$ | valley, $\sqrt{80E_0/ma^2}$
+R: The more curved valley gives the faster swing.
+C: $V'=0$ is not enough. A ball on a hilltop also feels no force, but it doesn't stay.
+
+=== waves-m03
+I: A light hangs on springy wires. Half of it breaks off, so it is lighter, jumps up and swings around a new, higher resting place.
+F: k\,\Delta y=\frac M2g,\qquad \omega_0=\sqrt{\frac km},\qquad \tau=\frac{2m}b
+P: $\Delta y$ | the new resting place is $0.1\U{m}$ higher
+P: $m=M/2$ | the mass that is left
+P: $\tau$ | time in which the swing falls to $1/e$
+P: $b$ | friction in the wires, unchanged
+U: The lost weight and the shift give $k/m$.
+U: Half the mass gives half the decay time.
+U: Fit the start: at rest, $0.1\U{m}$ below the new middle.
+W: Stiffness :: The missing weight $\frac M2g$ is what the wires no longer hold: $k\times0.1=\frac M2g$. With $m=M/2$: $k/m=9.8/0.1=98$.
+W: Frequency :: $\omega_0=\sqrt{98}=9.90\U{rad/s}$, so $f_0=1.58\U{Hz}$.
+W: Decay time :: $\tau=2m/b$. Half the mass, same friction: $4\U{s}$ becomes $2\U{s}$.
+W: Frequency with friction :: $\omega_d=\sqrt{98-0.5^2}=9.89\U{rad/s}$. Almost no change.
+W: Start values :: ↑ is plus. The light starts $0.1\U{m}$ too low, so $A=-0.1\U{m}$. At rest: $B=\frac A{\tau\omega_d}=-0.005\U{m}$. $$y=-e^{-t/2}\left[0.1\cos9.89t+0.005\sin9.89t\right]$$
+T: $f_0$ | $1.58\U{Hz}$
+T: New decay time | $2\U{s}$
+T: $A$ | $-0.1\U{m}$
+T: $B$ | $-0.005\U{m}$
+R: You never need the mass itself. Only $g$ and the shift.
+C: Use the new, smaller mass for everything after the break.
+
+=== waves-06
+I: We push a mass on a spring in a rhythm. If the rhythm fits, small pushes make a swing 10 times larger than a steady push would.
+F: Q=\frac{\omega_0}\gamma,\qquad |X|_{\omega_0}=Q\,\frac{F_0}k,\qquad \Delta\omega=\gamma
+P: $\omega_0=\sqrt{k/m}$ | own frequency
+P: $\gamma=b/m$ | damping rate
+P: $F_0/k$ | how far a steady push would stretch the spring
+P: $\Delta\omega$ | width of the resonance
+U: Find $\omega_0$ and $\gamma$, then $Q$.
+U: Multiply the steady stretch by $Q$.
+U: Power is $\frac12\times$ force $\times$ speed at resonance.
+W: Own frequency :: $\sqrt{200/0.50}=20\U{rad/s}$.
+W: Damping and Q :: $\gamma=1.0/0.50=2.0\U{s^{-1}}$, so $Q=20/2.0=10$.
+W: Steady stretch :: $4.0/200=0.020\U{m}$.
+W: At resonance :: $10\times0.020=0.20\U{m}$.
+W: Exact peak and width :: $\omega_{pk}=\sqrt{\omega_0^2-\gamma^2/2}=\sqrt{398}=19.95\U{rad/s}$. Width: $\Delta\omega=2.0\U{rad/s}$.
+W: Power :: The top speed is $20\times0.20=4.0\U{m/s}$. It is in step with the push, so $P=\frac12\times4.0\times4.0=8.0\U{W}$.
+T: $\omega_0$ | $20\U{rad/s}$
+T: $Q$ | 10
+T: Steady push | $2.0\U{cm}$
+T: At resonance | $20\U{cm}$
+T: Exact peak | $19.95\U{rad/s}$
+T: Width | $2.0\U{rad/s}$
+T: Power | $8.0\U{W}$
+R: $Q$ is how many times resonance beats a steady push.
+C: $F_0/k$ is only right for a very slow push.
+
+=== waves-07
+I: A perfect spring without friction is pushed from rest. Its own rhythm and the rhythm of the push mix, and you hear “beats”. If both are equal, the swing grows for ever.
+F: x=\frac{\cos\omega t-\cos2t}{4-\omega^2}
+P: $\cos\omega t$ | follows the push
+P: $\cos2t$ | own swing with $\omega_0=2$
+P: $4-\omega^2$ | small near resonance, so $x$ gets large
+U: Own swing + one solution with the push.
+U: Then use the start values.
+U: For $\omega\to2$ take the limit.
+W: Own swing :: $A\cos2t+B\sin2t$.
+W: Solution with the push :: Try $C\cos\omega t$: $(4-\omega^2)C=1$, so $C=\frac1{4-\omega^2}$.
+W: Start :: $x(0)=A+C=0$ gives $A=-C$. $\dot x(0)=2B=0$ gives $B=0$. That is the formula above.
+W: Limit :: For $\omega=2$ you get $0/0$. Take the slope of top and bottom with respect to $\omega$: $$\frac{-t\sin\omega t}{-2\omega}\to\frac{t\sin2t}4$$
+H: Push | Motion
+T: $\omega\ne2$ | beats: loud, quiet, loud
+T: $\omega=2$ | $\frac14t\sin2t$, grows without end
+R: Without friction, nothing stops the growth. Real systems always have some.
+C: Add the solution with the push first. Only then fit $A$ and $B$.
+
+=== waves-x05
+I: Push a swing at its best rhythm. You push hardest when it moves fastest, and that is in the middle, not at the end.
+F: \tan\delta=\frac{\gamma\omega}{\omega_0^2-\omega^2}
+P: $\delta$ | how far the position is behind the push
+P: $\omega_0^2-\omega^2$ | zero at resonance
+U: Put in $\omega=\omega_0$.
+U: Dividing by zero means $\tan\delta\to\infty$, so $\delta=90^\circ$.
+W: At resonance :: The bottom is zero, so $\delta=90^\circ$ for any friction.
+W: What it means :: The **speed** is in step with the push. So every push adds energy.
+H: Push | Position is behind by
+T: very slow | $0^\circ$
+T: at $\omega_0$ | $90^\circ$
+T: very fast | $180^\circ$
+R: Friction changes the height and width of the peak, not the $90^\circ$.
+C: Position is not in step with the push at resonance. Speed is.
+
+=== waves-08
+I: Two masses joined by a weak spring. Start one, and after a while it stops and the other one swings.
+F: \omega_1=\sqrt{\frac km},\qquad \omega_2=\sqrt{\frac{k+2k_c}m},\qquad t=\frac\pi{\omega_2-\omega_1}
+P: $\omega_1$ | both together → →
+P: $\omega_2$ | against each other → ←
+P: $t$ | time until all the energy has moved over
+U: Write Newton's law for each mass.
+U: Solve the determinant for the two frequencies.
+U: Mix both modes to start with one mass.
+W: Newton :: $m\ddot x_1=-kx_1-k_c(x_1-x_2)$ and the same with 1 and 2 swapped.
+W: Determinant :: $(k+k_c-m\omega^2)^2=k_c^2$ gives $m\omega^2=k$ or $m\omega^2=k+2k_c$.
+W: Numbers :: $\omega_1=\sqrt{100}=10.00$ and $\omega_2=\sqrt{120}=10.95\U{rad/s}$.
+W: Start with mass 1 only :: That is half of each mode: $x_1=\frac A2(\cos\omega_1t+\cos\omega_2t)$ and $x_2=\frac A2(\cos\omega_1t-\cos\omega_2t)$.
+W: When is mass 1 at rest? :: When the two modes are opposite: $(\omega_2-\omega_1)t=\pi$. So $t=\pi/0.954=3.3\U{s}$.
+T: Together | $10.0\U{rad/s}$
+T: Against | $10.95\U{rad/s}$
+T: Energy moved over | after $3.3\U{s}$
+R: Weaker middle spring: slower exchange. Two light guides side by side do the same with light.
+C: The energy has moved after **half** a beat, so use $\pi$ and not $2\pi$.
+
+=== waves-09
+I: Most arrows turn when you multiply them by this matrix. We look for the two that only get longer.
+F: \det(A-\lambda I)=0,\qquad A^5=\sum\lambda^5\,vv^T
+P: $\lambda$ | eigenvalue, the stretch factor
+P: $v$ | eigenvector with length 1
+P: $vv^T$ | picks out the part along $v$
+U: Solve for $\lambda$.
+U: Find the direction for each.
+U: For a power, raise only the $\lambda$.
+W: Eigenvalues :: $(2-\lambda)^2=1$, so $\lambda=3$ or 1. Check: sum $4$ = trace, product $3$ = determinant.
+W: Directions :: $\lambda=3$: $\frac1{\sqrt2}\binom11$ ↗. $\lambda=1$: $\frac1{\sqrt2}\binom1{-1}$ ↘. They stand at $90^\circ$.
+W: Power 5 :: $3^5=243$ and $1^5=1$: $$A^5=\frac{243}2\begin{pmatrix}1&1\\1&1\end{pmatrix}+\frac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}=\begin{pmatrix}122&121\\121&122\end{pmatrix}$$
+H: $\lambda$ | Direction
+T: 3 | $(1,1)/\sqrt2$
+T: 1 | $(1,-1)/\sqrt2$
+R: Check of $A^5$: its trace is $244=243+1$.
+C: Don't raise each number in the matrix to the power 5.
+
+=== waves-x03
+I: Three balls and two springs in a row: O–C–O. We look for the ways they can shake.
+F: \omega_s^2=\frac km,\qquad \omega_a^2=k\left(\frac1m+\frac2M\right)
+P: $m$ | outer atoms (oxygen, 16)
+P: $M$ | middle atom (carbon, 12)
+P: $\omega_s$ | outer atoms move against each other ← · →
+P: $\omega_a$ | outer atoms together, middle one against them → ← →
+U: Guess each pattern from the symmetry.
+U: Put it into Newton's law.
+W: Symmetric :: $x_3=-x_1$ and the middle rests. Each outer atom is on its own spring: $\omega_s^2=k/m$.
+W: Antisymmetric :: $x_3=x_1$. The centre of mass must rest, so $x_2=-\frac{2m}Mx_1$. $$\omega_a^2=\frac km\left(1+\frac{2m}M\right)$$
+W: Third pattern :: All move together. No spring is stretched, so $\omega=0$.
+W: Ratio :: $\sqrt{1+2\times16/12}=\sqrt{3.667}=1.91$.
+H: Mode | Frequency
+T: ← · → | $\sqrt{k/m}$
+T: → ← → | $\sqrt{k(1/m+2/M)}$
+T: Ratio | $1.91$ (measured: about $1.7$)
+R: Use symmetry to guess the pattern. It saves you a $3\times3$ determinant.
+C: The middle atom must move in the second mode. Otherwise the whole molecule would shake by itself.
+
+=== waves-x07
+I: This matrix turns every arrow by $90^\circ$. So no real arrow can keep its direction.
+F: \lambda^2-(\text{trace})\,\lambda+\det=0
+P: trace | sum of the diagonal: $0$
+P: det | $0\times0-(-1)\times1=1$
+U: Put in trace and determinant.
+U: Solve.
+W: Equation :: $\lambda^2+1=0$.
+W: Solve :: $\lambda=\pm i$. The number $i$ itself means “turn by $90^\circ$”, so it fits.
+H: Check | Value
+T: Sum $i+(-i)$ | $0$ = trace
+T: Product $i\times(-i)$ | $1$ = determinant
+R: A pure turn has complex eigenvalues of size 1.
+C: A real matrix does not always have real eigenvalues.
+
+=== waves-m04
+I: Two beads on a tight string. They can go up together ↑↑ or one up and one down ↑↓. The second way stretches the string more, so it is faster.
+F: \omega_1=\sqrt{\frac T{ma}},\qquad \omega_2=\sqrt{\frac{3T}{ma}}
+P: $T$ | tension in the string
+P: $a$ | length of each piece of string
+P: $m$ | mass of a bead
+U: Sideways pull = tension times slope of the string.
+U: Write it for each bead.
+U: Add and subtract the two equations.
+W: Bead 1 :: The left piece has the slope $y_1/a$ and pulls back. The middle piece has the slope $(y_2-y_1)/a$. Together $m\ddot y_1=\frac Ta(y_2-2y_1)$.
+W: Bead 2 :: By symmetry $m\ddot y_2=\frac Ta(y_1-2y_2)$.
+W: Add :: $(y_1+y_2)$ swings with $\omega_1^2=T/ma$.
+W: Subtract :: $(y_1-y_2)$ swings with $\omega_2^2=3T/ma$.
+H: Mode | Frequency
+T: ↑↑ | $\sqrt{T/ma}$
+T: ↑↓ | $\sqrt{3T/ma}$
+R: Adding and subtracting works whenever the two parts are equal.
+C: Don't forget the middle piece of string. It pulls when the beads are at different heights.
+
+=== waves-10
+I: A violin string. From its length and its note we find how hard it is pulled.
+F: \lambda=2L,\qquad v=f\lambda,\qquad T=\mu v^2
+P: $L$ | length of the string
+P: $f$ | lowest note
+P: $\mu$ | mass per metre
+P: $T$ | tension
+U: Half a wave fits on the string.
+U: Find the speed, then the tension.
+W: Wavelength :: $\lambda=2\times0.65=1.30\U{m}$.
+W: Speed :: $440\times1.30=572\U{m/s}$.
+W: Tension :: $4.0\times10^{-4}\times572^2=131\U{N}$.
+W: Third harmonic :: $3\times440=1320\U{Hz}$. Three half waves fit, so the still points are at $L/3=21.7\U{cm}$ and $2L/3=43.3\U{cm}$. Touch there and this tone doesn't mind.
+T: Speed | $572\U{m/s}$
+T: Tension | $131\U{N}$
+T: Third harmonic | $1320\U{Hz}$
+T: Finger at | $21.7$ or $43.3\U{cm}$
+R: $131\U{N}$ is like hanging $13\U{kg}$ on one thin string.
+C: The lowest note has $\lambda=2L$, not $L$.
+
+=== waves-11
+I: A light rope is tied to a heavy one. A bump comes along. Part goes on, part bounces back upside down.
+F: r=\frac{Z_1-Z_2}{Z_1+Z_2},\qquad t=\frac{2Z_1}{Z_1+Z_2},\qquad Z=\sqrt{T\mu}
+P: $Z$ | how hard the rope is to shake
+P: $r,\ t$ | height of the reflected and passed bump
+U: Find $Z_2/Z_1$.
+U: Find $r$ and $t$.
+U: Power also needs the factor $Z$.
+W: Ratio :: Same tension, so $Z_2/Z_1=\sqrt{0.040/0.010}=2$.
+W: At the knot :: The ropes stay joined: $1+r=t$. The slope has no kink: $1-r=2t$.
+W: Solve :: $1-r=2(1+r)$ gives $r=-\frac13$ and $t=\frac23$.
+W: Power :: Reflected: $r^2=\frac19$. Passed: $2\times\left(\frac23\right)^2=\frac89$. Sum: 1.
+T: $r$ | $-\frac13$ (upside down)
+T: $t$ | $\frac23$
+T: Reflected power | $11\%$
+T: Passed power | $89\%$
+R: Hitting something heavier flips the wave. Light does the same at a higher index.
+C: $r^2+t^2$ is not 1. Put in the factor $Z_2/Z_1$.
+
+=== waves-12
+I: Crests and packets can have different speeds. We find both for a plasma, and the packet speed in glass.
+F: v_p=\frac\omega k,\qquad v_g=\frac{\dd\omega}{\dd k},\qquad n_g=n-\lambda\frac{\dd n}{\dd\lambda}
+P: $v_p$ | speed of one crest
+P: $v_g$ | speed of the packet (and the signal)
+P: $n_g$ | group index: $v_g=c/n_g$
+U: (a) Take the slope of the equation on both sides.
+U: (b) Find $n_g$, then divide $c$ by it.
+W: Slope :: $2\omega\,\dd\omega=2c^2k\,\dd k$, so $v_g=c^2k/\omega$. Multiply by $v_p=\omega/k$: the product is $c^2$.
+W: Numbers :: $ck=\sqrt{1.25^2-1}\,\omega_p=0.75\,\omega_p$. So $v_p=\frac{1.25}{0.75}c=1.67c$ and $v_g=0.60c$.
+W: Glass :: $\frac{\dd n}{\dd\lambda}=-\frac{2B}{\lambda^3}$, so $n_g=1.50+\frac{3B}{\lambda^2}$.
+W: Numbers for glass :: $B/\lambda^2=0.0125$, so $n_g=1.5375$ and $v_g=c/1.5375=1.95\times10^8\U{m/s}$.
+T: $v_p$ (plasma) | $1.67c$
+T: $v_g$ (plasma) | $0.60c$
+T: $n$ and $n_g$ (glass) | $1.5125$ and $1.5375$
+T: $v_g$ (glass) | $1.95\times10^8\U{m/s}$
+R: Crests may go faster than light. Signals never do.
+C: For a pulse use $n_g$, not $n$.
+
+=== waves-x04
+I: Look at waves on the sea. Single crests run through the group and vanish at its front. The group is only half as fast.
+F: v_p=\sqrt{\frac gk},\qquad v_g=\frac{v_p}2
+P: $k=2\pi/\lambda$ | wave number
+P: $v_p$ | speed of the crests
+P: $v_g$ | speed of the group
+U: Divide $\omega$ by $k$ for $v_p$.
+U: Take the slope for $v_g$.
+U: Put in $\lambda=100\U{m}$.
+W: Crest speed :: $\omega=\sqrt{gk}$, so $v_p=\sqrt{g/k}$.
+W: Group speed :: The slope of $\sqrt{gk}$ is $\frac12\sqrt{g/k}$, exactly half.
+W: Numbers :: $k=2\pi/100=0.0628$. $v_p=\sqrt{9.81/0.0628}=12.5$ and $v_g=6.25\U{m/s}$.
+T: $k$ | $0.0628\U{m^{-1}}$
+T: Crests | $12.5\U{m/s}$
+T: Group | $6.25\U{m/s}$
+R: The energy travels with the group.
+C: The question asks for the group. $12.5$ is the speed of the crests.
+
+=== waves-m05
+I: Air shakes in a pipe. At the closed end it can't move. At the open end it moves the most. So a quarter of a wave fits.
+F: f_n=(2n-1)\frac v{4L},\qquad v=\sqrt A
+P: $A$ | the number in the wave equation, equal to $v^2$
+P: $L$ | length of the pipe
+P: $n$ | $1,2,3$
+U: Read the speed from the equation.
+U: Fit quarter waves: 1, 3, 5.
+U: With two open ends use half waves.
+W: Speed :: $v=\sqrt{90\,000}=300\U{m/s}$.
+W: Ends :: Closed end: no motion. Open end: largest motion. So $L=\frac\lambda4,\frac{3\lambda}4,\frac{5\lambda}4$.
+W: Frequencies :: $v/4L=300/6=50\U{Hz}$. Times 1, 3, 5: $50$, $150$, $250\U{Hz}$. The shapes are $\sin\frac{\pi x}{2L}$, $\sin\frac{3\pi x}{2L}$, $\sin\frac{5\pi x}{2L}$.
+W: Pressure :: Air piles up where it can't move. So the pressure change is largest at the closed end.
+W: Two open ends :: Half a wave fits: $L'=300/(2\times50)=3\U{m}$.
+T: Speed | $300\U{m/s}$
+T: First three tones | $50$, $150$, $250\U{Hz}$
+T: Largest pressure change | closed end
+T: Open pipe for $50\U{Hz}$ | $3\U{m}$
+R: A closed pipe sounds one octave lower than an open one of the same length.
+C: With one closed end only odd quarters fit. There is no $100\U{Hz}$.
+
+=== waves-m06
+I: Long waves in shallow water feel the ground. Short waves in deep water don't. This changes the speed.
+F: v_p^2=\frac gk\tanh(kh),\qquad v_g=\frac{\dd\omega}{\dd k}
+P: $h$ | depth of the water
+P: $k=2\pi/\lambda$ | wave number
+P: $\tanh$ | a function: about $u$ for small $u$, about 1 for large $u$
+U: Replace $\tanh$ by its simple limit.
+U: Find $\omega=v_pk$ and take the slope.
+W: Shallow :: $\tanh(kh)\approx kh$, so $v_p=\sqrt{gh}$. Then $\omega=\sqrt{gh}\,k$ is a straight line and $v_g=\sqrt{gh}$ too.
+W: Deep :: $\tanh\to1$, so $v_p=\sqrt{g/k}$ and $\omega=\sqrt{gk}$.
+W: Slope for deep water :: $v_g=\frac12\sqrt{g/k}=\frac12v_p$. Long waves run faster.
+H: Water | Speeds
+T: Shallow | $v_p=v_g=\sqrt{gh}$, not dispersive
+T: Deep | $v_g=\frac12v_p$, dispersive
+R: Straight line $\omega(k)$ through zero: all waves are equally fast and a pulse keeps its shape.
+C: Take the slope of $\omega$, not of $v_p$.
+
+=== waves-13
+I: Line up many small arrows, each turned a bit more than the last. If they all point the same way, the sum is very long. If not, they curl up into almost nothing.
+F: I=I_0\,\frac{\sin^2(N\delta/2)}{\sin^2(\delta/2)}
+P: $N$ | number of waves
+P: $\delta$ | phase step from one wave to the next
+P: $I_0$ | brightness of one wave
+U: Add the fields as a geometric series.
+U: Use $|e^{i\alpha}-1|=2|\sin\frac\alpha2|$.
+U: Square at the end.
+W: Add the arrows :: $$E=E_0\left(1+e^{i\delta}+e^{2i\delta}+\dots\right)=E_0\frac{e^{iN\delta}-1}{e^{i\delta}-1}$$
+W: Sizes :: Top: $2|\sin\frac{N\delta}2|$. Bottom: $2|\sin\frac\delta2|$. Square the ratio and you get the formula.
+W: Check with 2 waves :: $\sin\delta=2\sin\frac\delta2\cos\frac\delta2$, so $I=4I_0\cos^2\frac\delta2$: the double slit.
+W: Peak :: For $\delta\to0$ all arrows point the same way: $N$ times the field, so $N^2I_0$.
+H: $N$ | Peak
+T: 1 | $I_0$
+T: 2 | $4I_0$
+T: 100 | $10\,000\,I_0$
+R: This is the grating formula. Peaks at $\delta=2\pi m$.
+C: Add fields first and square at the end. Adding brightness gives only $NI_0$.
+
+=== waves-x08
+I: See $1+i$ as an arrow: one step → and one step ↑. Raising it to a power stretches it and turns it.
+F: \left(re^{i\theta}\right)^n=r^n\,e^{in\theta}
+P: $r$ | length, $\sqrt2$
+P: $\theta$ | angle, $45^\circ$
+P: $n$ | power, 8
+U: Find length and angle.
+U: Raise the length to the power, multiply the angle.
+W: Length :: $(\sqrt2)^8=2^4=16$.
+W: Angle :: $8\times45^\circ=360^\circ$, a full turn. So it points → again.
+H: Power | Value
+T: 2 | $2i$ ↑
+T: 4 | $-4$ ←
+T: 8 | $16$ →
+R: Square step by step as a check: $2i\to-4\to16$.
+C: Don't forget the length. The angle alone would give 1.

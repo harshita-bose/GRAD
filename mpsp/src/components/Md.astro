@@ -1,0 +1,6 @@
+---
+import { md } from '../lib/markdown';
+interface Props { text: string; inline?: boolean }
+const { text, inline = false } = Astro.props;
+---
+<Fragment set:html={md(text, inline)} />

@@ -1,0 +1,82 @@
+\begin{prob}{Magnifying glass}
+\meta{topic=lenses; difficulty=1; value=-120; tol=0.02; unit=mm; idea=The object is closer than the focal point, so expect a virtual image and a negative image distance.; mistake=Dropping the minus sign. A negative $s'$ is not an error. It says that the image is on the same side as the object.}
+A lens with $f=60\U{mm}$ is held $40\U{mm}$ from a stamp. Find the image distance $s'$ with its sign, and the magnification.
+\sol
+\step{Lens formula.} \[\frac1{s'}=\frac1f-\frac1s=\frac1{60}-\frac1{40}=\frac{2-3}{120}=-\frac1{120}\ \Rightarrow\ s'=-120\U{mm}.\]
+\step{Meaning of the sign.} $s'<0$ means that the image is on the left, on the same side as the stamp. It is virtual. You cannot catch it on a screen, but you can see it through the lens.
+\step{Magnification.} \[m=-\frac{s'}s=-\frac{-120}{40}=+3.0.\] It is positive, so the image is upright.
+\ans{$s'=-120\U{mm}$: a virtual, upright image, $3.0$ times larger.}
+\end{prob}
+
+\begin{prob}{Object through two lenses}
+\meta{topic=lenses; difficulty=2; idea=Work on one lens at a time. The image of lens 1 is the object of lens 2.; mistake=Adding the magnifications. They must be multiplied.}
+An object stands $75\U{mm}$ in front of a lens with $f_1=50\U{mm}$. A second lens with $f_2=100\U{mm}$ is $200\U{mm}$ behind the first. Find the position, size and type of the final image.
+\sol
+\step{First lens.} \[\frac1{s_1'}=\frac1{50}-\frac1{75}=\frac{3-2}{150}=\frac1{150}\ \Rightarrow\ s_1'=150\U{mm},\qquad m_1=-\frac{150}{75}=-2.0.\]
+\step{Object distance for the second lens.} The first image is $150\U{mm}$ behind lens 1, so it is $200-150=50\U{mm}$ in front of lens 2. It is a real object: $s_2=+50\U{mm}$.
+\step{Second lens.} \[\frac1{s_2'}=\frac1{100}-\frac1{50}=-\frac1{100}\ \Rightarrow\ s_2'=-100\U{mm},\qquad m_2=-\frac{-100}{50}=+2.0.\]
+\step{Total.} $m=m_1m_2=(-2.0)(+2.0)=-4.0$. The final image is $100\U{mm}$ to the left of lens 2.
+\ans{Virtual image $100\U{mm}$ in front of lens 2, inverted, $4.0$ times larger. This is how a simple microscope works.}
+\end{prob}
+
+\begin{prob}{Is this laser cavity stable?}
+\meta{topic=abcd; difficulty=3; idea=Write the matrix of one round trip. The cavity is stable if the half trace $(A+D)/2$ lies between $-1$ and $1$.; mistake=Using the matrix of a single pass. The ray must come back to its start, so use the full round trip.}
+A laser cavity has a flat mirror and a concave mirror with $R=1.00\U{m}$, a distance $L$ apart. (a) For which $L$ is it stable? (b) Take $L=0.60\U{m}$ and $\lambda=1064\U{nm}$. Find the beam waist $w_0$ at the flat mirror.
+\sol
+\step{Round-trip matrix.} Start at the flat mirror, go to the concave mirror, reflect and come back. The flat mirror does not change the ray.
+\[M=\begin{pmatrix}1&L\\0&1\end{pmatrix}\begin{pmatrix}1&0\\-2/R&1\end{pmatrix}\begin{pmatrix}1&L\\0&1\end{pmatrix}.\]
+The last two give $\begin{pmatrix}1&L\\-2/R&1-2L/R\end{pmatrix}$, and then
+\[M=\begin{pmatrix}1-2L/R&2L(1-L/R)\\-2/R&1-2L/R\end{pmatrix}.\]
+\step{Stability.} The eigenvalues of $M$ have product $\det M=1$. The ray stays close to the axis only if they are $e^{\pm i\phi}$, so $(A+D)/2=\cos\phi$ must lie between $-1$ and $1$:
+\[-1\le1-\frac{2L}R\le1\ \Rightarrow\ 0\le L\le R=1.00\U{m}.\]
+\step{Beam that repeats itself.} At the flat mirror the wavefront is flat, so $q=iz_R$. The beam must repeat after a round trip: $q=(Aq+B)/(Cq+D)$. With $A=D$ this gives $Cq^2=B$, so
+\[z_R^2=-\frac BC=\frac{2L(1-L/R)}{2/R}=L(R-L).\]
+\step{Numbers.} $z_R=\sqrt{0.60\times0.40}=0.490\U{m}$. From $z_R=\pi w_0^2/\lambda$:
+\[w_0=\sqrt{\frac{\lambda z_R}\pi}=\sqrt{\frac{1.064\times10^{-6}\times0.490}\pi}=4.07\times10^{-4}\U{m}.\]
+\ans{Stable for $0<L<1.00\U{m}$. For $L=0.60\U{m}$ the waist is $w_0=0.41\U{mm}$.}
+\end{prob}
+
+\begin{prob}{Wavelength from a Michelson interferometer}
+\meta{topic=interference; difficulty=1; value=632; tol=0.01; unit=nm; idea=Moving the mirror by $\Delta x$ changes the path by $2\Delta x$, because the light goes there and back.; mistake=Forgetting the factor 2. This gives half the right answer.}
+One mirror of a Michelson interferometer moves by $0.158\U{mm}$. During this time 500 bright fringes pass the detector. Find the wavelength in nm.
+\sol
+\step{Condition.} One fringe passes when the path changes by one wavelength. The path changes by $2\Delta x$, so $2\Delta x=N\lambda$.
+\step{Solve.} \[\lambda=\frac{2\Delta x}N=\frac{2\times0.158\times10^{-3}}{500}=6.32\times10^{-7}\U{m}.\]
+\ans{$\lambda=632\U{nm}$, red light.}
+\end{prob}
+
+\begin{mcq}{Light enters glass}
+\meta{topic=fibres; difficulty=1; idea=The number of wave crests that arrive per second cannot change at the surface.; mistake=Thinking that the colour changes because the wavelength changes. The frequency decides the colour.}
+Light goes from air into glass with $n=1.5$. Which statement is right?
+\opt{The frequency falls and the wavelength stays the same.}{The electric field on both sides must oscillate together at the surface, so the frequency cannot change.}
+\correct{The frequency stays the same and the wavelength becomes shorter.}{The frequency is fixed by the source. The speed is $c/n$, so the wavelength is $\lambda/n$, here $1.5$ times shorter.}
+\opt{Both the frequency and the wavelength fall.}{Only the speed and the wavelength fall. The frequency is fixed by the source.}
+\opt{The frequency stays the same and the wavelength becomes longer.}{The light is slower in glass, so the crests are closer together, not further apart.}
+\end{mcq}
+
+\begin{mcq}{Half of the lens is covered}
+\meta{topic=lenses; difficulty=1; idea=Every point of the lens sends light to every point of the image.; mistake=Thinking that each half of the lens makes one half of the image.}
+A lens makes a sharp image of a lamp on a screen. You cover the upper half of the lens with black card. What happens to the image?
+\opt{The upper half of the image disappears.}{Light from every point of the lamp also passes through the lower half of the lens, so no part of the image is lost.}
+\opt{The lower half of the image disappears.}{The image is inverted, but still each part of the lens forms the whole image.}
+\opt{The image is complete but only half as large.}{The size depends on $s'/s$. The card does not change these distances.}
+\correct{The image is complete but darker.}{The open half still sends rays from every object point to its image point. Only about half of the light arrives.}
+\end{mcq}
+
+\begin{mcq}{A narrower slit}
+\meta{topic=diffraction; difficulty=1; idea=The first dark direction is $\sin\theta=\lambda/a$.; mistake=Thinking of a shadow, which gets narrower with the slit. For a very narrow slit, diffraction wins.}
+Laser light passes a single narrow slit and makes a pattern on a far screen. The slit width is halved. What happens to the central bright band?
+\correct{It becomes twice as wide and less bright.}{The half width is $\lambda L/a$, so halving $a$ doubles it. Less light passes and it is spread over a larger area.}
+\opt{It becomes half as wide and brighter.}{This would be true for a shadow. For diffraction the width goes as $1/a$, and a smaller slit lets less light through.}
+\opt{It keeps its width and becomes half as bright.}{The width depends on the slit: it is proportional to $\lambda/a$.}
+\opt{It becomes four times as wide.}{The width goes as $1/a$, not as $1/a^2$.}
+\end{mcq}
+
+\begin{mcq}{The dark top of a soap film}
+\meta{topic=interference; difficulty=2; idea=Count the extra phase $\pi$ at each reflection before you look at the path.; mistake=Using only the path difference. A path difference of zero can still give a dark film.}
+A vertical soap film in air is very thin at the top, much thinner than the wavelength. In reflected light the top looks black. Why?
+\opt{The film absorbs all the light there.}{The film is very thin and transparent. The light is not absorbed. It passes through.}
+\opt{The path difference is half a wavelength there.}{The film is much thinner than the wavelength, so the path difference is almost zero.}
+\correct{One of the two reflections adds a phase $\pi$, so the two waves cancel.}{Air to water reflects with an extra $\pi$. Water to air does not. The path difference is almost zero, so the waves are opposite and cancel.}
+\opt{Both reflections add a phase $\pi$, so the two waves cancel.}{If both waves had the same extra phase, they would add up and the film would look bright. Only the front surface adds $\pi$.}
+\end{mcq}

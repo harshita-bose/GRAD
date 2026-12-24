@@ -1,0 +1,30 @@
+---
+import charts from '../content/generated/charts.json';
+import type { ChartData } from '../../scripts/tex/pgf';
+import Md from './Md.astro';
+interface Props { name: string }
+const c = (charts as unknown as Record<string, ChartData & { alt: string }>)[Astro.props.name];
+const named = c.series.filter((s) => s.name);
+---
+<div class="chart">
+  <div class="top">
+    <span><Md text={c.y} inline /></span>
+    {named.length > 1 && <span class="legend">{named.map((s) => (
+      <span class="k"><svg width="30" height="8" aria-hidden="true"><path class={`curve s-${s.color}`} d="M0 4H30" /></svg><Md text={s.name!} inline /></span>
+    ))}</span>}
+  </div>
+  <div class="plot" role="img" aria-label={c.alt}>
+    <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+      {c.xticks.map(([p]) => <path class="grid-l" vector-effect="non-scaling-stroke" d={`M${p * 10} 0V1000`} />)}
+      {c.yticks.map(([p, t]) => <path class={t === '0' ? 'axis-l' : 'grid-l'} vector-effect="non-scaling-stroke" d={`M0 ${p * 10}H1000`} />)}
+      {c.series.filter((s) => s.d).map((s) => <path class:list={['curve', `s-${s.color}`, s.dashed && 'dash']} d={s.d} />)}
+    </svg>
+    <div aria-hidden="true">
+      {c.xticks.map(([p, t]) => <span class="t tx" style={`left:${p}%`}>{t}</span>)}
+      {c.yticks.map(([p, t]) => <span class="t ty" style={`top:${p}%`}>{t}</span>)}
+      {c.series.flatMap((s) => s.dots.map(([x, y]) => <span class={`dot bg-${s.color}`} style={`left:${x}%;top:${y}%`} />))}
+      {c.notes.map((n) => <span class="note" style={`left:${n.x}%;top:${n.y}%`}>{n.text}</span>)}
+    </div>
+  </div>
+  <div class="xl"><Md text={c.x} inline /></div>
+</div>

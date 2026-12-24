@@ -1,0 +1,6 @@
+---
+import Md from './Md.astro';
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<section class="box" id={id} aria-labelledby={`${id}-t`}><h3 id={`${id}-t`}><Md text={title} inline /></h3><slot /></section>
