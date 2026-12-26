@@ -1,0 +1,601 @@
+// Optics questions.
+
+=== optics-01
+I: A fibre is a glass pipe for light. From the two glasses and the core size we find how wide it can “open its mouth” and how many paths fit inside.
+F: \mathrm{NA}=\sqrt{n_1^2-n_2^2},\quad \sin\theta_c=\frac{n_2}{n_1},\quad V=\frac{2\pi a}{\lambda}\mathrm{NA}
+P: $n_1,\ n_2$ | core and cladding index
+P: $a$ | core radius
+P: $\theta_a$ | acceptance angle in air, with $\sin\theta_a=\mathrm{NA}$
+P: $V$ | tells you the number of modes
+U: Indices give NA and both angles.
+U: NA, radius and wavelength give $V$.
+U: Large $V$: modes $\approx V^2/2$. For single mode set $V=2.405$.
+W: NA and acceptance angle :: $1.48^2-1.46^2=2.1904-2.1316=0.0588$. The root is $\mathrm{NA}=0.2425$. Then $\theta_a=\sin^{-1}(0.2425)=14.0^\circ$.
+W: Critical angle :: $\sin\theta_c=1.46/1.48=0.9865$, so $\theta_c=80.6^\circ$.
+W: V-number and modes :: $$V=\frac{2\pi(25)(0.2425)}{1.30}=29.3$$ Both lengths are in micrometres, so they cancel. Modes: $29.3^2/2\approx429$.
+W: Largest single-mode core :: Put $V=2.405$ and turn the formula around: $$a_{\max}=\frac{2.405(1.30)}{2\pi(0.2425)}=2.05\U{\mu m}$$
+T: NA | $0.242$
+T: Acceptance angle (air) | $14.0^\circ$
+T: Critical angle (glass) | $80.6^\circ$
+T: Modes | about 429
+T: $a_{\max}$ for one mode | $2.05\U{\mu m}$
+R: A thick core gives many modes. For one mode the core must be a few micrometres wide.
+C: Don't mix $14.0^\circ$ and $80.6^\circ$. The first is in air and measured from the axis, the second is in the glass and measured from the wall's normal.
+
+=== optics-x05
+I: Light slows down in glass, like cars entering a slow zone. The same number of cars passes per minute, but they drive closer together.
+F: v=\frac cn,\qquad \lambda_{glass}=\frac{\lambda}{n},\qquad f=\text{same}
+P: $v$ | speed of light in the glass
+P: $\lambda$ | wavelength in air
+P: $f$ | frequency, fixed by the source
+U: Keep $f$ the same on both sides.
+U: Divide the speed and the wavelength by $n$.
+W: Think of the surface :: The field on both sides must shake together. If one side shook faster, the two would not fit. So the frequency stays the same.
+W: Wavelength :: The light is $1.5$ times slower, so the crests are closer: $\lambda/1.5$.
+H: Quantity | From air to glass
+T: Frequency | same
+T: Speed | $1.5$ times smaller
+T: Wavelength | $1.5$ times shorter
+R: The source sets the frequency. The material sets the speed and the wavelength.
+C: A shorter wavelength in glass does not mean a new colour. Colour goes with frequency.
+
+=== optics-m01
+I: A beam goes from the air into the water and bends. We follow it to see how deep the fish must be. Then we look the other way: can light from the fly reach the fish's eye?
+F: n_1\sin\theta_1=n_2\sin\theta_2,\qquad \sin\theta_c=\frac{1}{n_{water}}
+P: $\theta_1$ | angle in air from the normal ($45^\circ$)
+P: $\theta_2$ | angle in water from the normal
+P: $\theta_c$ | largest angle in water at which light can come from the air
+U: Split the path into an air part and a water part.
+U: Use Snell's law to get the angle in the water.
+U: Sideways distance is depth times $\tan\theta$.
+W: Sideways distance in air :: The source is $5\U{cm}$ up and the beam is at $45^\circ$, so it moves $5\tan45^\circ=5\U{cm}$ sideways. That leaves $15-5=10\U{cm}$ for the water.
+W: Angle in water :: $\sin\theta_2=0.7071/1.33=0.5317$, so $\theta_2=32.1^\circ$.
+W: Depth of the fish :: $d=10/\tan32.1^\circ=10/0.628=15.9\U{cm}$.
+W: Part (b), get the right angle :: The fish looks at $30^\circ$ from the horizontal. The normal is vertical, so the angle from the normal is $90^\circ-30^\circ=60^\circ$.
+W: Compare with the critical angle :: $\sin\theta_c=1/1.33$ gives $\theta_c=48.8^\circ$. Since $60^\circ$ is larger, no light from the air can arrive along this line. The fish sees a mirror image of the water.
+T: Angle in water | $32.1^\circ$
+T: Depth | $15.9\U{cm}$
+T: Critical angle | $48.8^\circ$
+T: Fish's looking angle | $60^\circ$: too large
+R: Light paths can be run backwards. If light can't leave along a line, you can't see out along it either.
+C: Snell's law wants the angle from the normal. Here $30^\circ$ is from the water surface, so it becomes $60^\circ$.
+
+=== optics-m02
+I: Light passes a flat plate like a person walking through a room between two doors. What happens in the middle doesn't matter for the last direction.
+F: n_1\sin\alpha=n_2\sin\theta_2=n_3\sin\beta
+P: $\alpha$ | angle in vacuum, $60^\circ$
+P: $\theta_2$ | angle inside the plate
+P: $\beta$ | angle in the last material, $30^\circ$
+U: Write $n\sin\theta$ for each layer. They are all equal.
+U: Skip the middle layer when you want the last one.
+U: For a limit, remember that no sine can be above 1.
+W: Find $n_3$ :: Go straight from the first to the last layer: $$n_3=\frac{\sin60^\circ}{\sin30^\circ}=\frac{0.8660}{0.5}=1.732=\sqrt3$$
+W: Limit for $n_2$ :: The light must enter the plate, so $\sin\theta_2=0.866/n_2$ must be below 1. This gives $n_2>0.866$.
+W: What it means :: Ordinary materials have $n\ge1$, so any of them can be the plate. You cannot find one single value for $n_2$.
+H: Layer | $n\sin\theta$
+T: Vacuum | $1\times\sin60^\circ=0.866$
+T: Plate | $0.866$ for any allowed $n_2$
+T: Last material | $1.732\times\sin30^\circ=0.866$
+R: Parallel layers in the middle change where the ray comes out, not its final angle.
+C: Don't hunt for the value of $n_2$. It cancels out, and only a lower limit is left.
+
+=== optics-02
+I: We want a lens of a certain strength and ask how curved the glass must be. Then we drop the lens in water and see it get weak.
+F: \frac1f=\left(\frac{n_{lens}}{n_{med}}-1\right)\left(\frac1{R_1}-\frac1{R_2}\right)
+P: $n_{lens}$ | glass, $1.50$
+P: $n_{med}$ | surroundings: 1 in air, $1.33$ in water
+P: $R_1,\ R_2$ | radii with signs
+U: Write the bracket for the shape first.
+U: Put in $f=100\U{mm}$ and solve for $R$.
+U: For water change only the index part.
+W: Biconvex :: $R_1=R$ and $R_2=-R$, so the bracket is $2/R$. Then $1/100=0.50\times2/R=1/R$, so $R=100\U{mm}$.
+W: Plano-convex :: The flat face gives zero, so $1/100=0.50/R$ and $R=50\U{mm}$. One face does all the work, so it is more curved.
+W: In water :: The index part is $1.50/1.33-1=0.1278$. $$\frac1f=0.1278\times\frac2{100}=2.556\times10^{-3}\U{mm^{-1}}\ \Rightarrow\ f=391\U{mm}$$
+T: Biconvex radius | $100\U{mm}$
+T: Plano-convex radius | $50\U{mm}$
+T: $f$ in air | $100\U{mm}$
+T: $f$ in water | $391\U{mm}$
+R: A lens works because of the index difference. In water the difference is small, so the lens is almost four times weaker.
+C: For a biconvex lens $R_2$ is negative. With a plus sign the bracket would be zero and you would have no lens.
+
+=== optics-03
+I: A projector has 1 metre between slide and screen. We look for the one place where the lens gives a picture 4 times larger.
+F: \frac1s+\frac1{s'}=\frac1f,\qquad m=-\frac{s'}s
+P: $s$ | slide to lens
+P: $s'$ | lens to screen
+P: $m$ | $-4$, because an image on a screen is upside down
+U: Turn the magnification into a link between $s'$ and $s$.
+U: Use the total distance to find both.
+U: Put both in the lens formula.
+W: Magnification :: $-4=-s'/s$ gives $s'=4s$.
+W: Total distance :: $s+4s=5s=1000\U{mm}$, so $s=200\U{mm}$ and $s'=800\U{mm}$.
+W: Focal length :: $1/f=1/200+1/800=5/800$, so $f=160\U{mm}$.
+W: Is it possible? :: A real image needs a total distance of at least $4f=640\U{mm}$. We have $1000\U{mm}$, so yes.
+T: $s$ | $200\U{mm}$
+T: $s'$ | $800\U{mm}$
+T: $f$ | $160\U{mm}$
+R: The slide sits between $f$ and $2f$. That is always the projector position.
+C: Don't use $m=+4$. A plus sign means a virtual image, and you can't put that on a screen.
+
+=== optics-04
+I: Two lenses act as one long lens in a short tube. We pass the image from lens 1 to lens 2.
+F: s_2=d-s_1',\qquad f=\frac{f_1f_2}{f_1+f_2-d}
+P: $s_1'$ | image distance after lens 1
+P: $s_2$ | object distance for lens 2 (negative here)
+P: $d$ | distance between the lenses, $70\U{mm}$
+P: $f$ | focal length of the pair
+U: A far object is imaged at $f_1$.
+U: Find how far this point is from lens 2.
+U: Use the lens formula again with signs.
+W: First lens :: The object is very far away, so the image would be at $s_1'=100\U{mm}$.
+W: Object for lens 2 :: $s_2=70-100=-30\U{mm}$. The light has not met yet when it reaches lens 2, so the object is virtual.
+W: Second lens :: $$\frac1{s_2'}=-\frac1{50}+\frac1{30}=\frac1{75}\ \Rightarrow\ s_2'=75\U{mm}$$
+W: Total focal length :: $$f=\frac{100(-50)}{100-50-70}=\frac{-5000}{-20}=250\U{mm}$$
+W: Why it is useful :: From lens 1 to the sensor is only $70+75=145\U{mm}$, but it behaves like a $250\U{mm}$ lens.
+T: Virtual object for lens 2 | $-30\U{mm}$
+T: Final image | $75\U{mm}$ after lens 2
+T: Effective $f$ | $250\U{mm}$
+T: Real length | $145\U{mm}$
+R: Telephoto means converging lens first, diverging lens second. It is shorter than its own focal length.
+C: Don't write $s_2=+30$. Light that is still closing in on a point behind the lens gives a negative $s_2$.
+
+=== optics-05
+I: One glass lens makes coloured edges because blue bends more than red. We glue on a second glass that undoes the colours but not all of the bending.
+F: P_1+P_2=P,\qquad \frac{P_1}{V_1}+\frac{P_2}{V_2}=0
+P: $P=1/f$ | power, in dioptre when $f$ is in metres
+P: $V$ | Abbe number. Large $V$ means the glass spreads colours only a little
+P: first equation | the two powers add up to what you want
+P: second equation | the two colour errors cancel
+U: Solve the two equations for $P_1$ and $P_2$.
+U: Turn powers into focal lengths.
+U: Use the lensmaker's formula for the radii.
+W: Powers :: $P=1/0.200=5\U{D}$ and $V_1-V_2=27.8$. $$P_1=5\cdot\frac{64.2}{27.8}=11.55\U{D},\qquad P_2=-5\cdot\frac{36.4}{27.8}=-6.55\U{D}$$ They add up to $5.00\U{D}$, as they should.
+W: Focal lengths :: $f_1=1/11.55=86.6\U{mm}$ and $f_2=-152.8\U{mm}$.
+W: Crown radii :: The crown is symmetric: $R=2(0.5168)/11.55=0.0895\U{m}$. So $R_1=+89.5\U{mm}$ and $R_2=-89.5\U{mm}$.
+W: Last face of the flint :: Cemented means the first flint face is also $-89.5\U{mm}$. $$\frac1{R_3}=-11.17+10.56=-0.612\U{m^{-1}}\ \Rightarrow\ R_3\approx-1.63\U{m}$$ Almost flat.
+H: Lens | Focal length
+T: Crown (converging) | $+86.6\U{mm}$
+T: Flint (diverging) | $-152.8\U{mm}$
+T: Both together | $200\U{mm}$
+R: The crown is made too strong on purpose. The flint takes back some power and all of the colour error.
+C: The shared face is one surface, so it has one radius with one sign for both glasses.
+
+=== optics-x01
+I: The stamp is closer than the focus, so the rays never meet behind the lens. Your eye traces them back and sees a big stamp.
+F: \frac1{s'}=\frac1f-\frac1s,\qquad m=-\frac{s'}s
+P: $f$ | $60\U{mm}$
+P: $s$ | $40\U{mm}$, inside the focal length
+P: $s'$ | image distance with its sign
+U: Put $s$ and $f$ in and keep the sign.
+U: Read the sign of $s'$, then find $m$.
+W: Image distance :: $1/s'=1/60-1/40=(2-3)/120=-1/120$, so $s'=-120\U{mm}$.
+W: Read the sign :: Negative means the image is on the same side as the stamp. You see it through the lens, but no screen can catch it.
+W: Magnification :: $m=-(-120)/40=+3.0$. Plus means upright.
+T: $s'$ | $-120\U{mm}$
+T: Image | virtual, upright
+T: $m$ | $+3.0$
+R: Closer than $f$ gives a magnifying glass.
+C: The minus sign is not a mistake. It is the answer to “which side?”.
+
+=== optics-x02
+I: A relay race with two lenses. The image of the first is what the second one looks at.
+F: \frac1{s'}=\frac1f-\frac1s,\qquad s_2=d-s_1',\qquad m=m_1m_2
+P: $s_1'$ | first image, measured from lens 1
+P: $s_2$ | the same image, measured from lens 2
+P: $m_1,\ m_2$ | magnification of each lens
+U: Solve lens 1.
+U: Change the reference point from lens 1 to lens 2.
+U: Solve lens 2 and multiply.
+W: Lens 1 :: $1/s_1'=1/50-1/75=1/150$, so $s_1'=150\U{mm}$ and $m_1=-150/75=-2.0$.
+W: Move to lens 2 :: $s_2=200-150=50\U{mm}$. It is in front of lens 2, so it is a real object.
+W: Lens 2 :: $1/s_2'=1/100-1/50=-1/100$, so $s_2'=-100\U{mm}$ and $m_2=+2.0$.
+W: Total :: $m=(-2.0)(+2.0)=-4.0$: inverted and four times larger.
+H: Lens | Result
+T: 1 | image at $150\U{mm}$, $m_1=-2.0$
+T: 2 | image at $-100\U{mm}$, $m_2=+2.0$
+T: Both | $m=-4.0$, virtual
+R: This is a simple microscope: a projector followed by a magnifying glass.
+C: Multiply magnifications. Adding them would give $0$, which makes no sense.
+
+=== optics-x06
+I: Think of many small lenses side by side. Each one makes the whole picture. Covering some only makes it darker.
+F: m=-\frac{s'}s,\qquad \text{brightness}\propto\text{open area}
+P: $s,\ s'$ | distances. The card does not change them
+P: open area | the part of the lens that still lets light through
+U: Ask what changed: a distance or an area?
+U: Distances decide size and place. Area decides brightness.
+W: Follow one lamp point :: It sends light to every part of the lens. All these rays meet at the same image point.
+W: Cover the top half :: The rays through the bottom half still arrive at that point. So every image point is still there, with about half the light.
+H: Property | After covering half
+T: Shape and size | same
+T: Position | same
+T: Brightness | about half
+R: Every small piece of a lens makes the whole image.
+C: The top half of the lens does not make the top half of the image.
+
+=== optics-m03
+I: A thick lens has no single “middle”. It has two inner planes, and we must measure from those.
+F: \frac1s+\frac1{s'}=\frac1f\quad\text{(measured from P}_1\text{ and P}_2)
+P: $\mathrm P_1$ | plane from which you measure $s$
+P: $\mathrm P_2$ | plane from which you measure $s'$ and $f$
+P: $f$ | focal length of the thick lens
+U: Move every distance from the glass faces to the principal planes.
+U: Use the usual lens formula.
+U: Move the answer back to the glass face.
+W: Focal length :: Sunlight focuses one $f$ behind $\mathrm P_2$. $\mathrm P_2$ is $0.4\U{cm}$ inside, so $f=29.6+0.4=30\U{cm}$.
+W: Object distance :: $\mathrm P_1$ is $0.2\U{cm}$ inside, so $s=49.8+0.2=50\U{cm}$.
+W: Image :: $1/s'=1/30-1/50=1/75$, so $s'=75\U{cm}$ behind $\mathrm P_2$.
+W: Back to the glass :: $75-0.4=74.6\U{cm}$ behind the back face. The magnification is $m=-75/50=-1.5$.
+T: $f$ | $30\U{cm}$
+T: $s$ from $\mathrm P_1$ | $50\U{cm}$
+T: $s'$ from $\mathrm P_2$ | $75\U{cm}$
+T: From the back face | $74.6\U{cm}$
+R: A thick lens is a thin lens with two reference planes.
+C: Don't measure from the glass faces inside the formula. Convert before and after.
+
+=== optics-06
+I: Two lenses turn a thin beam into a wide one. Matrices do the ray tracing for us.
+F: M=M_{lens\,2}\;M_{space}\;M_{lens\,1}
+P: $M_{lens}$ | matrix with $C=-1/f$
+P: $M_{space}$ | matrix with $B=d$
+P: $d$ | here $f_1+f_2=120\U{mm}$
+U: Put lens 1 on the right.
+U: Multiply space times lens 1 first.
+U: Multiply by lens 2 and read the four numbers.
+W: Space times lens 1 :: $$\begin{pmatrix}1-d/f_1&d\\-1/f_1&1\end{pmatrix}$$ With $d=f_1+f_2$ the top-left entry is $-f_2/f_1=-5$.
+W: Times lens 2 :: Bottom-left becomes $1/f_1-1/f_1=0$. Bottom-right becomes $1-d/f_2=-f_1/f_2=-0.2$. $$M=\begin{pmatrix}-5&120\U{mm}\\0&-0.2\end{pmatrix}$$
+W: Read it :: $C=0$, so parallel light stays parallel. The height is multiplied by $-5$: $2\U{mm}$ becomes $10\U{mm}$. The angle is multiplied by $0.2$, so the divergence is five times smaller.
+W: Check :: $\det M=(-5)(-0.2)-0=1$. Good.
+T: Beam diameter | $2\to10\U{mm}$
+T: Divergence | one fifth
+T: $C$ | $0$: still collimated
+R: Wider beam, smaller divergence. Their product stays the same.
+C: Lens 1 goes on the right, even though the light meets it first.
+
+=== optics-x03
+I: Light bounces between a flat and a curved mirror. We ask when it stays inside, and how thin the beam is.
+F: -1\le\frac{A+D}2\le1,\qquad z_R=\frac{\pi w_0^2}\lambda
+P: $A,\ D$ | corner entries of the round-trip matrix
+P: $z_R$ | Rayleigh range of the beam in the cavity
+P: $w_0$ | beam waist, here at the flat mirror
+U: Build the matrix of one full round trip.
+U: Use the condition to get the allowed lengths.
+U: Ask that the beam repeats itself to get $z_R$, then $w_0$.
+W: Round trip :: Start at the flat mirror: go $L$, reflect, come back $L$. $$M=\begin{pmatrix}1-2L/R&2L(1-L/R)\\-2/R&1-2L/R\end{pmatrix}$$
+W: Stability :: $-1\le1-2L/R\le1$ gives $0\le L\le R=1.00\U{m}$.
+W: Beam that repeats :: At a flat mirror the wavefront is flat, so $q=iz_R$. Repeating needs $q=(Aq+B)/(Cq+D)$, and with $A=D$ this gives $Cq^2=B$: $$z_R^2=-\frac BC=L(R-L)$$
+W: Numbers :: $z_R=\sqrt{0.60\times0.40}=0.490\U{m}$. $$w_0=\sqrt{\frac{\lambda z_R}\pi}=\sqrt{\frac{1.064\times10^{-6}\times0.490}\pi}=4.07\times10^{-4}\U{m}$$
+T: Stable for | $0<L<1.00\U{m}$
+T: $z_R$ | $0.490\U{m}$
+T: $w_0$ | $0.41\U{mm}$
+R: The waist always sits on a flat mirror, because the wavefront there must be flat.
+C: Use the full round trip, not one pass. The ray has to come back to where it started.
+
+=== optics-07
+I: A thin sheet over one slit delays that beam. The whole stripe pattern slides over to make up for it.
+F: \Delta y=\frac{\lambda L}d,\qquad \text{fringes moved}=\frac{(n-1)t}\lambda
+P: $d$ | slit separation
+P: $L$ | distance to the screen
+P: $(n-1)t$ | extra optical path of the film
+U: Find the fringe spacing.
+U: Find the extra path and divide by $\lambda$.
+U: Multiply the two.
+W: Spacing :: $$\Delta y=\frac{600\times10^{-9}\times1.50}{0.30\times10^{-3}}=3.0\U{mm}$$
+W: Extra path :: $(1.50-1)\times2.4=1.2\U{\mu m}$, which is $1.2/0.600=2$ wavelengths.
+W: Shift :: Two fringes, so $2\times3.0=6.0\U{mm}$.
+W: Which way? :: The covered beam is late. The other beam must walk a longer way to match it, so the centre moves towards the covered slit.
+T: Fringe spacing | $3.0\U{mm}$
+T: Extra path | $2\lambda$
+T: Shift | $6.0\U{mm}$ towards the covered slit
+R: The film moves the pattern. It does not change the spacing.
+C: Use $(n-1)t$, not $nt$. The film takes the place of air that was already there.
+
+=== optics-08
+I: We add a thin layer so that two reflections cancel each other, like noise-cancelling headphones for light.
+F: t=\frac\lambda{4n_1},\qquad R=\left(\frac{n_0n_s-n_1^2}{n_0n_s+n_1^2}\right)^2
+P: $n_0,\ n_1,\ n_s$ | index of air, coating and glass
+P: $t$ | coating thickness
+P: $R$ | fraction of the light still reflected
+U: Count the flips.
+U: Ask for cancelling: the path $2n_1t$ must be half a wavelength.
+U: Use the second formula for what is left.
+W: Flips :: Air to coating goes up in index: flip. Coating to glass goes up: flip. Two flips cancel, so only the path counts.
+W: Thickness :: $2n_1t=\lambda/2$, so $t=550/(4\times1.38)=99.6\U{nm}$.
+W: What is left :: $$R=\left(\frac{1.52-1.904}{1.52+1.904}\right)^2=0.0126$$ Bare glass has $(0.52/2.52)^2=0.0426$, so the coating cuts it from $4.3\%$ to $1.3\%$.
+W: Perfect coating :: $R=0$ needs $n_1^2=n_0n_s$, so $n_1=\sqrt{1.52}=1.23$.
+T: Thickness | $99.6\U{nm}$
+T: $R$ with coating | $1.26\%$
+T: $R$ without coating | $4.3\%$
+T: Ideal index | $1.23$
+R: Quarter-wave thickness makes the two reflections opposite. The right index makes them equally strong.
+C: The quarter wave is measured inside the coating, so divide $\lambda$ by $n_1$.
+
+=== optics-09
+I: The air gap between a curved lens and a flat plate gets thicker outwards. Each extra half wavelength of gap gives one more dark ring.
+F: r_m^2=\frac{m\lambda R}n
+P: $r_m$ | radius of dark ring number $m$
+P: $R$ | radius of curvature of the lens
+P: $n$ | index of what fills the gap
+U: Halve the diameter first.
+U: Solve for $R$.
+U: For water, use that $r$ goes as $1/\sqrt n$.
+W: Where it comes from :: The gap at distance $r$ is $t=r^2/2R$. Only the reflection at the lower plate flips, so dark rings need $2nt=m\lambda$. Put $t$ in and you get the formula.
+W: Radius of curvature :: $$R=\frac{(3.0\times10^{-3})^2}{10\times589\times10^{-9}}=1.53\U{m}$$
+W: With water :: Diameter $=6.0/\sqrt{1.33}=5.20\U{mm}$. The rings shrink because the wavelength in water is shorter.
+T: $R$ | $1.53\U{m}$
+T: Diameter in air | $6.0\U{mm}$
+T: Diameter in water | $5.20\U{mm}$
+R: The centre is dark in reflection: no path, but one flip.
+C: Use the radius $3.0\U{mm}$, not the diameter. The wrong one makes $R$ four times too big.
+
+=== optics-x04
+I: We count fringes while a mirror moves. It is like measuring a road by counting equal steps.
+F: 2\,\Delta x=N\lambda
+P: $\Delta x$ | distance the mirror moves
+P: $N$ | fringes counted
+P: $\lambda$ | wavelength
+U: Double the mirror distance, because light goes there and back.
+U: Divide by the number of fringes.
+W: Path change :: $2\times0.158=0.316\U{mm}$.
+W: Divide by 500 :: $$\lambda=\frac{0.316\times10^{-3}}{500}=6.32\times10^{-7}\U{m}$$
+T: Path change | $0.316\U{mm}$
+T: Fringes | 500
+T: $\lambda$ | $632\U{nm}$, red
+R: One fringe means one wavelength of path, and that is half a wavelength of mirror motion.
+C: Don't forget the 2. Without it you get $316\U{nm}$, which is not even visible.
+
+=== optics-x08
+I: The film is so thin that the path hardly matters. Only the flips decide.
+F: \delta=\frac{2\pi}\lambda\,2nt+\pi
+P: $2nt$ | path in the film, almost zero at the top
+P: $\pi$ | flip at the front surface (air to water)
+P: $\delta$ | total phase difference
+U: Find the path part.
+U: Add the flips.
+U: $\delta=\pi$ means dark.
+W: Path :: The film is far thinner than the wavelength, so $2nt\approx0$.
+W: Flips :: Air to water flips. Water to air does not. One flip gives $\pi$.
+W: Total :: $\delta=\pi$: the two reflections are opposite and cancel.
+H: Part | Phase
+T: Path | almost $0$
+T: Front reflection | $\pi$
+T: Back reflection | $0$
+R: Zero path with one flip means dark.
+C: “No path difference” does not always mean bright. Check the flips.
+
+=== optics-m05
+I: The lamp and its mirror image act like two sources. The mirror image is upside down, so “in step” and “out of step” swap.
+F: \delta=\frac{2\pi}\lambda\,2L+\pi
+P: $2L$ | extra way to the mirror and back
+P: $\pi$ | flip at the metal
+P: $\lambda=c/\nu$ | wavelength
+U: Bright when $\delta=2\pi m$.
+U: Dark when $\delta=(2m+1)\pi$.
+U: Glass adds the path $(n-1)t$ on each pass.
+W: Why the metal flips :: The field along a perfect conductor must be zero. The reflected field has to cancel the incoming one, so it is turned around.
+W: Maximum :: $4\pi L/\lambda+\pi=2\pi m$ gives $L=(2m-1)\lambda/4=(2m-1)c/4\nu$ with $m=1,2,\dots$
+W: Minimum :: $4L/\lambda=2m$ gives $L=m\lambda/2=mc/2\nu$ with $m=0,1,2,\dots$
+W: Glass plate :: The light goes through it twice, so the extra path is $2(n-1)t$. Bright turns dark for half a wavelength: $$2(n-1)t=\frac\lambda2\ \Rightarrow\ t=\frac c{4\nu(n-1)}$$
+H: Case | Condition
+T: Bright | $L=\lambda/4,\ 3\lambda/4,\dots$
+T: Dark | $L=0,\ \lambda/2,\ \lambda,\dots$
+T: Glass to swap them | $t=\lambda/4(n-1)$
+R: Right at the mirror ($L=0$) it is dark. Use this to check your formula.
+C: Without the flip you would swap all the bright and dark places.
+
+=== optics-m06
+I: A thin oil film shows colours because light from its top and bottom mix. We count how many times it turned dark to learn how much thinner it got.
+F: \text{bright: }2nt=\left(m+\tfrac12\right)\lambda,\qquad \text{dark: }2nt=m\lambda
+P: $n$ | oil, $1.45$
+P: $t$ | thickness of the film
+P: $m$ | order, $0,1,2,\dots$
+U: Count flips: air to oil yes, oil to water ($1.33$) no. One flip, so use the rules above.
+U: From one maximum to the next, $2nt$ changes by one $\lambda$.
+U: Tilting makes the path $2nt\cos\theta_t$.
+W: Thickness change :: Ten minima lie between the first and last maximum, so $2n\,\Delta t=10\lambda$: $$\Delta t=\frac{10\times650}{2\times1.45}=2241\U{nm}$$
+W: When colours mix :: Red of order $m$ needs more thickness than blue of order $m+1$ when $(m+\frac12)650>(m+\frac32)480$. This gives $170m>395$, so $m>2.3$. The first whole number is $m=3$.
+W: Tilted surface :: $\cos\theta_t$ gets smaller, so the path gets shorter. A shorter path fits a shorter wavelength: green moves towards blue.
+T: $\Delta t$ | $2241\U{nm}\approx2.2\U{\mu m}$
+T: Overlap starts at | $m=3$
+T: Tilt moves the colour | towards blue
+R: Thin films show clear colours. Thick films mix the orders and look white.
+C: The path in the film is $2nt$. Don't forget the index of the oil.
+
+=== optics-10
+I: Two very good mirrors make a sharp colour filter. We go from its size and its mirrors to how sharp it is.
+F: \Delta\nu_{FSR}=\frac c{2L},\quad \mathcal F=\frac{\pi\sqrt R}{1-R},\quad \delta\nu=\frac{\Delta\nu_{FSR}}{\mathcal F},\quad \tau=\frac1{2\pi\,\delta\nu}
+P: $\Delta\nu_{FSR}$ | distance between peaks
+P: $\mathcal F$ | finesse
+P: $\delta\nu$ | width of one peak
+P: $\tau$ | photon lifetime
+U: Go in this order: FSR, finesse, width.
+U: Everything else follows from the width.
+W: FSR :: $3\times10^8/(2\times5\times10^{-3})=30\U{GHz}$.
+W: Finesse :: $\pi\sqrt{0.98}/0.02=155.5$.
+W: Width in Hz :: $30\U{GHz}/155.5=193\U{MHz}$.
+W: Width in nm :: $$|\delta\lambda|=\frac{\lambda^2}c\,\delta\nu=\frac{(600\times10^{-9})^2}{3\times10^8}\times1.93\times10^8=2.3\times10^{-13}\U{m}$$ That is $0.23\U{pm}$ or $2.3\times10^{-4}\U{nm}$.
+W: Resolving power and lifetime :: $\nu=c/\lambda=5.0\times10^{14}\U{Hz}$, so $\nu/\delta\nu=2.6\times10^6$. The lifetime is $\tau=1/(2\pi\times1.93\times10^8)=0.82\U{ns}$.
+T: FSR | $30\U{GHz}$
+T: Finesse | $155$
+T: Width | $193\U{MHz}=0.23\U{pm}$
+T: Resolving power | $2.6\times10^6$
+T: Lifetime | $0.82\U{ns}$
+R: Length decides the spacing. Mirrors decide the sharpness.
+C: Light travels $2L$ per round trip. Using $L$ gives twice the right FSR.
+
+=== optics-11
+I: A grating spreads two nearly equal yellow colours apart. We ask: how far, and is it enough to tell them apart?
+F: d\sin\theta=m\lambda,\qquad d\cos\theta\,\Delta\theta=m\,\Delta\lambda,\qquad \frac\lambda{\Delta\lambda}=mN
+P: $d$ | line distance
+P: $\Delta\theta$ | angle between the two lines
+P: $N$ | number of lines, $600\times20$
+U: Find $d$, then $\theta$.
+U: The second formula is the first one differentiated.
+U: Compare needed and available resolving power.
+W: Line distance :: $d=1\U{mm}/600=1.667\U{\mu m}$.
+W: Angle :: $\sin\theta=0.5890/1.667=0.3534$, so $\theta=20.7^\circ$ and $\cos\theta=0.9355$.
+W: Angle between the lines :: $$\Delta\theta=\frac{0.6\times10^{-9}}{1.667\times10^{-6}\times0.9355}=3.85\times10^{-4}\U{rad}$$
+W: Highest order :: $d/\lambda=2.83$. Round down: $m=2$.
+W: Resolved? :: Needed: $589.3/0.6=982$. Available: $1\times12\,000=12\,000$. More than enough.
+T: First-order angle | $20.7^\circ$
+T: Separation | $3.85\times10^{-4}\U{rad}$
+T: Highest order | 2
+T: Resolving power | $12\,000$ (needed 982)
+R: Use the total number of lit lines for resolution, and the line distance for angles.
+C: $2.83$ does not become 3. Order 3 would need $\sin\theta$ above 1.
+
+=== optics-12
+I: Even a perfect telescope blurs a little. We work out how big this blur is on the Moon.
+F: \theta_{min}=\frac{1.22\,\lambda}D,\qquad x=\theta_{min}\,L
+P: $D$ | aperture, $0.10\U{m}$
+P: $L$ | distance to the Moon
+P: $x$ | smallest distance you can separate there
+U: Find the angle in radians.
+U: Multiply by the distance.
+W: Angle :: $1.22\times550\times10^{-9}/0.10=6.71\times10^{-6}\U{rad}$.
+W: In arcseconds :: Multiply by $180/\pi$ and by $3600$: $1.38''$.
+W: On the Moon :: $x=6.71\times10^{-6}\times3.84\times10^8=2.58\times10^3\U{m}$.
+T: $\theta_{min}$ | $6.71\U{\mu rad}=1.38''$
+T: Size on the Moon | about $2.6\U{km}$
+R: Angle times distance gives size, but only when the angle is in radians.
+C: Put in the diameter, not the radius.
+
+=== optics-x07
+I: Squeeze a garden hose and the water sprays wider. A narrow slit does this to light.
+F: \text{half width}=\frac{\lambda L}a
+P: $a$ | slit width
+P: $L$ | distance to the screen
+P: half width | from the centre to the first dark line
+U: See where $a$ stands: below the line, so smaller $a$ gives a larger width.
+U: For brightness, ask how much light comes in and how far it spreads.
+W: Width :: $a\to a/2$ makes $\lambda L/a$ twice as large.
+W: Brightness :: Only half the light enters, and it spreads over twice the width. So the band is dimmer.
+H: Quantity | Slit halved
+T: Width of the band | doubled
+T: Light through the slit | halved
+T: Peak brightness | one quarter
+R: Narrow slit, wide pattern.
+C: Don't think of a shadow. With a very narrow slit, light behaves like a wave.
+
+=== optics-m04
+I: One lens makes a picture. We find its focus, its size and the smallest detail it can show.
+F: \frac1f=\frac1s+\frac1{s'},\qquad D=2s\,\mathrm{NA},\qquad \Delta x=\frac{0.61\,\lambda}{\mathrm{NA}}
+P: $s,\ s'$ | $12\U{cm}$ and $8\U{cm}$
+P: $D$ | diameter of the lens
+P: $\mathrm{NA}$ | $\sin\alpha$ of the cone from the object, about $(D/2)/s$
+P: $\Delta x$ | smallest distance that can be separated at the object
+U: Distances give $f$ and $m$.
+U: NA and $s$ give the diameter.
+U: NA and $\lambda$ give the resolution.
+W: Focal length :: $1/f=1/12+1/8=5/24$, so $f=4.8\U{cm}$.
+W: Magnification :: $m=-8/12=-2/3$: upside down and smaller.
+W: Lens diameter :: $D=2\times12\times0.1=2.4\U{cm}$.
+W: Resolution :: $\Delta x=0.61\times1\U{\mu m}/0.1=6.1\U{\mu m}$. The MIT solution gives $1.22\lambda/\mathrm{NA}=12.2\U{\mu m}$. That is the full width of the spot, twice as large. Say which definition you use.
+W: Magnification of size 1 :: This needs $s=s'$, so $2/s=1/f$ and $s=s'=2f=9.6\U{cm}$.
+T: $f$ | $4.8\U{cm}$
+T: $m$ | $-2/3$
+T: $D$ | $2.4\U{cm}$
+T: $\Delta x$ | $6.1\U{\mu m}$
+T: $s=s'$ for $|m|=1$ | $9.6\U{cm}$
+R: Same size means both distances are $2f$. It is also the shortest object-to-image distance, $4f$.
+C: The Rayleigh limit is the radius of the spot, $0.61\lambda/\mathrm{NA}$, not the diameter.
+
+=== optics-13
+I: Light goes through a row of “fences” turned by different angles. We follow what is left after each one.
+F: I=I_0\cos^2\theta
+P: $I_0$ | intensity before the polariser
+P: $\theta$ | angle between the light and the next polariser
+P: first polariser | gives $\frac12$ of unpolarised light
+U: Go through the polarisers one by one.
+U: After each one, the light points along its axis.
+W: Three polarisers :: First: $I_0/2$. Second: $\times\cos^245^\circ=\frac12$ gives $I_0/4$. Third: again $45^\circ$, so $I_0/8$.
+W: Without the middle one :: The angle is now $90^\circ$ and $\cos^290^\circ=0$. Nothing gets through. The middle polariser turned the light on its way.
+W: Quarter-wave plate :: At $45^\circ$ the $x$ and $y$ parts are equal. The plate multiplies $y$ by $i$, which is a delay of $90^\circ$. $$\frac1{\sqrt2}\binom11\to\frac1{\sqrt2}\binom1i$$ Equal parts, $90^\circ$ out of step: circular light.
+H: After | Intensity
+T: Polariser 1 | $I_0/2$
+T: Polariser 2 | $I_0/4$
+T: Polariser 3 | $I_0/8$
+T: Without polariser 2 | $0$
+R: An extra filter in the middle can give you more light.
+C: Don't skip the first $\frac12$. Unpolarised light always loses half at the first polariser.
+
+=== optics-14
+I: At one special angle one kind of light is not reflected at all. We find it and see how much of the other kind comes back.
+F: \tan\theta_B=\frac{n_2}{n_1},\qquad R_s=\frac{\sin^2(\theta_i-\theta_t)}{\sin^2(\theta_i+\theta_t)}
+P: $\theta_i,\ \theta_t$ | angle in air and in glass
+P: $R_s$ | reflected part of the $s$ light
+P: $R_p$ | reflected part of the $p$ light, zero here
+U: Find $\theta_B$, then $\theta_t=90^\circ-\theta_B$.
+U: Find $R_s$.
+U: Take the average of $R_s$ and $R_p$.
+W: Brewster's angle :: $\tan^{-1}1.50=56.3^\circ$.
+W: Refraction angle :: $90^\circ-56.3^\circ=33.7^\circ$. Check with Snell: $1.5\sin33.7^\circ=0.832=\sin56.3^\circ$.
+W: s light :: $\theta_i-\theta_t=22.6^\circ$ and $\theta_i+\theta_t=90^\circ$, so $R_s=\sin^222.6^\circ=0.148$.
+W: Unpolarised light :: Half is $s$ and half is $p$: $R=(0.148+0)/2=0.074$.
+T: $\theta_B$ | $56.3^\circ$
+T: $\theta_t$ | $33.7^\circ$
+T: $R_s$ and $R_p$ | $0.148$ and $0$
+T: Total reflected | $7.4\%$
+R: Everything that is reflected at $\theta_B$ is $s$-polarised. This is a cheap polariser.
+C: Don't answer $14.8\%$. That is only the $s$ half.
+
+=== optics-m07
+I: A crystal has two speeds for light, like a fast lane and a slow lane. The thickness decides how far apart the two parts end up.
+F: v=\frac cn,\qquad \lambda=\frac{\lambda_0}n,\qquad |n_o-n_e|\,t=\frac{\lambda_0}4\ \text{(quarter-wave)}
+P: $n_o,\ n_e$ | index for the two polarisations
+P: $\lambda_0$ | vacuum wavelength
+P: $t$ | thickness of the plate
+U: Divide by each index for speeds and wavelengths.
+U: For a quarter-wave plate use the third formula.
+U: For an unknown plate find $\Delta n\,t/\lambda$ and look at the part after the decimal point.
+W: Speeds and wavelengths :: $o$: $2.998\times10^8/1.656=1.81\times10^8\U{m/s}$ and $640/1.656=386\U{nm}$. $e$: $2.02\times10^8\U{m/s}$ and $431\U{nm}$. The $e$ wave is the fast one.
+W: Quarter-wave thickness :: $$t=\frac{640}{4\times0.171}=936\U{nm}=0.936\U{\mu m}$$ Real plates are thicker: you add whole waves, because they change nothing at this wavelength.
+W: The other plate :: $0.2\times105/0.5=42$ waves. A whole number, so both parts come out in step. It is a full-wave plate.
+H: Polarisation | Speed and wavelength
+T: $o$ | $1.81\times10^8\U{m/s}$, $386\U{nm}$
+T: $e$ | $2.02\times10^8\U{m/s}$, $431\U{nm}$
+T: Quarter-wave thickness | $0.936\U{\mu m}$
+T: Plate in (c) | 42 waves: full-wave
+R: Only the fraction of a wave matters: $.25$ is quarter-wave, $.5$ is half-wave, $.0$ is full-wave.
+C: Use the vacuum wavelength in the plate formula. The index difference already takes care of the crystal.
+
+=== optics-m08
+I: First we cut the light twice with polarisers. Then we swap one for a plate that only delays one half of it.
+F: I=I_0\cos^2(\text{angle between light and axis})
+P: $\theta_A,\ \theta_B$ | polariser angles from $y$
+P: $\theta_C$ | angle of the fast axis of the plate from $y$
+P: $-i$ | the factor for a delay of a quarter wave
+U: Polariser: keep only the part along the axis.
+U: Plate: split into two parts and delay one. Nothing is lost.
+U: Last polariser: project both parts on $y$ and add the fields.
+W: After A :: The field along the axis is $E_0\cos\theta_A$. Square it: $I_0\cos^2\theta_A$.
+W: After A and B :: The light now points along $\theta_A$. The angle to B is $\theta_B-\theta_A$: $$I=I_0\cos^2\theta_A\cos^2(\theta_B-\theta_A)$$
+W: After plate C :: The parts are $E_0\cos\theta_C$ and $E_0\sin\theta_C$. A delay does not change their size, so $I=I_0(\cos^2\theta_C+\sin^2\theta_C)=I_0$.
+W: After C and B along $y$ :: Each part is projected once more: $E_y=E_0(\cos^2\theta_C-i\sin^2\theta_C)$. The square of the size is $$I=I_0(\cos^4\theta_C+\sin^4\theta_C)=I_0\left(1-\tfrac12\sin^22\theta_C\right)$$
+H: $\theta_C$ | Final intensity in (d)
+T: $0^\circ$ | $I_0$: nothing changes
+T: $45^\circ$ | $I_0/2$: circular light, half gets through
+T: $90^\circ$ | $I_0$
+R: A polariser changes the intensity. A wave plate changes only the phase.
+C: For the second polariser, measure the angle from the first polariser, not from $y$.
+
+=== optics-15
+I: A laser beam looks parallel but slowly opens. We find how slowly, how big it gets, and how small a lens can make it.
+F: z_R=\frac{\pi w_0^2}\lambda,\quad \theta=\frac\lambda{\pi w_0},\quad w(z)=w_0\sqrt{1+(z/z_R)^2},\quad w_0'=\frac{\lambda f}{\pi w_0}
+P: $w_0$ | waist radius, $0.50\U{mm}$
+P: $z_R$ | Rayleigh range
+P: $\theta$ | half angle of the spread
+P: $w_0'$ | spot after the lens
+U: Work in metres.
+U: Find $z_R$ and $\theta$ first.
+U: Use them for the other two.
+W: Rayleigh range :: $\pi(0.50\times10^{-3})^2/(633\times10^{-9})=1.24\U{m}$.
+W: Divergence :: $633\times10^{-9}/(\pi\times0.50\times10^{-3})=4.03\times10^{-4}\U{rad}=0.40\U{mrad}$.
+W: Radius at 10 m :: $0.50\sqrt{1+(10/1.24)^2}=0.50\times8.12=4.06\U{mm}$.
+W: Spot after the lens :: The spot is $f\theta=50\U{mm}\times4.03\times10^{-4}=0.0201\U{mm}$, about $20\U{\mu m}$.
+T: $z_R$ | $1.24\U{m}$
+T: $\theta$ (half angle) | $0.40\U{mrad}$
+T: $w$ at $10\U{m}$ | $4.06\U{mm}$
+T: Spot radius | about $20\U{\mu m}$
+R: Far away the beam is simply $\theta z$: $0.40\U{mrad}\times10\U{m}\approx4\U{mm}$. Use this as a quick check.
+C: $w_0$ is a radius. If a question gives the beam diameter, halve it first.

@@ -1,0 +1,538 @@
+=== quantum-01
+I: One photon hits one electron. The electron pays an exit fee to leave the metal and keeps the rest as speed.
+F: K_{max}=h\nu-W,\qquad E(\mathrm{eV})=\frac{1240}{\lambda(\mathrm{nm})}
+P: $h\nu$ | energy of the photon
+P: $W$ | exit fee (work function), $2.30\U{eV}$
+P: $K_{max}$ | what the fastest electron keeps
+U: Photon energy with the shortcut.
+U: Take away the fee.
+U: Change to joule before you find the speed.
+W: Photon :: $1240/250=4.96\U{eV}$.
+W: What is left :: $4.96-2.30=2.66\U{eV}$.
+W: Stopping voltage :: A reverse voltage must take exactly this energy away: $2.66\U{V}$.
+W: Speed :: $$v=\sqrt{\frac{2\times2.66\times1.602\times10^{-19}}{9.109\times10^{-31}}}=9.67\times10^5\U{m/s}$$
+W: Longest wavelength that works :: The photon must at least pay the fee: $1240/2.30=539\U{nm}$.
+T: $K_{max}$ | $2.66\U{eV}$
+T: Stopping voltage | $2.66\U{V}$
+T: Speed | $9.67\times10^5\U{m/s}$
+T: Longest wavelength | $539\U{nm}$
+R: Energy in eV and stopping voltage in V are the same number.
+C: Change eV to joule before using $\frac12mv^2$.
+
+=== quantum-02
+I: A fast electron is also a wave, and a very short one. Short waves can show small things.
+F: \lambda=\frac h{\sqrt{2meV}}
+P: $eV$ | energy the electron gets from the voltage
+P: $\sqrt{2meV}$ | its momentum
+P: $h$ | Planck's constant
+U: Voltage gives energy, energy gives momentum.
+U: Divide $h$ by the momentum.
+W: Momentum :: $p^2/2m=eV$, so $p=\sqrt{2meV}$.
+W: Wavelength :: $$\lambda=\frac{6.626\times10^{-34}}{\sqrt{2\times9.109\times10^{-31}\times1.602\times10^{-17}}}=1.23\times10^{-10}\U{m}$$
+W: Compare :: Green light has $500\U{nm}$. The electron wave is about 4000 times shorter.
+T: Electron at $100\U{V}$ | $0.123\U{nm}$
+T: Green light | $500\U{nm}$
+T: An atom | about $0.1$–$0.3\U{nm}$
+R: You can't see details much smaller than your wavelength.
+C: Don't use $1240/\lambda$ here. That is only for photons.
+
+=== quantum-03
+I: A hot body glows. The hotter it is, the bluer and the stronger it glows.
+F: \lambda_{max}=\frac{2.898\times10^{-3}\U{m\,K}}T,\qquad \text{power per area}=\sigma T^4
+P: $T$ | temperature in kelvin
+P: $\lambda_{max}$ | brightest wavelength
+P: $\sigma$ | constant, $5.67\times10^{-8}$
+U: Divide for the colour.
+U: Take the fourth power for the strength.
+W: Colour :: $2.898\times10^{-3}/5778=5.02\times10^{-7}\U{m}$.
+W: Power :: $5.67\times10^{-8}\times5778^4=6.32\times10^7\U{W/m^2}$.
+T: Brightest wavelength | $502\U{nm}$, blue-green
+T: Power | $6.32\times10^7\U{W/m^2}$
+R: Each square metre of the Sun gives as much power as a small power station.
+C: Use kelvin, never °C.
+
+=== quantum-x01
+I: Light comes in tiny packets. We divide the energy per second by the energy of one packet.
+F: \text{photons per second}=\frac P{hc/\lambda}
+P: $P$ | power, energy per second
+P: $hc/\lambda$ | energy of one photon in joule
+U: Find the energy of one photon.
+U: Divide.
+W: One photon :: $$\frac{6.626\times10^{-34}\times2.998\times10^8}{633\times10^{-9}}=3.14\times10^{-19}\U{J}$$
+W: Divide :: $10^{-3}/(3.14\times10^{-19})=3.19\times10^{15}$ per second.
+T: One photon | $3.14\times10^{-19}\U{J}$
+T: Per second | $3.19\times10^{15}$
+R: Even a weak laser pointer sends out millions of billions of photons.
+C: Watt goes with joule. Don't divide by eV.
+
+=== quantum-x05
+I: Each photon tries alone. If one is too weak, a million of them are also too weak, because they don't work together.
+F: \text{needed: }h\nu\ge W
+P: $h\nu$ | energy of **one** photon
+P: $W$ | exit fee
+P: intensity | number of photons, not their strength
+U: Ask if one photon can pay the fee.
+U: If not, the number doesn't matter.
+W: Before :: No electrons came out, so $h\nu<W$.
+W: After doubling :: Twice as many photons, each still too weak. So still nothing.
+H: Change | Effect
+T: More light | more photons, same strength
+T: Shorter wavelength | stronger photons
+R: Colour decides **if** electrons come out. Brightness decides **how many**.
+C: An electron does not save up energy from many photons.
+
+=== quantum-m01
+I: We compare photons of light, of a microwave oven and of a laser. The weaker each photon, the more of them you need for the same power.
+F: \nu=\frac c\lambda,\qquad E=h\nu,\qquad \text{rate}=\frac PE
+P: $\nu$ | frequency
+P: $E$ | energy of one photon
+P: rate | photons per second
+U: Find the energy of one photon.
+U: Divide the power by it.
+W: Frequencies :: $400\U{nm}$: $7.5\times10^{14}\U{Hz}$. $700\U{nm}$: $4.3\times10^{14}\U{Hz}$.
+W: Energies :: Shortcut: $1240/400=3.1\U{eV}$ and $1240/700=1.77\U{eV}$.
+W: Oven :: One photon: $6.626\times10^{-34}\times2.5\times10^9=1.66\times10^{-24}\U{J}$. Rate: $750/1.66\times10^{-24}=4.5\times10^{26}$ per second.
+W: Laser :: One photon: $3.14\times10^{-19}\U{J}$. Rate: $10^{-3}/3.14\times10^{-19}=3.2\times10^{15}$ per second.
+H: Source | Photons per second
+T: Oven, $750\U{W}$ | $4.5\times10^{26}$
+T: Laser, $1\U{mW}$ | $3.2\times10^{15}$
+R: Microwaves have so many weak photons that they look like a smooth wave.
+C: Keep joule with joule in the division.
+
+=== quantum-m02
+I: Electrons go through two slits and make stripes, just like light. So electrons are waves too.
+F: \lambda=\frac h{\sqrt{2m_eeV}},\qquad w=\frac{\lambda D}d
+P: $\lambda$ | wavelength of the electron
+P: $d$ | distance between the slits
+P: $D$ | distance to the screen
+P: $w$ | distance between two stripes
+U: Voltage → momentum → wavelength.
+U: Then use the normal double-slit formula.
+W: Stripes :: As for light: $w=\lambda D/d$. With $\lambda=h/p$ this is $w=hD/pd$.
+W: Momentum :: $$p=\sqrt{2\times9.109\times10^{-31}\times1.602\times10^{-19}\times5\times10^4}=1.21\times10^{-22}\U{kg\,m/s}$$
+W: Wavelength :: $6.626\times10^{-34}/1.21\times10^{-22}=5.49\times10^{-12}\U{m}=5.49\U{pm}$.
+W: Stripe distance :: $5.49\times10^{-12}\times0.35/(2\times10^{-6})=0.96\U{\mu m}$.
+W: What about relativity? :: $50\U{keV}$ is about $10\%$ of $511\U{keV}$. The exact value is $5.36\U{pm}$, only $2\%$ less.
+T: Wavelength | $5.49\U{pm}$
+T: Stripe distance | $0.96\U{\mu m}$
+R: The stripes are so narrow that they had to be enlarged with electron lenses.
+C: $\lambda=hc/E$ is only for photons.
+
+=== quantum-m03
+I: Sunlight is a rain of photons, and every drop gives a tiny push. We add up the push on the whole Earth.
+F: E=\frac{hc}\lambda,\qquad p=\frac h\lambda,\qquad \text{pressure}=\frac Ic
+P: $p$ | momentum of one photon
+P: $I$ | power per area, $1000\U{W/m^2}$
+P: pressure | $I/c$ if absorbed, $2I/c$ if sent back
+U: Count the photons.
+U: Absorbed gives $p$, reflected gives $2p$.
+U: Multiply the pressure by the area of a **disk**.
+W: One photon :: $E=3.97\times10^{-19}\U{J}$.
+W: Number :: $1000/3.97\times10^{-19}=2.5\times10^{21}$ per second on one square metre.
+W: Push of one photon :: $p=6.626\times10^{-34}/5\times10^{-7}=1.33\times10^{-27}\U{kg\,m/s}$. If it is sent back, $2.65\times10^{-27}$, like a ball that bounces.
+W: Pressure :: $70\%$ absorbed and $30\%$ reflected: $(0.7+2\times0.3)\frac Ic=1.3\times\frac{1000}{2.998\times10^8}=4.3\times10^{-6}\U{Pa}$.
+W: Force :: The Earth blocks a disk $\pi R^2=1.28\times10^{14}\U{m^2}$. So $F=5.5\times10^8\U{N}$.
+T: Photons | $2.5\times10^{21}$ per second and $\mathrm{m^2}$
+T: Push, absorbed | $1.33\times10^{-27}\U{kg\,m/s}$
+T: Push, reflected | $2.65\times10^{-27}\U{kg\,m/s}$
+T: Force on the Earth | $5.5\times10^8\U{N}$
+R: It sounds like a lot, but the Sun's gravity is more than $10^{13}$ times stronger.
+C: The light only sees a disk $\pi R^2$, not the whole ball $4\pi R^2$.
+
+=== quantum-04
+I: An electron is locked in a tiny box. Its wave must be zero at the walls, like a guitar string. So only certain waves, and certain energies, are allowed.
+F: E_n=\frac{n^2h^2}{8mL^2},\qquad \psi_n=\sqrt{\frac2L}\sin\frac{n\pi x}L
+P: $n$ | number of half waves in the box
+P: $L$ | width, $1.0\U{nm}$
+P: $\sqrt{2/L}$ | makes the total chance 1
+U: Fit the wave to the walls.
+U: Turn the wavelength into energy.
+U: Integrate $|\psi|^2$ for a chance.
+W: Wave inside :: No forces inside, so $\psi=A\sin kx+B\cos kx$ with $k=\sqrt{2mE}/\hbar$.
+W: Walls :: Zero at $x=0$: $B=0$. Zero at $x=L$: $kL=n\pi$. So $E_n=\hbar^2k^2/2m=n^2h^2/8mL^2$.
+W: Total chance 1 :: The average of $\sin^2$ is $\frac12$, so $A^2L/2=1$ and $A=\sqrt{2/L}$.
+W: Ground energy :: $$E_1=\frac{(6.626\times10^{-34})^2}{8\times9.109\times10^{-31}\times10^{-18}}=6.02\times10^{-20}\U{J}=0.376\U{eV}$$
+W: Photon 2 → 1 :: $E_2-E_1=3E_1=1.128\U{eV}$, so $\lambda=1240/1.128=1.10\times10^3\U{nm}$.
+W: Middle third :: Use $\sin^2\theta=\frac12(1-\cos2\theta)$: $$P=\frac13+\frac{\sqrt3}{2\pi}=0.609$$
+T: $E_1$ | $0.376\U{eV}$
+T: Photon | $1.10\U{\mu m}$, infrared
+T: Middle third | $61\%$
+R: Smaller box, higher energy. This is how the size of a quantum dot sets its colour.
+C: The middle third is not $33\%$. In the lowest state the electron likes the middle.
+
+=== quantum-05
+I: The electron is in two states at once. Their waves run at different speeds, so the electron sloshes from side to side ⇄ like water in a tub.
+F: |\Psi|^2=\tfrac12\left[\psi_1^2+\psi_2^2+2\psi_1\psi_2\cos\frac{(E_2-E_1)t}\hbar\right],\qquad T=\frac h{E_2-E_1}
+P: $\psi_1,\ \psi_2$ | the two box states
+P: cosine | the part that moves
+P: $T$ | time for one slosh
+U: Give each state its own clock $e^{-iE_nt/\hbar}$.
+U: Square the sum.
+U: Average energy: chance times energy.
+W: Clocks :: $\Psi=\frac1{\sqrt2}\left(\psi_1e^{-iE_1t/\hbar}+\psi_2e^{-iE_2t/\hbar}\right)$.
+W: Square :: The two clocks differ, so the cross term swings with $\cos[(E_2-E_1)t/\hbar]$.
+W: Average energy :: $\frac12E_1+\frac12\times4E_1=2.5E_1=0.940\U{eV}$.
+W: Slosh time :: $E_2-E_1=1.128\U{eV}$. $$T=\frac{6.626\times10^{-34}}{1.128\times1.602\times10^{-19}}=3.67\times10^{-15}\U{s}$$
+T: Average energy | $0.940\U{eV}$
+T: Slosh time | $3.67\U{fs}$
+T: One measurement gives | $E_1$ or $E_2$
+R: It sloshes with exactly the frequency of the $2\to1$ photon.
+C: You never measure $2.5E_1$. That is only the average.
+
+=== quantum-06
+I: An electron meets a step that is lower than its energy. A ball would always roll over it. The electron's wave is still partly reflected.
+F: r=\frac{k_1-k_2}{k_1+k_2},\qquad R=r^2
+P: $k_1\propto\sqrt E$ | wave number before the step
+P: $k_2\propto\sqrt{E-V}$ | wave number after it
+P: $R$ | fraction that is reflected
+U: Find the ratio of the wave numbers.
+U: Use the same formula as for light.
+W: Ratio :: $k_2/k_1=\sqrt{1.0/2.0}=0.7071$.
+W: Match the waves :: No jump: $1+r=t$. No kink: $k_1(1-r)=k_2t$. This gives the formula.
+W: Reflection :: $r=\frac{1-0.7071}{1+0.7071}=0.1716$, so $R=0.0294$.
+T: $r$ | $0.1716$
+T: Reflected | $2.9\%$
+T: Goes on | $97.1\%$
+R: It is the same as light at a glass surface, with $k$ in place of $n$.
+C: Enough energy does not mean no reflection. Waves reflect at every change.
+
+=== quantum-07
+I: The wall is higher than the electron's energy. Its wave fades inside the wall, but the wall is thin, so a little comes out.
+F: T=\left[1+\frac{V^2\sinh^2\kappa a}{4E(V-E)}\right]^{-1},\qquad T\approx\frac{16E(V-E)}{V^2}e^{-2\kappa a}
+P: $\kappa=\sqrt{2m(V-E)}/\hbar$ | how fast the wave fades
+P: $a$ | thickness of the wall
+P: $T$ | chance to get through
+U: Find $\kappa a$.
+U: Put it into the exact and the short formula.
+W: Fading :: $$\kappa=\frac{\sqrt{2\times9.109\times10^{-31}\times1.602\times10^{-19}}}{1.055\times10^{-34}}=5.12\times10^9\U{m^{-1}}$$ So $\kappa a=2.56$.
+W: Exact :: $V^2=4$ and $4E(V-E)=4$, so $T=1/(1+\sinh^22.56)=1/(1+6.44^2)=0.0236$.
+W: Short formula :: $\frac{16\times1\times1}4e^{-5.12}=4e^{-5.12}=0.0238$. Almost the same.
+W: How sensitive? :: Just $0.1\U{nm}$ more wall multiplies $T$ by $0.36$.
+H: Method | $T$
+T: Exact | $0.0236$
+T: Short formula | $0.0238$
+R: A scanning tunnelling microscope uses this strong dependence to feel single atoms.
+C: $\kappa$ needs $V-E$. Here $E$ and $V-E$ happen to be equal, so you wouldn't notice the mistake.
+
+=== quantum-x02
+I: We don't use the exact wave. We guess a simple curve that is zero at both walls and see how good its energy is.
+F: \langle E\rangle=-\frac{\hbar^2}{2m}\int_0^L\psi\,\psi''\,\dd x
+P: $\psi=Ax(L-x)$ | our guess, a simple arch ⌒
+P: $\psi''$ | how curved it is
+P: $\langle E\rangle$ | average energy of the guess
+U: Make the total chance 1 to get $A$.
+U: Find the curvature.
+U: Integrate.
+W: Total chance :: $$\int_0^Lx^2(L-x)^2\,\dd x=L^5\left(\tfrac13-\tfrac12+\tfrac15\right)=\frac{L^5}{30}\ \Rightarrow\ A^2=\frac{30}{L^5}$$
+W: Curvature :: $\psi=A(Lx-x^2)$, so $\psi''=-2A$.
+W: Average energy :: $\int_0^Lx(L-x)\,\dd x=L^3/6$. So $\langle E\rangle=\frac{\hbar^2}{2m}\times2\times\frac{30}{L^5}\times\frac{L^3}6=\frac{5\hbar^2}{mL^2}$.
+W: Compare :: The exact value is $\pi^2\hbar^2/2mL^2$. The ratio is $10/\pi^2=1.013$.
+T: $A$ | $\sqrt{30/L^5}$
+T: $\langle E\rangle$ | $5\hbar^2/mL^2$
+T: Error | only $1.3\%$ too high
+R: A guess can never be below the true ground energy. That is the variational principle.
+C: Make the total chance 1 first. Otherwise the energy is meaningless.
+
+=== quantum-x06
+I: Squeeze the box and the wave must get shorter. A shorter wave means more momentum and much more energy.
+F: E_1=\frac{h^2}{8mL^2}
+P: $L$ | width of the box
+P: $E_1$ | lowest energy
+U: See that $L$ is squared and under the line.
+U: Put in $L/2$.
+W: Replace :: $(L/2)^2=L^2/4$ is under the line, so the energy is 4 times larger.
+H: Width | Ground energy
+T: $L$ | $E_1$
+T: $L/2$ | $4E_1$
+T: $2L$ | $E_1/4$
+R: Small box, high energy.
+C: Momentum goes as $1/L$, but energy goes as momentum **squared**.
+
+=== quantum-m04
+I: The particle is a mix of three states. We ask what a measurement can give and how often.
+F: P(E_n)=|c_n|^2,\qquad \langle E\rangle=\sum|c_n|^2E_n
+P: $c_n$ | number in front of $\phi_n$
+P: $E_n=n^2E_1$ | energies $1,4,9$ in units of $E_1$
+P: $P(E_n)$ | chance to measure $E_n$
+U: Square the numbers in front.
+U: Multiply chance and energy and add.
+U: After a measurement only the measured state is left.
+W: In time :: Each part gets its own clock: $$\psi(x,t)=\tfrac1{\sqrt6}\phi_1e^{-iE_1t/\hbar}+\tfrac1{\sqrt3}\phi_2e^{-4iE_1t/\hbar}+\tfrac1{\sqrt2}\phi_3e^{-9iE_1t/\hbar}$$
+W: Chances :: $\frac16$, $\frac13$ and $\frac12$. They add up to 1. The clocks don't change them.
+W: Average :: $\frac16\times1+\frac13\times4+\frac12\times9=\frac{1+8+27}6=6$, so $6E_1$.
+W: After measuring $E_3$ :: The state is now just $\phi_3$. Every later measurement gives $9E_1$ again.
+H: Energy | Chance
+T: $E_1$ | $\frac16$
+T: $4E_1$ | $\frac13$
+T: $9E_1$ | $\frac12$
+T: Average | $6E_1$
+A: (a) $\psi(x,t)$ as in the first line of the worked example. (b) $E_1$, $4E_1$, $9E_1$ with $\frac16$, $\frac13$, $\frac12$. (c) $\langle E\rangle=6E_1$. (d) $\phi_3$, and the energy stays $9E_1$.
+R: $6E_1$ is the average, but no single measurement can give it.
+C: The chance is the **square**. $\frac1{\sqrt2}$ means $50\%$, not $71\%$.
+
+=== quantum-08
+I: A tiny spring can never be completely at rest. If it stood still in one place, we would know place and speed exactly, and nature forbids that.
+F: E_n=\left(n+\tfrac12\right)\hbar\omega,\qquad \hbar\omega=hc\,\tilde\nu
+P: $\tfrac12\hbar\omega$ | zero-point energy
+P: $\hbar\omega$ | one step
+P: $\tilde\nu$ | waves per cm, $2143\U{cm^{-1}}$
+U: Write the energy with $\Delta x$ only.
+U: Find the best $\Delta x$ (slope zero).
+U: For CO multiply by $hc$.
+W: Energy with uncertainty :: Put $\Delta p=\hbar/2\Delta x$: $E=\frac{\hbar^2}{8m\Delta x^2}+\frac12m\omega^2\Delta x^2$. Small $\Delta x$ costs motion energy, large $\Delta x$ costs spring energy.
+W: Best compromise :: The slope is zero at $\Delta x^2=\hbar/2m\omega$.
+W: Put it in :: $E=\frac14\hbar\omega+\frac14\hbar\omega=\frac12\hbar\omega$.
+W: CO :: $1.240\times10^{-4}\U{eV\,cm}\times2143\U{cm^{-1}}=0.266\U{eV}$. Half of it: $0.133\U{eV}$.
+T: Lowest energy | $\frac12\hbar\omega$
+T: One step in CO | $0.266\U{eV}$
+T: Zero-point energy of CO | $0.133\U{eV}$
+R: Even at absolute zero, molecules still shake.
+C: The lowest energy is not zero.
+
+=== quantum-09
+I: The electron falls from floor 3 to floor 2 and gives the energy away as red light.
+F: \Delta E=13.606\U{eV}\left(\frac1{n_f^2}-\frac1{n_i^2}\right),\qquad \lambda=\frac{1239.8}{\Delta E}
+P: $n_i=3,\ n_f=2$ | floors before and after
+P: $\Delta E$ | energy of the photon in eV
+P: $\lambda$ | wavelength in nm
+U: Find the energy difference.
+U: Turn it into a wavelength.
+U: Compare with the energy needed to free the electron.
+W: Energy :: $13.606\times\left(\frac14-\frac19\right)=1.890\U{eV}$.
+W: Wavelength :: $1239.8/1.890=656\U{nm}$, red.
+W: Can it free an electron on floor 2? :: That needs $13.606/4=3.40\U{eV}$. We have only $1.89\U{eV}$. No.
+T: Photon | $1.890\U{eV}$
+T: Wavelength | $656\U{nm}$
+T: Needed from $n=2$ | $3.40\U{eV}$
+R: This red line gives glowing gas clouds in space their colour.
+C: From $n=2$ you need $3.40\U{eV}$, not $13.6\U{eV}$.
+
+=== quantum-10
+I: At room temperature nearly all atoms sit on the lowest floor. So a warm gas can't be a laser for visible light.
+F: \frac{N_2}{N_1}=e^{-h\nu/k_BT},\qquad \frac{\text{stimulated}}{\text{spontaneous}}=\frac1{e^{h\nu/k_BT}-1}
+P: $h\nu$ | energy step
+P: $k_BT$ | heat energy, $0.02586\U{eV}$ at $300\U{K}$
+P: $N_2/N_1$ | atoms up compared with atoms down
+U: Compare the step with the heat energy.
+U: For (b) set the second ratio to 1.
+W: Energy step :: $1239.8/633=1.959\U{eV}$.
+W: Atoms up :: $1.959/0.02586=75.7$, so $N_2/N_1=e^{-75.7}\approx1.3\times10^{-33}$. Practically none.
+W: Equal rates :: $e^{h\nu/k_BT}-1=1$, so $e^{h\nu/k_BT}=2$ and $h\nu=0.02586\times\ln2=0.01793\U{eV}$.
+W: Wavelength :: $1239.8/0.01793=6.92\times10^4\U{nm}=69\U{\mu m}$.
+T: $N_2/N_1$ | $\sim10^{-33}$
+T: Equal rates at | $69\U{\mu m}$ (far infrared)
+R: For visible light, atoms emit by chance. A laser needs a pump to change that.
+C: Equal rates need $e^{h\nu/k_BT}=2$, not $h\nu=k_BT$. The difference is $\ln2$.
+
+=== quantum-11
+I: A laser starts when it makes light as fast as it loses it. We find the loss first, and everything else follows.
+F: \gamma_{th}=\alpha-\frac{\ln(R_1R_2)}{2L},\qquad \tau=\frac1{c\,\gamma_{th}},\qquad \Delta N=\frac{\gamma_{th}}\sigma
+P: $\gamma_{th}$ | gain needed per metre
+P: $\alpha$ | inner loss per metre
+P: $\tau$ | how long a photon stays inside
+P: $\sigma$ | target size of one atom
+U: One round trip: gain = loss.
+U: Use $\gamma_{th}$ for the lifetime and the inversion.
+U: Modes are $c/2L$ apart.
+W: Round trip :: $R_1R_2e^{2(\gamma-\alpha)L}=1$. Solve for $\gamma$.
+W: Gain :: $\gamma_{th}=0.05-\frac{\ln0.98}{0.60}=0.05+0.0337=0.0837\U{m^{-1}}$.
+W: Photon lifetime :: $1/(3\times10^8\times0.0837)=39.8\U{ns}$.
+W: Modes :: Spacing $3\times10^8/0.60=500\U{MHz}$. In $1.5\U{GHz}$ about 3 fit.
+W: Inversion :: Use cm: $8.37\times10^{-4}/(2.8\times10^{-19})=3.0\times10^{15}\U{cm^{-3}}$.
+T: Threshold gain | $0.0837\U{m^{-1}}$
+T: Photon lifetime | $39.8\U{ns}$
+T: Mode spacing | $500\U{MHz}$
+T: Modes | about 3
+T: Inversion | $3.0\times10^{15}\U{cm^{-3}}$
+R: For a single mode, make the cavity shorter, so that the modes are further apart.
+C: A round trip is $2L$. And keep cm and m apart in the last step.
+
+=== quantum-x04
+I: Atoms are pumped up and fall down again, like filling a leaking bucket. The level rises and then stays.
+F: N_2(t)=R_p\tau\left(1-e^{-t/\tau}\right),\qquad \gamma=\sigma N_2
+P: $R_p$ | atoms pumped up per second and volume
+P: $\tau$ | lifetime of the upper level
+P: $\gamma$ | gain per metre
+U: Write “in minus out”.
+U: The final level is where both are equal.
+U: Multiply by $\sigma$.
+W: In minus out :: $\dfrac{\dd N_2}{\dd t}=R_p-\dfrac{N_2}\tau$.
+W: Solve :: It settles at $R_p\tau$, starting from 0: $N_2=R_p\tau(1-e^{-t/\tau})$.
+W: Final value :: $5.0\times10^{26}\times230\times10^{-6}=1.15\times10^{23}\U{m^{-3}}$.
+W: Gain :: The lower level is almost empty, so $\gamma=2.8\times10^{-23}\times1.15\times10^{23}=3.22\U{m^{-1}}$.
+T: Settles in about | a few times $230\U{\mu s}$
+T: $N_2$ | $1.15\times10^{23}\U{m^{-3}}$
+T: Gain | $3.22\U{m^{-1}}$
+R: It is the same maths as a charging capacitor.
+C: A long lifetime is good. The bucket leaks less, so more atoms collect.
+
+=== quantum-x07
+I: To win you need more atoms up than down. If the lower floor is empty from the start, a few atoms up are enough.
+F: \gamma=\sigma(N_2-N_1)>0
+P: $N_2$ | atoms on the upper laser level
+P: $N_1$ | atoms on the lower laser level
+U: Ask how full the lower level is.
+U: Count how many atoms must go up.
+W: Three levels :: The lower laser level is the ground floor, where everybody lives. You must lift more than half of all atoms.
+W: Four levels :: The lower laser level is above the ground and empties at once. $N_1\approx0$, so any few atoms up give gain.
+H: Laser | Atoms to lift
+T: Three levels (ruby) | more than half
+T: Four levels (Nd:YAG) | a few
+R: An empty lower level makes it easy.
+C: It is not about more light or more levels. It is about the **empty** lower level.
+
+=== quantum-m05
+I: Light runs around a ring. One mirror lets $1\%$ out. We need just enough excited atoms to replace this $1\%$, and a pump that replaces the atoms that fall down.
+F: \frac{\sigma N_2}A=T,\qquad R_P=\frac{N_2}{\tau_L},\qquad P=R_P\frac{hc}\lambda
+P: $\sigma N_2/A$ | gain in one round
+P: $T$ | loss in one round, $0.01$
+P: $\tau_L$ | lifetime of the upper level
+P: $R_P$ | atoms to pump per second
+U: Gain = loss gives the number of atoms.
+U: Divide by the lifetime.
+U: Multiply by the energy of a pump photon.
+W: Atoms needed :: Each atom is a target $\sigma$ on the area $A$. $$N_2=\frac{0.01\times10^{-4}}{3\times10^{-19}}=3.33\times10^{12}$$
+W: Pump rate :: They fall down after $3\U{\mu s}$ on average, so replace them: $3.33\times10^{12}/3\times10^{-6}=1.11\times10^{18}$ per second.
+W: Pump power :: One pump photon has $3.73\times10^{-19}\U{J}$. So $P=1.11\times10^{18}\times3.73\times10^{-19}=0.415\U{W}$.
+T: Atoms | $3.33\times10^{12}$
+T: Pump rate | $1.11\times10^{18}\U{s^{-1}}$
+T: Pump power | $0.42\U{W}$
+R: The length of the ring does not matter. It cancels.
+C: In a ring the light passes everything **once** per round, not twice.
+
+=== quantum-12
+I: The band gap decides which colour a chip sends out and which light it can see.
+F: \lambda(\mathrm{nm})=\frac{1239.8}{E_g(\mathrm{eV})}
+P: $E_g$ | band gap
+P: $\lambda$ | colour it emits, and the longest one it can absorb
+U: Divide.
+U: For a detector: the light must be **shorter** than this.
+W: GaAs :: $1239.8/1.424=871\U{nm}$, near infrared.
+W: GaN :: $1239.8/3.4=365\U{nm}$, ultraviolet.
+W: Silicon at 1550 nm :: Its limit is $1239.8/1.12=1107\U{nm}$. $1550\U{nm}$ is longer, each photon has only $0.80\U{eV}$. Silicon lets it pass like clear glass.
+H: Material | Wavelength
+T: GaAs | $871\U{nm}$
+T: GaN | $365\U{nm}$
+T: Si (limit) | $1107\U{nm}$
+R: For telecom light at $1550\U{nm}$ people use InGaAs or Ge.
+C: Longer wavelength means **less** energy.
+
+=== quantum-13
+I: Two doped pieces of silicon touch. Carriers mix at the border and leave a zone without carriers, with a small built-in voltage.
+F: V_{bi}=\frac{k_BT}e\ln\frac{N_AN_D}{n_i^2},\qquad W=\sqrt{\frac{2\varepsilon V_{bi}}e\left(\frac1{N_A}+\frac1{N_D}\right)}
+P: $N_A,\ N_D$ | doping on the p side and the n side
+P: $n_i$ | carriers in pure silicon
+P: $\varepsilon=\varepsilon_r\varepsilon_0$ | how silicon holds an electric field
+P: $W$ | width of the empty zone
+U: Find the voltage with the logarithm.
+U: Change all densities to $\mathrm{m^{-3}}$.
+U: Find $W$.
+W: Voltage :: $\ln\frac{10^{17}\times10^{16}}{10^{20}}=\ln10^{13}=29.93$, so $V_{bi}=0.02586\times29.93=0.774\U{V}$.
+W: Units :: $\frac1{N_A}+\frac1{N_D}=1.1\times10^{-16}\U{cm^3}=1.1\times10^{-22}\U{m^3}$.
+W: Width :: $$W=\sqrt{\frac{2\times11.7\times8.854\times10^{-12}\times0.774}{1.602\times10^{-19}}\times1.1\times10^{-22}}=3.3\times10^{-7}\U{m}$$
+W: Which side? :: Both sides hold the same charge: $N_Ax_p=N_Dx_n$. The n side has 10 times less doping, so it needs 10 times the width.
+T: $V_{bi}$ | $0.774\U{V}$
+T: $W$ | $0.33\U{\mu m}$
+T: On the n side | $10/11$ of it
+R: The zone reaches into the side with **less** doping. Reverse voltage makes it wider and the diode faster.
+C: $\varepsilon_0$ is in SI units, so $\mathrm{cm^{-3}}$ must become $\mathrm{m^{-3}}$.
+
+=== quantum-14
+I: Light comes in and electrons come out, one by one, like rain on a roof. The drumming of the drops is the shot noise.
+F: \mathcal R=\eta\,\frac{\lambda(\mathrm{nm})}{1240},\qquad i_n=\sqrt{2eI\,\Delta f}
+P: $\eta$ | electrons per photon, $0.80$
+P: $\mathcal R$ | ampere per watt
+P: $i_n$ | noise current
+P: $\Delta f$ | bandwidth
+U: Light → current.
+U: Current → noise.
+U: Divide them.
+W: Responsivity :: $0.80\times850/1240=0.548\U{A/W}$.
+W: Current :: $0.548\times1.0\U{\mu W}=0.548\U{\mu A}$.
+W: Noise :: $$i_n=\sqrt{2\times1.602\times10^{-19}\times5.48\times10^{-7}\times10^6}=4.19\times10^{-10}\U{A}$$
+W: Signal to noise :: $5.48\times10^{-7}/4.19\times10^{-10}=1308$. In decibel: $20\log_{10}1308=62\U{dB}$.
+T: Responsivity | $0.548\U{A/W}$
+T: Current | $0.548\U{\mu A}$
+T: Noise | $0.42\U{nA}$
+T: Ratio | $62\U{dB}$
+R: 4 times the light gives only twice the noise. So more light means a cleaner signal.
+C: For a current ratio use $20\log_{10}$, because power goes with current squared.
+
+=== quantum-15
+I: A laser diode first needs $10\U{mA}$ just to wake up. Only the current above that makes the beam.
+F: P=\eta_s(I-I_{th}),\qquad \text{efficiency}=\frac P{IV}
+P: $I_{th}$ | threshold current
+P: $\eta_s$ | watt of light per extra ampere
+P: $IV$ | electric power you put in
+U: Take away the threshold.
+U: Compare light out with power in.
+U: The rest is heat.
+W: Light :: $0.90\times(50-10)=36\U{mW}$.
+W: Electric power :: $50\U{mA}\times1.5\U{V}=75\U{mW}$.
+W: Efficiency :: $36/75=0.48$.
+W: Heat :: $75-36=39\U{mW}$.
+T: Light | $36\U{mW}$
+T: Power in | $75\U{mW}$
+T: Efficiency | $48\%$
+T: Heat | $39\U{mW}$
+R: The heat must go away. A hot diode needs an even higher threshold.
+C: Don't use the full $50\U{mA}$. The first $10\U{mA}$ make no beam.
+
+=== quantum-x03
+I: A very thin layer squeezes the electrons and holes like a tiny box. This costs extra energy, so the light gets bluer.
+F: h\nu=E_g+E_e+E_h,\qquad E=\frac{0.376\U{eV\,nm^2}}{(m^*/m_e)\,L^2}
+P: $E_g$ | normal band gap
+P: $E_e,\ E_h$ | extra box energy of electron and hole
+P: $m^*$ | effective mass: how heavy the carrier seems in the crystal
+P: $L$ | thickness, $8.0\U{nm}$
+U: Find both box energies.
+U: Add them to the gap.
+U: Turn into a wavelength.
+W: Electron :: $0.376/(0.067\times64)=0.0877\U{eV}$.
+W: Hole :: $0.376/(0.45\times64)=0.0131\U{eV}$.
+W: Photon :: $1.424+0.0877+0.0131=1.525\U{eV}$.
+W: Wavelength :: $1240/1.525=813\U{nm}$.
+T: Electron part | $0.0877\U{eV}$
+T: Hole part | $0.0131\U{eV}$
+T: Photon | $1.525\U{eV}$
+T: Wavelength | $813\U{nm}$ (thick GaAs: $871\U{nm}$)
+R: Thinner layer, bluer light. You can choose the colour with the thickness.
+C: Use the effective masses, not the free electron mass.
+
+=== quantum-x08
+I: Reverse voltage pulls the carriers away from the border, so the empty zone grows.
+F: W\propto\sqrt{V_{bi}+|V|}
+P: $W$ | width of the empty zone
+P: $V_{bi}$ | built-in voltage
+P: $|V|$ | reverse voltage
+U: Reverse adds to the built-in voltage.
+U: More voltage under the root, larger $W$.
+W: Add the voltages :: Reverse voltage makes the wall higher: $V_{bi}+|V|$.
+W: Width :: The root gets larger, so the zone gets wider.
+H: Voltage | Empty zone
+T: Forward | narrower
+T: None | normal
+T: Reverse | wider
+R: A wider zone has less capacitance, so a photodiode gets faster.
+C: Forward is the opposite. Remember: **r**everse = **r**oomier.
+
+=== quantum-m06
+I: An LED sends out light when electrons fall over the gap. We choose the gap for the colour, and check that the LED doesn't burn.
+F: E_g=\frac{1240}{\lambda(\mathrm{nm})}\U{eV},\qquad I\approx\frac{V_{supply}}R
+P: $E_g$ | band gap you need
+P: $R$ | series resistor, $400\U{\Omega}$
+P: $I$ | current through the LED
+U: Divide for each colour.
+U: Ohm's law for the current.
+U: Compare with the limit.
+W: What forward voltage does :: Without voltage a step of $eV_{bi}$ keeps electrons and holes apart. Forward voltage makes the step smaller: $e(V_{bi}-V)$. They flow in, meet and give light.
+W: Red :: $1240/650=1.91\U{eV}$.
+W: Green :: $1240/510=2.43\U{eV}$.
+W: Current :: Almost all $30\U{V}$ is on the resistor: $30/400=75\U{mA}$. The limit is $65\U{mA}$, so it burns out.
+W: How to save it :: Use at least $30/0.065=462\U{\Omega}$, or at most $26\U{V}$. Even with $2\U{V}$ on the LED the current is $70\U{mA}$, still too much.
+T: Red gap | $1.91\U{eV}$
+T: Green gap | $2.43\U{eV}$
+T: Current | $75\U{mA}$, not safe
+T: Smallest resistor | $462\U{\Omega}$
+R: Bluer light needs a larger gap.
+C: Most of the $30\U{V}$ is on the resistor, not on the LED.

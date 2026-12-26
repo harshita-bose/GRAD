@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}\newcommand{\booktitle}{Fourier Transforms, Signals and Circuits}\usepackage{mpsp}\begin{document}
+\maketop{4}{Series, transforms, optics links, filters, resonance circuits, op-amps, sampling}
+
+\section{The idea}
+Any signal can be built from sine waves. The Fourier transform tells you how much of each frequency is needed.
+\begin{keybox}{Convention used in these notes}
+\[X(\omega)=\int_{-\infty}^{\infty}x(t)e^{-i\omega t}\,\dd t,\qquad x(t)=\frac1{2\pi}\int_{-\infty}^\infty X(\omega)e^{i\omega t}\,\dd\omega,\qquad \omega=2\pi f\]
+Other books use $e^{+i\omega t}$ or put $1/\sqrt{2\pi}$ in both. \textbf{In the test, write your convention first.}
+\end{keybox}
+\begin{center}\begin{tikzpicture}[node distance=7mm and 6mm]
+\node[fbox](a){Is the signal periodic?};
+\node[fbox,below left=8mm and 14mm of a](b){Yes: Fourier \textbf{series}\\(lines at $n\omega_0$)};
+\node[fbox,below right=8mm and 14mm of a](c){No: Fourier \textbf{transform}\\(continuous spectrum)};
+\node[fbox,below=of c](d){Known pair + property?\\(shift, scale, modulate, convolve)};
+\node[fbox,below=of b](e){Use even/odd symmetry\\to drop half the terms};
+\node[fbox,below=of d](f){If not, do the integral};
+\draw[ar](a)--(b);\draw[ar](a)--(c);\draw[ar](c)--(d);\draw[ar](b)--(e);\draw[ar](d)--(f);
+\end{tikzpicture}\end{center}
+
+\section{Fourier series}
+For period $T$, $\omega_0=2\pi/T$:
+\[x(t)=\frac{a_0}2+\sum_{n=1}^\infty(a_n\cos n\omega_0t+b_n\sin n\omega_0t),\quad a_n=\frac2T\int_Tx\cos n\omega_0t\,\dd t,\quad b_n=\frac2T\int_Tx\sin n\omega_0t\,\dd t.\]
+Even function: all $b_n=0$. Odd function: all $a_n=0$.
+
+\begin{prob}{Square wave}
+$x(t)=+1$ for $0<t<T/2$ and $-1$ for $T/2<t<T$. Find the series, and use it to sum $1-\frac13+\frac15-\dots$
+\sol
+\step{Symmetry.} The wave is odd, so $a_n=0$ and only sines are needed.
+\step{Integral.} Both halves contribute equally:
+\[b_n=\frac4T\int_0^{T/2}\sin(n\omega_0t)\,\dd t=\frac4T\cdot\frac{1-\cos(n\pi)}{n\omega_0}=\frac{2}{n\pi}\left(1-\cos n\pi\right),\]
+where $\omega_0T=2\pi$ was used.
+\step{Even and odd $n$.} $\cos n\pi=(-1)^n$. So $b_n=0$ for even $n$ and $b_n=\dfrac4{n\pi}$ for odd $n$.
+\step{Series.} $x(t)=\dfrac4\pi\left(\sin\omega_0t+\frac13\sin3\omega_0t+\frac15\sin5\omega_0t+\dots\right)$.
+\step{Sum.} At $t=T/4$, $x=1$ and the sines are $1,-1,1,\dots$ So $1=\frac4\pi(1-\frac13+\frac15-\dots)$.
+\ans{Only odd harmonics, size $4/n\pi$; the sum is $\pi/4$.}
+\end{prob}
+\begin{center}\begin{tikzpicture}\begin{axis}[xlabel={$t/T$},ylabel={$x(t)$},xmin=0,xmax=1,ymin=-1.4,ymax=2.1,legend columns=3]
+\addplot[gray,thick] coordinates{(0,0)(0,1)(.5,1)(.5,-1)(1,-1)(1,0)};
+\addplot[acc,thick,samples=200,domain=0:1]{4/pi*(sin(360*x)+sin(1080*x)/3)};
+\addplot[ink,thick,samples=500,domain=0:1]{4/pi*(sin(360*x)+sin(1080*x)/3+sin(1800*x)/5+sin(2520*x)/7+sin(3240*x)/9+sin(3960*x)/11)};
+\legend{square wave,2 terms,6 terms}\end{axis}\end{tikzpicture}\\{\small More terms fit better, but an overshoot of about 9\% of the jump stays at the edges (Gibbs effect).}\end{center}
+
+\section{Fourier transform: pairs and properties}
+\begin{center}\renewcommand{\arraystretch}{1.6}\begin{tabular}{ll@{\hspace{1.2cm}}ll}\toprule
+$x(t)$&$X(\omega)$&Property&Result\\\midrule
+$\delta(t)$&$1$&Time shift $x(t-t_0)$&$e^{-i\omega t_0}X(\omega)$\\
+$e^{i\omega_0t}$&$2\pi\delta(\omega-\omega_0)$&Modulation $x(t)e^{i\omega_0t}$&$X(\omega-\omega_0)$\\
+$e^{-at}u(t)$&$\frac1{a+i\omega}$&Scaling $x(at)$&$\frac1{|a|}X(\omega/a)$\\
+$e^{-a|t|}$&$\frac{2a}{a^2+\omega^2}$&Derivative $\dot x$&$i\omega X(\omega)$\\
+$e^{-at^2}$&$\sqrt{\pi/a}\,e^{-\omega^2/4a}$&Convolution $x*h$&$X(\omega)H(\omega)$\\
+rect, width $T$&$\frac{2\sin(\omega T/2)}{\omega}$&Parseval $\int|x|^2\dd t$&$\frac1{2\pi}\int|X|^2\dd\omega$\\\bottomrule
+\end{tabular}\end{center}
+($u(t)$ is the unit step, $a>0$.)
+\textbf{Main message:} short in time means wide in frequency, and the reverse.
+
+\begin{prob}{Rectangular pulse}
+$x(t)=1$ for $|t|<T/2$, zero elsewhere. Find $X(\omega)$, $X(0)$ and the first zero. Evaluate the first zero in Hz for $T=1.0\U{\mu s}$.
+\sol
+\step{Set up.} $X=\displaystyle\int_{-T/2}^{T/2}e^{-i\omega t}\dd t=\left[\frac{e^{-i\omega t}}{-i\omega}\right]_{-T/2}^{T/2}$.
+\step{Put in limits.} $X=\dfrac{e^{i\omega T/2}-e^{-i\omega T/2}}{i\omega}=\dfrac{2\sin(\omega T/2)}\omega$, using $e^{i\alpha}-e^{-i\alpha}=2i\sin\alpha$.
+\step{Value at zero.} $\sin x\approx x$ gives $X(0)=T$. This equals the area of the pulse, a quick check that always works.
+\step{Zeros.} $\omega T/2=\pi m$ with $m\neq0$, so the first is $\omega=2\pi/T$, i.e.\ $f=1/T=1.0\U{MHz}$.
+\ans{$X=T\,\dfrac{\sin(\omega T/2)}{\omega T/2}$; first zero $1/T=1.0\U{MHz}$.}
+\end{prob}
+\begin{center}\begin{tikzpicture}\begin{axis}[xlabel={$fT$},ylabel={$X/T$},xmin=-4,xmax=4,ymin=-.3,ymax=1.1]
+\addplot[ink,very thick,samples=401,domain=-4:4]{abs(x)<.001?1:sin(180*x)/(pi*x)};\end{axis}\end{tikzpicture}\\{\small Transform of a rectangular pulse (a sinc function).}\end{center}
+
+\begin{prob}{Exponentials and spectral line shape}
+(a) Transform $e^{-at}u(t)$. (b) Transform $e^{-a|t|}$. (c) An atom emits light whose energy decays with lifetime $\tau=10\U{ns}$. Find the linewidth in Hz.
+\sol
+\step{One-sided.} $\displaystyle\int_0^\infty e^{-(a+i\omega)t}\dd t=\frac1{a+i\omega}$. The upper limit vanishes because $a>0$.
+\step{Two-sided.} The $t<0$ half gives $\dfrac1{a-i\omega}$. Add: $\dfrac1{a+i\omega}+\dfrac1{a-i\omega}=\dfrac{2a}{a^2+\omega^2}$.
+\step{Atom: field.} Energy $\propto e^{-t/\tau}$, so the field $\propto e^{-t/2\tau}\cos\omega_0t$. Here $a=1/2\tau$.
+\step{Atom: spectrum.} Near $\omega_0$, $|X|^2\propto\dfrac1{(\omega-\omega_0)^2+a^2}$, a Lorentzian. It is half its peak at $\omega-\omega_0=\pm a$, so FWHM $=2a=1/\tau$.
+\step{Numbers.} $\Delta\nu=\dfrac1{2\pi\tau}=\dfrac1{2\pi(10^{-8})}=15.9\U{MHz}$.
+\ans{(a) $\frac1{a+i\omega}$, (b) $\frac{2a}{a^2+\omega^2}$, (c) $15.9\U{MHz}$ (natural linewidth).}
+\end{prob}
+
+\begin{prob}{Gaussian and ultrashort pulses}
+Show that a Gaussian transforms into a Gaussian. Then find the smallest bandwidth, in Hz and nm, of a $100\U{fs}$ (intensity FWHM) Gaussian pulse at $800\U{nm}$.
+\sol
+\step{Complete the square.} $-at^2-i\omega t=-a\left(t+\dfrac{i\omega}{2a}\right)^2-\dfrac{\omega^2}{4a}$.
+\step{Integrate.} The remaining integral is the standard $\sqrt{\pi/a}$, so $X=\sqrt{\dfrac\pi a}\,e^{-\omega^2/4a}$.
+\step{Intensity width in time.} $|x|^2=e^{-2at^2}=\frac12$ gives $\Delta t=2\sqrt{\dfrac{\ln2}{2a}}$.
+\step{Intensity width in frequency.} $|X|^2\propto e^{-\omega^2/2a}=\frac12$ gives $\Delta\omega=2\sqrt{2a\ln2}$.
+\step{Product.} $a$ cancels: $\Delta t\,\Delta\omega=4\ln2$, so $\Delta\nu\,\Delta t=\dfrac{4\ln2}{2\pi}=\dfrac{2\ln2}\pi=0.441$.
+\step{Numbers.} $\Delta\nu=\dfrac{0.441}{100\times10^{-15}}=4.41\U{THz}$. Then
+\[\Delta\lambda=\frac{\lambda^2}c\Delta\nu=\frac{(800\times10^{-9})^2}{2.998\times10^8}(4.41\times10^{12})=9.4\U{nm}.\]
+\ans{$\Delta\nu\,\Delta t=0.441$; at least $4.41\U{THz}$, or $9.4\U{nm}$.}
+\end{prob}
+
+\begin{prob}{Short burst of a cosine}
+Find the transform of $\cos(\omega_0t)$ that is switched on only for $|t|<T/2$.
+\sol
+\step{Split the cosine.} $\cos\omega_0t=\frac12(e^{i\omega_0t}+e^{-i\omega_0t})$.
+\step{Use modulation.} Each exponential shifts the spectrum $R(\omega)=\dfrac{2\sin(\omega T/2)}\omega$ of the window.
+\[X(\omega)=\frac{\sin[(\omega-\omega_0)T/2]}{\omega-\omega_0}+\frac{\sin[(\omega+\omega_0)T/2]}{\omega+\omega_0}.\]
+\step{Interpret.} There are two sinc peaks at $\pm\omega_0$, each of height $T/2$ (when $\omega_0T\gg1$). The first zeros are $\pm2\pi/T$ from each peak. A longer burst gives a sharper line; an infinite wave gives delta functions.
+\ans{Two sinc functions centred at $\pm\omega_0$, with height $T/2$.}
+\end{prob}
+
+\begin{prob}{Triangle by convolution, and an integral by Parseval}
+(a) Find the transform of a triangle of base $2T$ and height $T$. (b) Evaluate $\displaystyle\int_{-\infty}^\infty\frac{\sin^2x}{x^2}\dd x$.
+\sol
+\step{See the triangle as a convolution.} Sliding one unit rectangle of width $T$ over another gives an overlap that rises linearly to $T$ and falls again, with total base $2T$. So triangle $=$ rect $*$ rect.
+\step{Convolution theorem.} The transforms multiply: $X=\left[\dfrac{2\sin(\omega T/2)}\omega\right]^2$. Check: $X(0)=T^2$, and the triangle's area is $\frac12(2T)(T)=T^2$.
+\step{Parseval for one rectangle.} Left side: $\int|x|^2\dd t=T$. Right side: $\dfrac1{2\pi}\displaystyle\int\frac{4\sin^2(\omega T/2)}{\omega^2}\dd\omega$.
+\step{Substitute $s=\omega T/2$.} $\omega=2s/T$, $\dd\omega=2\,\dd s/T$. Right side $=\dfrac1{2\pi}\cdot4\cdot\dfrac{T^2}4\cdot\dfrac2T\displaystyle\int\frac{\sin^2s}{s^2}\dd s=\frac T\pi\int\frac{\sin^2s}{s^2}\dd s$.
+\step{Equate.} $T=\dfrac T\pi\times$ integral, so the integral is $\pi$.
+\ans{(a) $\left[2\sin(\omega T/2)/\omega\right]^2$; (b) $\pi$.}
+\end{prob}
+
+\begin{prob}{Solving a differential equation}
+Solve $\dot y+2y=e^{-t}u(t)$ (system at rest before $t=0$) with Fourier transforms.
+\sol
+\step{Transform.} $(i\omega+2)Y=\dfrac1{1+i\omega}$, so $Y=\dfrac1{(1+i\omega)(2+i\omega)}$.
+\step{Partial fractions.} Write $\dfrac1{(1+s)(2+s)}=\dfrac1{1+s}-\dfrac1{2+s}$ with $s=i\omega$. Check: numerator $(2+s)-(1+s)=1$.
+\step{Go back using the pair table.} $y=(e^{-t}-e^{-2t})u(t)$.
+\step{Check.} This is the same answer as in PDF 2, Problem 1.
+\ans{$y=(e^{-t}-e^{-2t})u(t)$.}
+\end{prob}
+
+\section{Fourier transforms in optics}
+\begin{itemize}
+\item The far-field pattern is the Fourier transform of the aperture. The variable is $k_x=\dfrac{2\pi}\lambda\sin\theta\approx\dfrac{2\pi x'}{\lambda f}$.
+\item A lens makes this pattern appear in its back focal plane.
+\item Blocking parts of the focal plane filters the image. A pinhole that keeps only the centre is a low-pass filter, used to clean laser beams.
+\end{itemize}
+
+\begin{prob}{Double slit from Fourier theory}
+Two slits, each $a=50\U{\mu m}$ wide, have centres $d=200\U{\mu m}$ apart. $\lambda=500\U{nm}$, lens $f=1.0\U{m}$. Find the pattern, the fringe spacing and how many bright fringes lie inside the central envelope.
+\sol
+\step{Aperture as a convolution.} Two slits $=$ one slit $*$ [$\delta(x-\frac d2)+\delta(x+\frac d2)$].
+\step{Transform.} One slit gives $a\dfrac{\sin\beta}\beta$ with $\beta=\dfrac{\pi ax'}{\lambda f}$. The two deltas give $2\cos\left(\dfrac{\pi dx'}{\lambda f}\right)$.
+\step{Intensity.} $I\propto\left(\dfrac{\sin\beta}\beta\right)^2\cos^2\left(\dfrac{\pi dx'}{\lambda f}\right)$: slit envelope times fringes.
+\step{Fringe spacing.} $\dfrac{\lambda f}d=\dfrac{(500\times10^{-9})(1.0)}{200\times10^{-6}}=2.5\U{mm}$.
+\step{Envelope zero.} $\dfrac{\lambda f}a=10\U{mm}$. This is where fringe number $d/a=4$ should be, so order 4 is missing.
+\step{Count.} Orders $0,\pm1,\pm2,\pm3$ remain: 7 fringes.
+\ans{Spacing $2.5\U{mm}$; envelope zeros at $\pm10\U{mm}$; 7 bright fringes in the central envelope.}
+\end{prob}
+\begin{center}\begin{tikzpicture}\begin{axis}[xlabel={$x'$ (mm)},ylabel={$I/I_0$},xmin=-20,xmax=20,ymin=0,ymax=1.05]
+\addplot[ink,thick,samples=801,domain=-20:20]{(abs(x)<.001?1:(sin(18*x)/(pi*x/10))^2)*cos(72*x)^2};
+\addplot[acc,dashed,thick,samples=401,domain=-20:20]{abs(x)<.001?1:(sin(18*x)/(pi*x/10))^2};\end{axis}\end{tikzpicture}\\{\small Fringes (blue) inside the single-slit envelope (dashed).}\end{center}
+
+\section{Circuits}
+\begin{keybox}{Circuit formulas}
+Impedance: $Z_R=R$, $Z_L=i\omega L$, $Z_C=\dfrac1{i\omega C}$. Combine like resistors.\\
+Gain in dB: $20\log_{10}|V_{out}/V_{in}|$. Power in dB: $10\log_{10}(P_2/P_1)$.\\
+Series RLC: $\omega_0=\dfrac1{\sqrt{LC}}$, $Q=\dfrac{\omega_0L}R$, $\Delta\omega=\dfrac RL$.\\
+Ideal op-amp with negative feedback: no input current, and $V_+=V_-$. Inverting gain $-\dfrac{R_f}{R_{in}}$; non-inverting $1+\dfrac{R_f}{R_1}$.
+\end{keybox}
+
+\begin{prob}{RC low-pass filter}
+$R=1.0\U{k\Omega}$, $C=159\U{nF}$, output across $C$. Find $H(\omega)$, the cut-off frequency, the gain and phase at $10\U{kHz}$, and the step response.
+\begin{center}\begin{circuitikz}[scale=.85,transform shape]\draw(0,0)to[sinusoidal voltage source,l=$V_{in}$](0,2)to[R,l=$R$](3,2)to[C,l=$C$](3,0)--(0,0);\draw(3,2)--(4.4,2)node[right]{$V_{out}$};\fill(3,2)circle(1.5pt);\end{circuitikz}\end{center}
+\sol
+\step{Voltage divider.} $H=\dfrac{Z_C}{R+Z_C}=\dfrac{1/i\omega C}{R+1/i\omega C}=\dfrac1{1+i\omega RC}$.
+\step{Cut-off.} $|H|=1/\sqrt2$ when $\omega RC=1$: $f_c=\dfrac1{2\pi RC}=\dfrac1{2\pi(10^3)(159\times10^{-9})}=1.00\U{kHz}$.
+\step{At 10 kHz.} $f/f_c=10$: $|H|=\dfrac1{\sqrt{1+100}}=0.0995$, i.e.\ $-20\U{dB}$. Phase $=-\tan^{-1}10=-84^\circ$.
+\step{Step response.} $RC\dot V+V=V_0$ with $V(0)=0$ gives $V=V_0(1-e^{-t/RC})$, with $RC=159\U{\mu s}$.
+\step{Link.} The impulse response $\frac1{RC}e^{-t/RC}u(t)$ is the exponential pair in the table. Its transform is exactly $H(\omega)$.
+\ans{$f_c=1.00\U{kHz}$; $-20\U{dB}$ and $-84^\circ$ at $10\U{kHz}$; time constant $159\U{\mu s}$.}
+\end{prob}
+\begin{center}\begin{tikzpicture}\begin{semilogxaxis}[xlabel={$f/f_c$},ylabel={gain (dB)},xmin=.01,xmax=100,ymin=-45,ymax=5]
+\addplot[ink,very thick,samples=200,domain=.01:100]{-10*log10(1+x^2)};\addplot[acc,dashed,domain=.01:100]{-3};\end{semilogxaxis}\end{tikzpicture}\\{\small Low-pass Bode plot: $-3\U{dB}$ at $f_c$, then $-20\U{dB}$ per decade.}\end{center}
+
+\begin{prob}{Series RLC resonance}
+$L=1.0\U{mH}$, $C=1.0\U{nF}$, $R=50\U{\Omega}$, driven by $1.0\U{V}$ amplitude. Find $f_0$, $Q$, bandwidth, and the current and capacitor voltage at resonance.
+\sol
+\step{Impedance.} $Z=R+i\left(\omega L-\dfrac1{\omega C}\right)$. At resonance the bracket is zero, so $Z=R$, the minimum.
+\step{Frequency.} $\omega_0=\dfrac1{\sqrt{10^{-3}\cdot10^{-9}}}=10^6\U{rad/s}$, $f_0=159\U{kHz}$.
+\step{Quality factor.} $Q=\dfrac{\omega_0L}R=\dfrac{1000}{50}=20$.
+\step{Bandwidth.} $\Delta\omega=R/L=5\times10^4\U{rad/s}$, so $\Delta f=7.96\U{kHz}=f_0/Q$.
+\step{Current.} $I=V/R=20\U{mA}$.
+\step{Capacitor voltage.} $V_C=\dfrac I{\omega_0C}=(0.020)(1000)=20\U{V}=QV$. It is 20 times the drive.
+\ans{$159\U{kHz}$; $Q=20$; $7.96\U{kHz}$; $20\U{mA}$; $20\U{V}$.}
+\end{prob}
+
+\begin{prob}{Photodiode amplifier}
+A photodiode (responsivity $0.50\U{A/W}$) receives $10\U{\mu W}$. Its current goes into the inverting input of an op-amp with feedback $R_f=100\U{k\Omega}$ in parallel with $C_f=10\U{pF}$. Find the output size and the bandwidth.
+\sol
+\step{Photocurrent.} $I=0.50\times10\U{\mu A}=5.0\U{\mu A}$.
+\step{Op-amp rules.} $V_-=V_+=0$ (virtual ground). No current enters the op-amp, so all $5.0\U{\mu A}$ flows through $R_f$.
+\step{Output.} $|V_{out}|=IR_f=(5.0\times10^{-6})(10^5)=0.50\U{V}$. It is negative if the current flows \emph{into} the inverting node, positive if it is drawn out.
+\step{Bandwidth.} The feedback impedance is $\dfrac{R_f}{1+i\omega R_fC_f}$, a low-pass filter: $f_c=\dfrac1{2\pi(10^5)(10^{-11})}=159\U{kHz}$.
+\step{Trade-off.} Larger $R_f$ gives more signal but less bandwidth.
+\ans{$0.50\U{V}$ in size; $159\U{kHz}$.}
+\end{prob}
+
+\begin{prob}{Sampling and aliasing}
+A $7\U{kHz}$ sine is sampled at $10\U{kHz}$. What frequency appears? What sampling rate is needed?
+\sol
+\step{Sampling theorem.} Correct recovery needs $f_s>2f_{\max}$. Here $f_s/2=5\U{kHz}<7\U{kHz}$, so aliasing happens.
+\step{Alias.} Sampling makes copies of the spectrum at $\pm f+nf_s$. The one inside $0$--$5\U{kHz}$ is $|7-10|=3\U{kHz}$.
+\step{Needed rate.} More than $2\times7=14\U{kHz}$. In practice, also use a low-pass (anti-alias) filter first.
+\ans{Appears as $3\U{kHz}$; sample above $14\U{kHz}$.}
+\end{prob}
+
+\begin{warn}\begin{itemize}
+\item Mixing $f$ and $\omega$. A factor $2\pi$ is the most common lost mark.
+\item Not checking $X(0)=$ area of $x(t)$.
+\item Confusing field width with intensity width for pulses.
+\item Using $10\log_{10}$ for voltage. Voltage needs $20\log_{10}$.
+\item Using $V_+=V_-$ when the op-amp has no negative feedback.
+\end{itemize}\end{warn}
+\end{document}

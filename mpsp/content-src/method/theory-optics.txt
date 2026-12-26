@@ -1,0 +1,509 @@
+// Theory. Tags: I everyday comparison, S one-line story, F formula, P letter | meaning, R keep in mind, G figure, E example, W step :: why + working, A boxed answer, T what if | what happens and why, C common mistake, Q now you try, N hint, K hidden answer.
+
+## fibres
+--- Snell's law: why light bends
+I: Push a trolley from a smooth road onto sand at a slant. The wheel that hits the sand first slows down first, so the trolley turns.
+S: Light slows down in glass, so its path turns at the surface.
+F: n_1\sin\theta_1=n_2\sin\theta_2
+P: $n_1,\ n_2$ | refractive index of each material. It says how many times slower light is there than in empty space
+P: $\theta_1$ | angle of the ray that comes in
+P: $\theta_2$ | angle of the ray that goes on
+R: Both angles are measured from the **normal**, the line that stands at $90^\circ$ on the surface.
+R: The frequency stays the same. The speed becomes $c/n$ and the wavelength becomes $\lambda/n$.
+E: Light goes from air ($n=1$) into water ($n=1.33$) at $45^\circ$. Find the angle in the water.
+W: Write what we know :: We need three numbers to find the fourth. $n_1=1$, $\theta_1=45^\circ$, $n_2=1.33$.
+W: Solve for the unknown sine :: We want $\theta_2$, so we get its sine alone. $$\sin\theta_2=\frac{n_1\sin\theta_1}{n_2}=\frac{0.7071}{1.33}=0.532$$
+W: Undo the sine :: The inverse sine turns the number back into an angle. $\theta_2=\sin^{-1}(0.532)$.
+A: \theta_2=32.1^\circ
+T: Light goes water → air | It bends **away** from the normal, because it speeds up
+T: $\theta_1=0$ (straight on) | No bending. Both sides slow down at the same moment
+T: Water is replaced by glass ($n=1.5$) | Smaller angle ($28.1^\circ$), because light slows down more
+T: Both materials have the same $n$ | No bending at all. You can't even see the surface
+C: Measuring the angle from the surface. If a question gives $30^\circ$ from the surface, use $60^\circ$.
+Q: Light goes from air into a glass with $n=2$ at $30^\circ$ from the normal. What is $\sin\theta_2$?
+N: $\sin30^\circ=0.5$. Now divide by the index of the glass.
+K: $\sin\theta_2=0.5/2=0.25$, so $\theta_2\approx14.5^\circ$.
+
+--- Total internal reflection
+I: Think of a stone skipping on a lake. Throw it steeply and it goes in. Throw it at a flat angle and it bounces.
+S: Light inside glass that hits the wall at a flat enough angle cannot get out, so all of it bounces back.
+F: \sin\theta_c=\frac{n_2}{n_1}\qquad(n_1>n_2)
+P: $\theta_c$ | critical angle: the angle where light just fails to get out
+P: $n_1$ | index of the material the light is in (the bigger one)
+P: $n_2$ | index of the material outside (the smaller one)
+R: It only happens from high index to low index, for example glass → air.
+R: A weak field called the evanescent wave leaks about one wavelength outside, but it carries no power away.
+E: A ray inside glass ($n=1.50$) hits the wall to air at $45^\circ$. Does it get out?
+W: Check the direction :: Total reflection needs high → low. Glass ($1.50$) → air ($1$). Yes, it is possible.
+W: Find the critical angle :: This is the border between “gets out” and “stays in”. $\sin\theta_c=1/1.50=0.667$, so $\theta_c=41.8^\circ$.
+W: Compare :: $45^\circ$ is bigger than $41.8^\circ$, so the ray is past the border.
+A: \text{No, all of it is reflected}
+T: The angle is $30^\circ$ | It gets out, because it is below $41.8^\circ$
+T: The glass is under water | $\theta_c$ rises to $62.5^\circ$, so the $45^\circ$ ray now escapes
+T: Light comes from the air side | Never totally reflected. It goes from low to high index
+T: A second piece of glass comes very close | Some light crosses the gap. The evanescent wave reaches it
+C: Writing $n_1/n_2$. A sine can't be above 1, so the smaller index goes on top.
+Q: A material has $n=2$ and air is outside. What is the critical angle?
+N: $\sin\theta_c=1/2$. Which angle has a sine of one half?
+K: $30^\circ$.
+
+--- How a fibre catches light
+I: A fibre is like a water slide with high walls. If you jump in straight enough, the walls keep you in all the way down.
+S: Light that enters inside a narrow cone bounces along the core by total reflection and never leaves.
+F: \mathrm{NA}=\sin\theta_a=\sqrt{n_1^2-n_2^2},\qquad V=\frac{2\pi a}{\lambda}\,\mathrm{NA}
+G: FibreRay
+P: $n_1$ | index of the core, the glass in the middle
+P: $n_2$ | index of the cladding, the glass around it (a little lower)
+P: $\mathrm{NA}$ | numerical aperture: how wide the cone of accepted light is
+P: $\theta_a$ | acceptance angle: the steepest ray in air that is still caught
+P: $a$ | radius of the core
+P: $V$ | a pure number that tells how many paths (modes) fit in the core
+R: $V<2.405$ means one mode. For large $V$ there are about $V^2/2$ modes.
+R: Loss is given in dB. At $0.2\U{dB/km}$, half the light is left after $15\U{km}$.
+E: A fibre has $n_1=1.450$, $n_2=1.445$, $a=4.0\U{\mu m}$. Is it single-mode at $1.55\U{\mu m}$?
+W: Find NA :: It tells how strongly the core holds the light. $\sqrt{1.450^2-1.445^2}=0.120$.
+W: Find V :: It compares the core with the wavelength. $$V=\frac{2\pi\times4.0\times0.120}{1.55}=1.95$$
+W: Compare with 2.405 :: Below this number only one mode fits. $1.95<2.405$.
+A: \text{Yes, one mode }(V=1.95)
+T: Double the core radius | $V$ doubles to $3.9$. Now more than one mode fits
+T: Use blue light instead | $\lambda$ is smaller, so $V$ grows and more modes fit
+T: Make $n_1=n_2$ | $\mathrm{NA}=0$. Nothing holds the light, so it leaks out
+C: Mixing up the acceptance angle (in air) and the critical angle (inside the glass).
+Q: The core radius is halved and nothing else changes. What happens to $V$?
+N: Look where $a$ stands in the formula for $V$: on top, on its own.
+K: $V$ is halved too.
+
+## lenses
+--- The lens formula
+I: A lens is like a meeting organiser. All the light that leaves one point is sent to meet again at one other point.
+S: Where the rays meet, you get the image. How far away it is depends only on the object distance and the lens.
+F: \frac1s+\frac1{s'}=\frac1f,\qquad m=-\frac{s'}{s}
+G: optics-fig-2
+P: $s$ | distance from the object to the lens
+P: $s'$ | distance from the lens to the image
+P: $f$ | focal length: where parallel light meets. Plus for a converging lens, minus for a diverging lens
+P: $m$ | magnification. Minus means upside down
+R: $s'>0$: the image is on the right and real (you can catch it on a screen).
+R: $s'<0$: the image is on the same side as the object and virtual (you can only look at it through the lens).
+E: An object is $300\U{mm}$ from a lens with $f=100\U{mm}$. Where is the image and how big?
+W: Get the unknown alone :: We want $s'$, so we move $1/s$ to the other side. $1/s'=1/f-1/s$.
+W: Put in the numbers :: $1/s'=1/100-1/300=2/300$.
+W: Turn it over :: We have $1/s'$ but want $s'$. $s'=300/2=150\U{mm}$.
+W: Find the size :: $m=-150/300=-0.5$. Minus: upside down. $0.5$: half as big.
+A: s'=150\U{mm},\quad m=-0.5
+T: Object very far away | $s'=f$. The image sits at the focus, like the Sun under a magnifying glass
+T: Object at $2f$ | Image also at $2f$, same size, upside down
+T: Object between $f$ and $2f$ | Real and larger: a projector
+T: Object at $f$ | Light leaves parallel. The image goes to infinity
+T: Object closer than $f$ | Virtual, upright and larger: a magnifying glass
+T: Diverging lens | Always virtual, upright and smaller
+C: Stopping at $1/s'$. Turn it over at the end.
+Q: An object stands $200\U{mm}$ from a lens with $f=100\U{mm}$. Where is the image?
+N: $1/s'=1/100-1/200$.
+K: $s'=200\U{mm}$. The object is at $2f$, so the image is at $2f$ too.
+
+--- Making a lens: shape and glass
+I: A lens works like a curved ramp. The more curved the face, and the slower light is in the glass, the harder the light turns.
+S: Two things set the focal length: how curved the faces are and how different the glass is from its surroundings.
+F: \frac1f=\left(\frac{n_{lens}}{n_{med}}-1\right)\left(\frac1{R_1}-\frac1{R_2}\right)
+P: $n_{lens}$ | index of the glass
+P: $n_{med}$ | index of what is around the lens (1 for air)
+P: $R_1,\ R_2$ | radius of the first and the second face. Plus if the centre of the circle is on the right, minus if on the left
+R: A flat face has $R=\infty$, so $1/R=0$.
+E: A lens bulges out on both sides with radius $100\U{mm}$. The glass has $n=1.5$. Find $f$ in air.
+W: Find the signs :: They decide if the two faces help each other. First face: centre on the right, $R_1=+100$. Second face: centre on the left, $R_2=-100$.
+W: Shape part :: $1/100-(-1/100)=2/100$. Both faces help.
+W: Glass part :: $1.5/1-1=0.5$.
+W: Multiply and turn over :: $1/f=0.5\times2/100=1/100$.
+A: f=100\U{mm}
+T: One face is made flat | $f$ doubles to $200\U{mm}$. Only one face does the work
+T: Put it in water ($1.33$) | $f$ becomes $391\U{mm}$. Glass and water are similar, so it bends light less
+T: Surroundings with $n=1.5$ too | $1/f=0$. The lens does nothing and is invisible
+T: Turn the lens around | Same $f$. The formula gives the same number
+C: Taking $R_2$ as positive for a lens that bulges on both sides. Then the two parts cancel.
+Q: A lens has one flat face and one face with $R=50\U{mm}$, $n=1.5$, in air. What is $f$?
+N: The flat face gives 0. So $1/f=0.5/50$.
+K: $f=100\U{mm}$.
+
+--- Two lenses in a row
+I: It is a relay race. The first lens hands its image to the second lens.
+S: Solve lens 1, call its image the object of lens 2, then solve lens 2.
+F: s_2=d-s_1',\qquad m=m_1m_2,\qquad \frac1f=\frac1{f_1}+\frac1{f_2}-\frac d{f_1f_2}
+P: $d$ | distance between the lenses
+P: $s_1'$ | image distance after lens 1
+P: $s_2$ | object distance for lens 2
+P: $m_1,\ m_2$ | magnification of each lens
+R: If $s_2$ is negative, the light has not met yet when it reaches lens 2. This is a virtual object. The formula still works.
+E: Parallel light meets a lens with $f_1=100\U{mm}$. A second lens with $f_2=100\U{mm}$ stands $300\U{mm}$ behind it. Where is the final image?
+W: Lens 1 :: Parallel light meets at the focus, so $s_1'=100\U{mm}$.
+W: Hand over to lens 2 :: Lens 2 measures from its own place: $s_2=300-100=200\U{mm}$.
+W: Lens 2 :: $1/s_2'=1/100-1/200=1/200$.
+A: s_2'=200\U{mm}\ \text{behind lens 2}
+T: Lenses touch ($d=0$) | Powers add: $1/f=1/f_1+1/f_2$. Here $f=50\U{mm}$
+T: $d=f_1+f_2$ | Parallel in, parallel out: a telescope or beam expander
+T: Second lens is stronger in the telescope | The beam comes out narrower, by $f_2/f_1$
+T: Lens 2 moves in front of the first image | $s_2$ turns negative: virtual object
+C: Adding the magnifications. They are multiplied.
+Q: A beam expander has $f_1=20\U{mm}$ and $f_2=100\U{mm}$. A $2\U{mm}$ beam goes in. How wide is it at the end?
+N: It grows by $f_2/f_1$.
+K: $5\times2=10\U{mm}$.
+
+--- f-number: how bright and how sharp
+I: A lens is like a bucket in the rain. A wider bucket catches more.
+S: A wide opening makes the picture bright, a small opening makes it dark but keeps more things sharp.
+F: N=\frac fD,\qquad \text{light}\propto\frac1{N^2},\qquad r_{spot}=1.22\,\lambda N
+P: $N$ | f-number
+P: $D$ | diameter of the opening
+P: $r_{spot}$ | radius of the smallest spot, set by diffraction (the spreading of waves)
+R: Two lens errors to know. Chromatic: each colour has its own focus, cured by gluing two glasses together (a doublet). Spherical: outer rays focus too close, cured by a smaller opening.
+E: A camera goes from $f/2$ to $f/4$. How much less light arrives?
+W: See what changes :: $N$ doubles, so the diameter is halved.
+W: Think of the area :: Light goes with the area of the opening, and area goes with diameter squared. $(1/2)^2=1/4$.
+A: \text{one quarter of the light}
+T: $f/2\to f/8$ | $1/16$ of the light, so $16$ times longer exposure
+T: Double $D$ | $4$ times more light, because the area is $4$ times larger
+T: Double $\lambda$ | Same light, but a twice larger spot
+C: Thinking that a larger f-number is a larger opening. It is the other way round.
+Q: You double the f-number. What happens to the exposure time you need?
+N: The light falls to one quarter. How do you make up for it?
+K: $4$ times longer.
+
+## abcd
+--- Ray matrices
+I: A ray is like a skier. You only need to know how high they are and how steep they go.
+S: Every lens or gap is a small machine that changes the height and the slope of the ray.
+F: \binom{y_2}{\theta_2}=\begin{pmatrix}A&B\\C&D\end{pmatrix}\binom{y_1}{\theta_1}
+P: $y$ | height of the ray above the middle line (the axis)
+P: $\theta$ | small angle of the ray in radians. ↗ is plus, ↘ is minus
+P: $A,B,C,D$ | four numbers that describe the machine
+R: Gap of length $d$: only $B=d$ is new. Lens: only $C=-1/f$ is new. The rest are 1, 0 and 1.
+R: $AD-BC=1$ if the light starts and ends in the same material. Use this as a check.
+E: A parallel ray (→) at $y=10\U{mm}$ meets a lens with $f=50\U{mm}$. Which way does it go after the lens?
+W: Take the lens matrix :: A thin lens can't move the ray up or down, it only changes the slope. $A=1$, $B=0$, $C=-1/50$, $D=1$.
+W: New height :: $y_2=1\times10+0=10\U{mm}$. The same, as expected.
+W: New slope :: $\theta_2=-10/50+0=-0.2$. Minus means ↘.
+A: \theta_2=-0.2\U{rad}
+T: Ray through the middle ($y=0$) | Slope does not change. It goes straight on
+T: Double the height | Slope doubles, so it still crosses the axis at the focus
+T: $B=0$ for the whole system | The output is an image of the input, with magnification $A$
+T: $C=0$ for the whole system | Parallel stays parallel: a telescope
+C: Writing the matrices in the order the light goes. The **first** element stands on the **right**, next to the ray.
+Q: A ray at $y=0$ with $\theta=0.01$ travels a gap of $500\U{mm}$. What is its height at the end?
+N: $y_2=y_1+d\,\theta_1$.
+K: $5\U{mm}$. The slope is still $0.01$.
+
+--- Is a laser cavity stable?
+I: Put a ball in a bowl and it stays. Put it on an upside-down bowl and it rolls off.
+S: Curved mirrors act like the bowl and keep the light near the axis, trip after trip.
+F: 0\le g_1g_2\le1,\qquad g=1-\frac LR
+P: $L$ | distance between the mirrors
+P: $R$ | radius of curvature of a mirror. Flat means $R=\infty$, so $g=1$
+P: $g_1,\ g_2$ | one number for each mirror
+E: A flat mirror and a curved mirror with $R=1\U{m}$ are $0.4\U{m}$ apart. Is the cavity stable?
+W: Flat mirror :: $1/R=0$, so $g_1=1$.
+W: Curved mirror :: $g_2=1-0.4/1=0.6$.
+W: Multiply and check :: The rule needs a number from 0 to 1. $1\times0.6=0.6$.
+A: g_1g_2=0.6\ \text{: stable}
+T: $L=1\U{m}$ | $g_1g_2=0$. Right on the edge
+T: $L=1.5\U{m}$ | $g_1g_2=-0.5$. Unstable, the light walks out
+T: Two flat mirrors | $g_1g_2=1$. On the edge: the smallest tilt loses the light
+T: Blue light instead of red | No change. $\lambda$ is not in the formula
+C: Mixing two meanings of “stable”. Here it means that rays stay inside, not that the laser colour is steady.
+Q: Both mirrors have $R=1\U{m}$ and $L=1\U{m}$. What is $g_1g_2$?
+N: First find $g=1-1/1$.
+K: $0\times0=0$. This is the confocal cavity, just on the edge of the rule.
+
+## interference
+--- When two waves meet
+I: Two people push a swing. If they push together, it goes high. If one pushes while the other pulls, nothing happens.
+S: Waves in step make bright light, waves out of step cancel.
+F: I=I_1+I_2+2\sqrt{I_1I_2}\cos\delta,\qquad \delta=\frac{2\pi}\lambda\times\text{path difference}
+P: $I_1,\ I_2$ | intensity (brightness) of each wave alone
+P: $\delta$ | phase difference: how far one wave is behind the other. $2\pi$ is one full wave
+P: path difference | how much further one wave travelled, counted as $n\times$ length
+E: Two equal waves of brightness $I_0$ meet. One travelled $\lambda/2$ further. How bright is it?
+W: Turn the distance into a phase :: The formula wants $\delta$. $\delta=2\pi\times\frac12=\pi$.
+W: Find the cosine :: $\cos\pi=-1$. One is up ↑ when the other is down ↓.
+W: Add :: $I=I_0+I_0-2I_0$.
+A: I=0\ \text{(dark)}
+T: Path difference 0 or $\lambda$ | $4I_0$. In step, so the fields add before you square
+T: Path difference $\lambda/4$ | $2I_0$. The cross term is zero
+T: One wave is blocked | Just $I_0$, no fringes
+T: Two separate lamps | $2I_0$ everywhere. Their phases jump at random, so there are no fringes
+C: Adding the brightness. Add the **fields** first, then square.
+Q: Two equal waves meet exactly in step. How many times brighter is it than one wave alone?
+N: The field doubles. Brightness goes with the field squared.
+K: $4$ times.
+
+--- The double slit
+I: Two stones fall into a pond side by side. Where the ripples meet, some places are wild and some are calm.
+S: Light from two slits makes bright stripes where the two paths differ by whole wavelengths.
+F: d\sin\theta=m\lambda,\qquad \Delta y=\frac{\lambda L}d
+G: DoubleSlit
+P: $d$ | distance between the two slits
+P: $m$ | order: number of the stripe, $0,\pm1,\pm2,\dots$
+P: $L$ | distance from the slits to the screen
+P: $\Delta y$ | distance between two bright stripes
+E: $\lambda=500\U{nm}$, $d=0.25\U{mm}$, $L=1.0\U{m}$. How far apart are the stripes?
+W: Change everything to metres :: Mixed units are the easiest way to go wrong. $\lambda=5\times10^{-7}\U{m}$, $d=2.5\times10^{-4}\U{m}$.
+W: Put into the formula :: $$\Delta y=\frac{5\times10^{-7}\times1.0}{2.5\times10^{-4}}=2.0\times10^{-3}\U{m}$$
+A: \Delta y=2.0\U{mm}
+T: Double $d$ | Stripes twice as close
+T: Double $L$ | Stripes twice as far apart
+T: Red instead of blue | Wider stripes, because $\lambda$ is longer
+T: Put it all in water | $1.33$ times closer. The wavelength gets shorter
+T: Thin glass over one slit | Spacing stays. The whole pattern shifts towards that slit
+C: Using the width of a slit for $d$. $d$ is the distance between the slits.
+Q: You halve the distance to the screen. What happens to the stripe spacing?
+N: $L$ is on top in the formula.
+K: It is halved.
+
+--- Thin films: soap bubbles and coatings
+I: Tie a rope to a wall and flick it. The bump comes back upside down. Light does the same when it reflects from a slower material.
+S: Light from the top and the bottom of a film meet, and we ask if they are in step, counting both the path and the flips.
+F: \text{one flip, bright: }2nt=\left(m+\tfrac12\right)\lambda,\qquad \text{0 or 2 flips, bright: }2nt=m\lambda
+G: ThinFilm
+P: $n$ | index of the film
+P: $t$ | thickness of the film
+P: $m$ | whole number $0,1,2,\dots$
+P: flip | a phase jump of $\pi$ when light reflects from a **higher** index
+R: Anti-reflection coating: $t=\lambda/4n$. It works best if $n=\sqrt{n_{glass}}$.
+E: A soap film ($n=1.33$) in air is $100\U{nm}$ thick. Which wavelength does it reflect best?
+W: Count the flips :: They decide which rule to use. Air → soap: up in index, flip. Soap → air: down, no flip. One flip.
+W: Take the bright rule for one flip :: $2nt=\frac12\lambda$ for $m=0$.
+W: Put in the numbers :: $2\times1.33\times100=266\U{nm}$, so $\lambda=2\times266$.
+A: \lambda=532\U{nm}\ \text{(green)}
+T: Film is much thinner than $\lambda$ | Black. No path difference, but one flip: they cancel
+T: Film lies on glass (higher index below) | Two flips. The bright and dark rules swap
+T: Make it thicker | Longer wavelengths become bright, then the colours repeat
+T: Tilt the film | The path $2nt\cos\theta$ gets shorter, so the colour moves to blue
+C: Looking only at the path. Count the flips **first**.
+Q: Oil ($n=1.45$) floats on water ($n=1.33$). How many flips are there?
+N: Check air → oil, then oil → water. Which one goes up in index?
+K: One flip, at the top.
+
+--- Michelson interferometer and coherence
+I: Two runners start together, run to a wall and come back. Move one wall by one step and that runner needs two more steps.
+S: Moving a mirror changes the path by twice as much, and every whole wavelength makes one fringe pass.
+F: 2\,\Delta x=N\lambda,\qquad L_c\approx\frac{\lambda^2}{\Delta\lambda}
+P: $\Delta x$ | how far the mirror moves
+P: $N$ | number of fringes that pass
+P: $L_c$ | coherence length: the largest path difference that still gives fringes
+P: $\Delta\lambda$ | how wide the range of colours is
+E: A mirror moves by $0.10\U{mm}$ and 400 fringes pass. What is the wavelength?
+W: Double the distance :: Light goes there and back. $2\times0.10=0.20\U{mm}$.
+W: Divide by the fringes :: Each fringe is one wavelength of path. $0.20\U{mm}/400=5.0\times10^{-4}\U{mm}$.
+A: \lambda=500\U{nm}
+T: Use a longer wavelength | Fewer fringes for the same motion
+T: White light | Fringes only when both arms are equal within about $1\U{\mu m}$
+T: Spectrum twice as wide | Coherence length halved. The colours get out of step sooner
+C: Forgetting the 2. One fringe is only $\lambda/2$ of mirror motion.
+Q: $\lambda=600\U{nm}$. How far must the mirror move for one fringe?
+N: Light goes there and back.
+K: $300\U{nm}$.
+
+## fabry-perot
+--- The Fabry–Perot cavity
+I: Sing in the shower and some notes suddenly boom. The room likes notes whose waves fit between the walls.
+S: Light between two mirrors builds up only if a round trip holds a whole number of waves, and only then does it get through.
+F: \Delta\nu_{FSR}=\frac c{2nL},\qquad \mathcal F=\frac{\pi\sqrt R}{1-R},\qquad \delta\nu=\frac{\Delta\nu_{FSR}}{\mathcal F}
+G: optics-chart-1
+P: $\Delta\nu_{FSR}$ | free spectral range: distance between two peaks
+P: $\mathcal F$ | finesse: how sharp the peaks are
+P: $\delta\nu$ | width of one peak
+P: $R$ | part of the light that each mirror reflects
+P: $L,\ n$ | length of the cavity and index inside
+R: Light stays inside for about $\tau=1/(2\pi\,\delta\nu)$. Narrow peak = long stay.
+R: Between the peaks the transmission falls to $1/(1+F)$ with $F=4R/(1-R)^2$.
+E: $L=1.0\U{cm}$, air inside, $R=0.98$. How wide is one peak?
+W: Spacing first :: The length sets it. $3\times10^8/(2\times0.01)=1.5\times10^{10}\U{Hz}=15\U{GHz}$.
+W: Then finesse :: The mirrors set it. $\pi\sqrt{0.98}/0.02=156$.
+W: Divide :: Sharper peaks are thinner. $15\U{GHz}/156$.
+A: \delta\nu=96\U{MHz}
+T: Double the length | Peaks twice as close and twice as narrow. Finesse stays
+T: Better mirrors | Sharper peaks. The spacing does not change
+T: Fill it with glass ($n=1.5$) | Spacing $1.5$ times smaller, because light is slower
+T: $R\to0$ | No peaks. All colours pass
+C: Using $L$ for a round trip. It is $2L$.
+Q: You halve the length of the cavity. What happens to the peak spacing?
+N: $L$ is under the line.
+K: It doubles.
+
+## diffraction
+--- One slit
+I: Sound spreads through an open door, so you hear people around the corner. Light does the same if the gap is tiny.
+S: Squeeze light through a narrow slit and it fans out. The narrower the slit, the wider the fan.
+F: a\sin\theta=m\lambda\ \text{(dark)},\qquad \text{full width of the centre}=\frac{2\lambda L}a
+G: optics-chart-2
+P: $a$ | width of the slit
+P: $\theta$ | direction of a dark line
+P: $m$ | $\pm1,\pm2,\dots$, never 0
+P: $L$ | distance to the screen, or $f$ if a lens makes the pattern
+R: The full curve is $I=I_0(\sin\beta/\beta)^2$ with $\beta=\pi a\sin\theta/\lambda$.
+R: This holds far away, $L\gg a^2/\lambda$.
+E: $\lambda=500\U{nm}$, $a=0.10\U{mm}$, $L=1.0\U{m}$. How wide is the bright centre?
+W: Change to metres :: $\lambda=5\times10^{-7}\U{m}$, $a=10^{-4}\U{m}$.
+W: From the centre to the first dark line :: $\lambda L/a=5\times10^{-7}/10^{-4}=5\times10^{-3}\U{m}$.
+W: Double it :: The bright band reaches both ways ← →.
+A: 10\U{mm}
+T: Halve the slit | Band twice as wide and dimmer
+T: Very wide slit | Almost no spreading. You see a normal shadow
+T: Red instead of blue | Wider band
+C: Using $m\lambda$ for bright. For **one** slit, $m\lambda$ means **dark**.
+Q: The slit is made three times wider. What happens to the bright band?
+N: $a$ is under the line.
+K: It gets three times narrower.
+
+--- The grating
+I: One voice in a choir can be a little off. With thousands of voices, only the exact note is loud.
+S: A grating is a double slit with thousands of slits, so the bright lines are very sharp and split the colours.
+F: d\sin\theta=m\lambda,\qquad \frac\lambda{\Delta\lambda}=mN
+P: $d$ | distance between two lines
+P: $m$ | order
+P: $N$ | number of lines that the light hits
+P: $\Delta\lambda$ | smallest colour difference you can still separate
+E: A grating has 500 lines per mm. At which angle is green light ($500\U{nm}$) in first order?
+W: Find d :: The formula needs the distance, not the number of lines. $d=1\U{mm}/500=2000\U{nm}$.
+W: Find the sine :: $\sin\theta=500/2000=0.25$.
+W: Undo the sine :: $\theta=\sin^{-1}(0.25)$.
+A: \theta=14.5^\circ
+T: More lines per mm | $d$ is smaller, so larger angles
+T: Second order | $\sin\theta$ doubles to $0.5$, so $30^\circ$
+T: More lines are lit | Same angles, but sharper lines
+T: $\lambda>d$ | No first order. $\sin\theta$ can't be above 1
+C: Rounding up the highest order. $d/\lambda=2.8$ means 2 orders, not 3.
+Q: $d=2000\U{nm}$ and $\lambda=600\U{nm}$. What is the highest order?
+N: Divide $d$ by $\lambda$ and round **down**.
+K: $3.33\to3$.
+
+--- How small can we see?
+I: From far away, the two headlights of a car look like one. Closer, you see two.
+S: Every lens turns a point into a small blurred disk, and two points closer than the disk look like one.
+F: \theta_{min}=\frac{1.22\,\lambda}D,\qquad \Delta x=\frac{0.61\,\lambda}{\mathrm{NA}}
+P: $\theta_{min}$ | smallest angle you can separate, in radians (telescope)
+P: $D$ | diameter of the lens
+P: $\Delta x$ | smallest detail you can see (microscope)
+P: $\mathrm{NA}$ | how wide a cone of light the lens collects
+E: A telescope has $D=0.10\U{m}$ and uses $500\U{nm}$. What is its smallest angle?
+W: Same units :: $\lambda=5\times10^{-7}\U{m}$.
+W: Put in :: $1.22\times5\times10^{-7}/0.10$. The size of the lens is under the line, so a big lens is good.
+A: \theta_{min}=6.1\times10^{-6}\U{rad}
+T: Double $D$ | Twice as sharp
+T: Blue instead of red | Sharper, because $\lambda$ is shorter
+T: Oil under a microscope | Larger NA, so smaller details
+T: Magnify the picture more | Not sharper. You only get a bigger blur
+C: Using the radius. $D$ is the diameter.
+Q: You use half the wavelength and twice the diameter. How does $\theta_{min}$ change?
+N: Each change halves it.
+K: It becomes one quarter.
+
+## polarisation
+--- Polarisers and Malus's law
+I: Shake a rope through a fence with upright gaps. Up–down waves (↕) pass. Sideways waves (↔) are stopped.
+S: A polariser lets through only the part of the light that shakes along its axis.
+F: I=I_0\cos^2\theta
+P: $I_0$ | brightness of the polarised light that arrives
+P: $\theta$ | angle between the light's direction of shaking and the polariser axis
+P: $I$ | brightness that gets through
+R: Unpolarised light shakes in all directions. The first polariser always leaves half: $I_0/2$.
+R: After a polariser the light shakes along that polariser's axis.
+E: Unpolarised light $I_0$ meets two polarisers that are $60^\circ$ apart. What comes out?
+W: First polariser :: The light is unpolarised, so half is left: $I_0/2$. Now it shakes along axis 1.
+W: Second polariser :: Now Malus works. $\cos^260^\circ=0.25$.
+W: Multiply :: $\frac12\times0.25=0.125$.
+A: I=I_0/8
+T: Both axes the same ($0^\circ$) | $I_0/2$. The second one does nothing
+T: Crossed ($90^\circ$) | $0$. Dark
+T: Put a third one at $45^\circ$ between crossed ones | $I_0/8$. It turns the light on the way, so more filters give more light
+T: Light is already polarised along axis 1 | No first $\frac12$. All of it passes polariser 1
+C: Measuring every angle from the start. Measure from the **last** polariser.
+Q: Polarised light meets a polariser at $45^\circ$. How much gets through?
+N: $\cos45^\circ=0.707$. Square it.
+K: Half.
+
+--- Wave plates
+I: Two runners start side by side, one on grass and one on a track. At the end one is a bit behind, but both are still there.
+S: A wave plate slows one part of the light, so the two parts come out of step. No light is lost.
+F: \text{delay in waves}=\frac{|n_e-n_o|\,t}\lambda
+P: $n_e,\ n_o$ | index for the two directions of shaking in the crystal
+P: $t$ | thickness of the plate
+P: $\lambda$ | wavelength in air
+R: $\frac14$ wave = quarter-wave plate. $\frac12$ wave = half-wave plate.
+R: Circular light: two equal parts, a quarter wave apart. The field goes round ↻.
+E: How thick is a quartz half-wave plate at $633\U{nm}$? The index difference is $0.0091$.
+W: Set the delay :: Half-wave means $\frac12$. So $0.0091\,t=633/2=316.5\U{nm}$.
+W: Solve for t :: $t=316.5/0.0091=34\,800\U{nm}$.
+A: t=34.8\U{\mu m}
+T: Half the thickness | A quarter-wave plate
+T: Double the thickness | A full wave: it does nothing
+T: Quarter-wave plate at $45^\circ$ | Linear light ↔ circular light
+T: Half-wave plate at the angle $\theta$ | Linear light turns by $2\theta$
+C: Thinking that the plate takes light away. A polariser does that. A plate only changes the timing.
+Q: A plate gives a delay of $42$ whole waves. What does it do to the light?
+N: Only the part after the decimal point matters.
+K: Nothing. It is a full-wave plate.
+
+--- Brewster's angle
+I: Polarised sunglasses cut the glare from a wet road. The road itself has already sorted the light.
+S: At one special angle, light that shakes in the plane of the rays is not reflected at all.
+F: \tan\theta_B=\frac{n_2}{n_1}
+G: optics-chart-3
+P: $\theta_B$ | Brewster's angle, from the normal
+P: $n_1$ | index where the light comes from
+P: $n_2$ | index of the material it hits
+R: $p$ light shakes in the plane of the rays. $s$ light shakes at right angles to it.
+R: Straight on, a surface reflects $R=\left(\frac{n_1-n_2}{n_1+n_2}\right)^2$. For glass this is $4\%$.
+E: Find Brewster's angle for glass ($n=1.50$) in air.
+W: Put in the numbers :: $\tan\theta_B=1.50/1$.
+W: Undo the tangent :: $\theta_B=\tan^{-1}(1.50)$.
+W: Check :: The refracted ray must be at $90^\circ$ to the reflected one, so its angle is $90^\circ-56.3^\circ=33.7^\circ$. Snell agrees.
+A: \theta_B=56.3^\circ
+T: Water instead of glass | $53.1^\circ$, because $n$ is smaller
+T: From glass to air | $33.7^\circ$. The fraction turns over
+T: Light is only $s$ | Some light is still reflected. Brewster works for $p$ only
+C: Using sine. Brewster needs the **tangent**, the critical angle needs the sine.
+Q: Unpolarised light hits glass at $\theta_B$. How is the reflected light polarised?
+N: One kind is missing in the reflection. Which one is left?
+K: It is all $s$ light.
+
+## gaussian
+--- The shape of a laser beam
+I: Water from a hose is narrow at first and then opens up. A laser beam does the same, just much more slowly.
+S: A laser beam has a narrowest place, the waist, and from there it slowly opens into a cone.
+F: w(z)=w_0\sqrt{1+\left(\frac z{z_R}\right)^2},\qquad z_R=\frac{\pi w_0^2}\lambda,\qquad \theta=\frac\lambda{\pi w_0}
+P: $w_0$ | radius of the beam at the waist
+P: $w(z)$ | radius at the distance $z$ from the waist
+P: $z_R$ | Rayleigh range: how far the beam stays nearly parallel
+P: $\theta$ | half angle of the cone far away
+R: “Radius” means where the brightness has dropped to $13.5\%$ of the middle.
+E: A beam with $\lambda=1064\U{nm}$ has $w_0=1.0\U{mm}$. How far does it stay nearly parallel?
+W: Which formula? :: “Nearly parallel” is what $z_R$ tells us.
+W: Put in metres :: $$z_R=\frac{\pi(10^{-3})^2}{1.064\times10^{-6}}=2.95\U{m}$$
+A: z_R=2.95\U{m}
+T: Double the waist | $z_R$ is $4$ times longer and the beam opens half as fast
+T: $z=z_R$ | Radius is $1.41\,w_0$ and the middle is half as bright
+T: $z$ much larger than $z_R$ | Simple cone: $w=\theta z$
+T: Shorter wavelength | It opens more slowly
+C: Mixing radius and diameter, or half angle and full angle.
+Q: You make the waist half as big. Does the beam open faster or slower?
+N: $w_0$ is under the line in the formula for $\theta$.
+K: Twice as fast.
+
+--- Focusing a laser
+I: Hold a magnifying glass in the Sun. A big glass that catches a wide beam makes a tiny, very hot spot.
+S: A lens squeezes a wide beam into a tiny spot. The wider the beam, the smaller the spot.
+F: w_0'=\frac{\lambda f}{\pi w}
+P: $w_0'$ | radius of the small spot
+P: $f$ | focal length of the lens
+P: $w$ | radius of the beam at the lens
+E: $\lambda=633\U{nm}$, $w=1.0\U{mm}$, $f=50\U{mm}$. How small is the spot?
+W: Change to metres :: $6.33\times10^{-7}$, $10^{-3}$ and $0.050$.
+W: Put in :: $$w_0'=\frac{6.33\times10^{-7}\times0.050}{\pi\times10^{-3}}=1.0\times10^{-5}\U{m}$$
+A: w_0'=10\U{\mu m}
+T: Beam twice as wide | Spot half as big
+T: Shorter focal length | Smaller spot
+T: Blue light | Smaller spot, because $\lambda$ is shorter
+C: Thinking a thin beam gives a small spot. It gives a **large** one. That is why people widen the beam first.
+Q: You double both $f$ and $w$. What happens to the spot?
+N: One is on top, one is below.
+K: Nothing changes.

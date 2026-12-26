@@ -1,0 +1,115 @@
+{
+ "optics-chart-1": {
+  "alt": "Transmission of a Fabry–Perot cavity against round-trip phase. All curves reach 1 at whole numbers. With mirror reflectivity 0.3 the peaks are broad, with 0.7 narrower, and with 0.95 very sharp."
+ },
+ "optics-chart-2": {
+  "alt": "Single-slit intensity. A tall central peak with zeros at plus and minus 1, 2 and 3, and small side peaks below 5 percent."
+ },
+ "optics-chart-3": {
+  "alt": "Reflectance of glass against angle of incidence. The s curve rises steadily from 4 percent to 1. The p curve falls to zero at 56.3 degrees, then rises to 1 at 90 degrees."
+ },
+ "waves-chart-1": {
+  "alt": "Displacement against time for three oscillators released from rest. The underdamped one swings with shrinking amplitude, the critical one returns fastest without crossing zero, the overdamped one returns slowly."
+ },
+ "waves-chart-2": {
+  "alt": "Amplitude of a driven oscillator against drive frequency. For Q of 10 there is a sharp peak of height 10 at resonance, for Q of 4 a peak of height 4, and for Q of 1 only a low hump."
+ },
+ "em-chart-1": {
+  "alt": "Path of the proton in crossed fields: a cycloid with three arches, each 6.56 cm long and 2.09 cm high."
+ },
+ "fourier-chart-1": {
+  "alt": "A square wave with its 2-term and 6-term Fourier sums. The 6-term sum follows the wave closely but overshoots near the edges."
+ },
+ "fourier-chart-2": {
+  "alt": "The sinc function: height 1 at zero, crossing zero at every whole number except zero."
+ },
+ "fourier-chart-3": {
+  "alt": "Double-slit pattern: narrow fringes 2.5 mm apart inside a wide envelope with zeros at plus and minus 10 mm. The fourth fringe is missing."
+ },
+ "fourier-chart-4": {
+  "alt": "Low-pass filter gain in decibels on a logarithmic frequency axis: flat near 0 dB, minus 3 dB at the cut-off, then falling 20 dB per decade."
+ },
+ "quantum-chart-1": {
+  "alt": "Probability density of the first three states in a box. State 1 has one peak in the middle, state 2 has two peaks, state 3 has three."
+ },
+ "quantum-chart-2": {
+  "alt": "Laser diode output against current: almost zero up to 10 mA, then a straight rise to 45 mW at 60 mA. The operating point is at 50 mA and 36 mW."
+ },
+ "optics-fig-1": {
+  "component": "FlowOptics",
+  "alt": "Flowchart: how to choose the optics model.",
+  "sha": "7d11cbfb"
+ },
+ "optics-fig-2": {
+  "component": "LensRays",
+  "alt": "A converging lens. A ray parallel to the axis bends through the focal point F′. A ray through the lens centre goes straight. They meet at the tip of the inverted image.",
+  "sha": "9186495b"
+ },
+ "waves-fig-1": {
+  "component": "FlowOde",
+  "alt": "Flowchart: how to solve a differential equation.",
+  "sha": "c2176c41"
+ },
+ "waves-fig-2": {
+  "component": "CoupledMasses",
+  "alt": "Wall, spring k, mass m, spring k c, mass m, spring k, wall, all in one line.",
+  "sha": "45a67d24"
+ },
+ "em-fig-1": {
+  "component": "FlowCharge",
+  "alt": "Flowchart: which motion follows from which fields.",
+  "sha": "c037aceb"
+ },
+ "fourier-fig-1": {
+  "component": "FlowFourier",
+  "alt": "Flowchart: series or transform, and how to find it.",
+  "sha": "769ebde8"
+ },
+ "fourier-fig-2": {
+  "component": "RcCircuit",
+  "alt": "A voltage source drives a resistor R in series with a capacitor C. The output voltage is taken across the capacitor.",
+  "sha": "e8f62d7f"
+ },
+ "quantum-fig-1": {
+  "component": "FlowSchrodinger",
+  "alt": "Flowchart: how to solve a Schrödinger problem with regions of constant potential.",
+  "sha": "c4acd26d"
+ },
+ "quantum-fig-2": {
+  "component": "ThreeProcesses",
+  "alt": "Three two-level diagrams. Absorption: a photon arrives and the atom goes up. Spontaneous emission: the atom goes down and one photon leaves. Stimulated emission: one photon arrives, the atom goes down, and two photons leave.",
+  "sha": "54a2858e"
+ },
+ "BlockSprings": {
+  "component": "BlockSprings",
+  "alt": "A block M between two walls. The left spring has the constant K, the right spring 2K."
+ },
+ "TwoBeads": {
+  "component": "TwoBeads",
+  "alt": "A string between two fixed ends with two beads. The three pieces have the length a. The beads are at the heights y1 and y2."
+ },
+ "BentWire": {
+  "component": "BentWire",
+  "alt": "Left: a straight vertical wire with current I up, and a point X at the distance R to its right. Right: the lower half of the wire is vertical, the upper half runs to the left, away from X."
+ },
+ "FallingLoop": {
+  "component": "FallingLoop",
+  "alt": "A region with a magnetic field into the page. Loop I enters it from above, loop II is completely inside, loop III leaves it at the bottom."
+ },
+ "FibreRay": {
+  "component": "FibreRay",
+  "alt": "A ray enters a fibre from air at the angle theta a, is bent towards the axis, and is reflected totally at the wall between core n1 and cladding n2."
+ },
+ "DoubleSlit": {
+  "component": "DoubleSlit",
+  "alt": "Two slits at the distance d. Two parallel rays leave at the angle theta. The lower one has the extra path d sin theta."
+ },
+ "ThinFilm": {
+  "component": "ThinFilm",
+  "alt": "A film of thickness t and index n between air and another material. One ray is reflected at the top, one at the bottom."
+ },
+ "PnBands": {
+  "component": "PnBands",
+  "alt": "Energy bands of a p-n junction. Both bands are higher on the p side and go down to the n side. The Fermi level is a flat line."
+ }
+}

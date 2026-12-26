@@ -1,0 +1,81 @@
+\begin{prob}{Shortest pulse from a broad laser}
+\meta{topic=pulses; difficulty=2; value=9.41; tol=0.02; unit=fs; idea=Turn the width in wavelength into a width in frequency. Then use the product $0.441$.; mistake=Using $\Delta\nu=c/\Delta\lambda$. The right formula is $\Delta\nu=c\,\Delta\lambda/\lambda^2$.}
+A laser at $800\U{nm}$ has a spectrum with a full width at half maximum of $100\U{nm}$. Take a Gaussian shape. What is the shortest possible pulse (intensity FWHM), in fs?
+\sol
+\step{Width in frequency.} From $\nu=c/\lambda$ the size of a small change is $\Delta\nu=c\,\Delta\lambda/\lambda^2$: \[\Delta\nu=\frac{2.998\times10^8\times100\times10^{-9}}{(800\times10^{-9})^2}=4.68\times10^{13}\U{Hz}.\]
+\step{Shortest pulse.} For a Gaussian $\Delta\nu\,\Delta t\ge0.441$: \[\Delta t=\frac{0.441}{4.68\times10^{13}}=9.41\times10^{-15}\U{s}.\]
+\step{Check.} One period of $800\U{nm}$ light is $\lambda/c=2.67\U{fs}$. The pulse has only about 3.5 cycles.
+\ans{About $9.41\U{fs}$. A real pulse has this length only if all frequencies are in phase.}
+\end{prob}
+
+\begin{prob}{Spectrum of a modulated wave}
+\meta{topic=transform; difficulty=2; idea=Turn the product of two cosines into a sum. Each term is one line in the spectrum.; mistake=Thinking that the modulation frequency itself appears in the spectrum. Only the carrier and the two side lines appear.}
+A carrier is modulated: $x(t)=A(1+m\cos\Omega t)\cos\omega_0t$. Here $f_0=1.0\U{MHz}$, $\Omega/2\pi=5.0\U{kHz}$ and $m=0.50$. (a) Which frequencies does $x$ contain? (b) What bandwidth is needed? (c) What fraction of the average power is in the side lines?
+\sol
+\step{Product to sum.} Use $\cos a\cos b=\frac12\cos(a+b)+\frac12\cos(a-b)$:
+\[x=A\cos\omega_0t+\frac{mA}2\cos(\omega_0+\Omega)t+\frac{mA}2\cos(\omega_0-\Omega)t.\]
+\step{Frequencies.} The carrier is at $1.000\U{MHz}$. The side lines are at $1.005\U{MHz}$ and $0.995\U{MHz}$. The bandwidth is $2\times5.0=10\U{kHz}$.
+\step{Power.} A cosine with amplitude $a$ has average power proportional to $a^2/2$. Carrier: $A^2/2$. Two side lines: $2\times\frac12\left(\frac{mA}2\right)^2=\frac{m^2A^2}4$.
+\step{Fraction.} \[\frac{m^2/4}{1/2+m^2/4}=\frac{m^2}{2+m^2}=\frac{0.25}{2.25}=0.111.\]
+\ans{Lines at $0.995$, $1.000$ and $1.005\U{MHz}$, bandwidth $10\U{kHz}$, and $11.1\%$ of the power in the side lines.}
+\end{prob}
+
+\begin{prob}{High-pass filter}
+\meta{topic=circuits; difficulty=1; value=0.100; tol=0.02; idea=The output is taken across $R$. Use the voltage divider with impedances.; mistake=Using the low-pass formula. Check the limits: a high-pass gives zero at zero frequency.}
+A capacitor $C=100\U{nF}$ is in series with a resistor $R=1.6\U{k\Omega}$. The output is taken across $R$. Find the gain $|H|$ at $100\U{Hz}$.
+\sol
+\step{Transfer function.} \[H=\frac R{R+\dfrac1{i\omega C}}=\frac{i\omega RC}{1+i\omega RC},\qquad|H|=\frac{\omega RC}{\sqrt{1+(\omega RC)^2}}.\]
+\step{Cut-off.} \[f_c=\frac1{2\pi RC}=\frac1{2\pi\times1.6\times10^3\times100\times10^{-9}}=995\U{Hz}.\]
+\step{Gain.} $\omega RC=f/f_c=100/995=0.1005$, so \[|H|=\frac{0.1005}{\sqrt{1+0.0101}}=0.100.\]
+In decibel this is $20\log_{10}0.100=-20\U{dB}$.
+\ans{$|H|=0.100$, which is $-20\U{dB}$.}
+\end{prob}
+
+\begin{prob}{Spectrum of a pulse train}
+\meta{topic=pulses; difficulty=3; idea=Repeating in time makes the spectrum into sharp lines. The single pulse sets the envelope of the lines.; mistake=Mixing the two widths. The repetition rate sets the line spacing and the pulse length sets the total width.}
+A mode-locked laser emits Gaussian pulses of $100\U{fs}$ (intensity FWHM) at a rate of $80\U{MHz}$. The average power is $1.0\U{W}$. Find (a) the spacing of the lines in the spectrum and the length of the laser cavity in air, (b) the number of lines inside the half width, (c) the energy of one pulse and its approximate peak power.
+\sol
+\step{Line spacing.} The signal repeats after $T=1/f_{rep}$. A periodic signal has a Fourier \emph{series}: only lines at multiples of $1/T$. So the spacing is $80\U{MHz}$.
+\step{Cavity length.} One pulse goes around the cavity once per period: $2L=cT$. \[L=\frac c{2f_{rep}}=\frac{2.998\times10^8}{2\times80\times10^6}=1.87\U{m}.\]
+\step{Envelope.} One pulse has the bandwidth $\Delta\nu=0.441/\Delta t=0.441/(100\times10^{-15})=4.41\times10^{12}\U{Hz}$.
+\step{Number of lines.} \[N=\frac{4.41\times10^{12}}{80\times10^6}=5.5\times10^4.\]
+\step{Energy and peak power.} The energy of a pulse is $\bar P/f_{rep}=1.0/(80\times10^6)=1.25\times10^{-8}\U{J}$. Its peak power is about \[\frac{1.25\times10^{-8}}{100\times10^{-15}}=1.25\times10^5\U{W}.\]
+For a true Gaussian the factor $0.94$ gives $1.2\times10^5\U{W}$.
+\ans{(a) $80\U{MHz}$ and $L=1.87\U{m}$. (b) About $5.5\times10^4$ lines. (c) $12.5\U{nJ}$ and about $0.12\U{MW}$.}
+\end{prob}
+
+\begin{mcq}{A delayed signal}
+\meta{topic=transform; difficulty=1; idea=The shift rule multiplies $X(\omega)$ by $e^{-i\omega t_0}$.; mistake=Mixing the two shift rules. A shift in time gives a phase. Multiplying by $e^{i\omega_0t}$ gives a shift in frequency.}
+A signal $x(t)$ has the spectrum $X(\omega)$. The signal is delayed by $t_0$. What happens to the spectrum?
+\opt{It moves to higher frequencies.}{A shift in frequency needs a multiplication by $e^{i\omega_0t}$ in time, not a delay.}
+\opt{Its size $|X|$ gets smaller.}{The extra factor has size 1, so $|X|$ does not change.}
+\opt{Nothing changes at all.}{$|X|$ stays the same, but the phase of $X$ changes. This is how the spectrum stores the delay.}
+\correct{$|X|$ stays the same and the phase changes by $-\omega t_0$.}{$X$ is multiplied by $e^{-i\omega t_0}$, a number of size 1.}
+\end{mcq}
+
+\begin{mcq}{Squeezing a pulse}
+\meta{topic=transform; difficulty=2; idea=Use $x(at)\to\frac1{|a|}X(\omega/a)$ with $a=2$.; mistake=Forgetting that the height of the spectrum also changes.}
+A pulse $x(t)$ is replaced by $x(2t)$, so it is half as long with the same height. What happens to its spectrum?
+\opt{Half as wide and twice as high.}{This is $x(t/2)$, a longer pulse.}
+\correct{Twice as wide and half as high.}{With $a=2$ the transform is $\frac12X(\omega/2)$. The value at $\omega=0$ is the area of the pulse, and that is halved.}
+\opt{Twice as wide with the same height.}{The value at $\omega=0$ is the area under the pulse. The pulse is shorter, so this value must fall.}
+\opt{Half as wide with the same height.}{Shorter in time always means wider in frequency.}
+\end{mcq}
+
+\begin{mcq}{Real and even}
+\meta{topic=transform; difficulty=2; idea=Split $e^{-i\omega t}$ into $\cos\omega t-i\sin\omega t$.; mistake=Thinking that every real signal has a real spectrum. It must also be even.}
+A signal $x(t)$ is real and even, $x(-t)=x(t)$. What can you say about $X(\omega)$?
+\correct{It is real and even.}{The part with $\sin\omega t$ is odd and integrates to zero. What is left, $\int x\cos\omega t\dd t$, is real and does not change when $\omega\to-\omega$.}
+\opt{It is imaginary and odd.}{This is true for a real and \emph{odd} signal, where only the sine part is left.}
+\opt{It is real and odd.}{$\cos\omega t$ is even in $\omega$, so the result is even.}
+\opt{It is complex in general.}{This is true for a real signal without symmetry. Here the imaginary part is zero.}
+\end{mcq}
+
+\begin{mcq}{Gain of an op-amp}
+\meta{topic=circuits; difficulty=1; idea=The two inputs have the same voltage, and $R_1$ and $R_f$ form a voltage divider.; mistake=Using the inverting formula $-R_f/R_1$ for the non-inverting circuit.}
+The signal goes to the $+$ input of an ideal op-amp. The $-$ input is joined to ground by $R_1=10\U{k\Omega}$ and to the output by $R_f=90\U{k\Omega}$. What is the voltage gain?
+\opt{$-9$}{This is the gain of the inverting circuit, with the signal at the $-$ input.}
+\opt{$9$}{The divider gives $V_-=V_{out}R_1/(R_1+R_f)$. The 1 is missing: the gain is $1+R_f/R_1$.}
+\correct{$10$}{$V_{in}=V_{out}\,R_1/(R_1+R_f)$, so $V_{out}/V_{in}=1+90/10=10$.}
+\opt{$0.1$}{This is the fraction that goes back to the input. The gain is its inverse.}
+\end{mcq}

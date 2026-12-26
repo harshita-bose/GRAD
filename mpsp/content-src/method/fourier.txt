@@ -1,0 +1,502 @@
+=== fourier-01
+I: A square wave jumps between $+1$ and $-1$. We ask which pure tones you must add to build it.
+F: b_n=\frac2T\int_0^Tx(t)\sin(n\omega_0t)\,\dd t
+P: $b_n$ | how much of the $n$-th sine is in the signal
+P: $T$ | period
+P: $\omega_0=2\pi/T$ | base frequency
+U: Look for symmetry first. Odd means only sines.
+U: Do half a period and double it.
+U: Look at even and odd $n$ separately.
+W: Symmetry :: The wave is odd (left side is the upside-down mirror of the right), so there are no cosines.
+W: Integral :: Both halves give the same, so take the first half twice: $$b_n=\frac4T\int_0^{T/2}\sin(n\omega_0t)\,\dd t=\frac2{n\pi}(1-\cos n\pi)$$
+W: Even or odd :: $\cos n\pi=(-1)^n$. Even $n$: $1-1=0$. Odd $n$: $1+1=2$, so $b_n=4/n\pi$.
+W: The series :: $$x=\frac4\pi\left(\sin\omega_0t+\tfrac13\sin3\omega_0t+\tfrac15\sin5\omega_0t+\dots\right)$$
+W: The sum :: Put in $t=T/4$, where $x=1$. The sines are $1,-1,1,\dots$ so $1=\frac4\pi\left(1-\frac13+\frac15-\dots\right)$. The sum is $\pi/4$.
+H: $n$ | $b_n$
+T: 1 | $4/\pi=1.27$
+T: 2 | $0$
+T: 3 | $4/3\pi=0.42$
+T: 5 | $4/5\pi=0.25$
+R: Signals with jumps have terms that fall as $1/n$.
+C: The second half has $x=-1$. With $+1$ everywhere you would get zero.
+
+=== fourier-m01
+I: The signals are already made of pure tones. We only have to rewrite them and read off the numbers.
+F: \cos\phi=\frac{e^{i\phi}+e^{-i\phi}}2,\qquad \sin\phi=\frac{e^{i\phi}-e^{-i\phi}}{2i}
+P: $c_k$ | the number in front of $e^{ik\omega_0t}$
+P: $\omega_0$ | base frequency of the signal
+P: $1/i$ | the same as $e^{-i\pi/2}$, a turn by $-90^\circ$
+U: Replace sine and cosine by exponentials.
+U: Collect what stands in front of each one.
+W: Signal (a) :: Here $\omega_0=10\pi$: $$x=\frac{e^{i\pi/6}}{2i}e^{i\omega_0t}-\frac{e^{-i\pi/6}}{2i}e^{-i\omega_0t}$$
+W: Simplify (a) :: $\frac1i$ turns by $-\pi/2$, and $\pi/6-\pi/2=-\pi/3$. So $c_1=\frac12e^{-i\pi/3}$ and $c_{-1}=\frac12e^{i\pi/3}$.
+W: Signal (b) :: Here $\omega_0=2\pi$ and $x=1+\frac12e^{i\omega_0t}+\frac12e^{-i\omega_0t}$. So $c_0=1$ and $c_{\pm1}=\frac12$.
+H: Signal | Coefficients
+T: (a) | $c_{\pm1}=\frac12e^{\mp i\pi/3}$
+T: (b) | $c_0=1$, $c_{\pm1}=\frac12$
+R: For a real signal $c_{-1}$ is the mirror image (conjugate) of $c_1$. And $c_0$ is the average.
+C: Don't start long integrals. A sum of sines already is its own Fourier series.
+
+=== fourier-02
+I: A switch is on for a time $T$ and then off. We ask which frequencies this short block contains.
+F: X(\omega)=\int_{-T/2}^{T/2}e^{-i\omega t}\,\dd t=\frac{2\sin(\omega T/2)}\omega
+P: $T$ | length of the pulse
+P: $X(\omega)$ | its spectrum
+P: $X(0)$ | area of the pulse
+U: Integrate only where the pulse is on.
+U: Use $e^{i\alpha}-e^{-i\alpha}=2i\sin\alpha$.
+U: Zeros are where the sine is zero.
+W: Integrate :: $$X=\frac{e^{i\omega T/2}-e^{-i\omega T/2}}{i\omega}$$
+W: Make it a sine :: The top is $2i\sin(\omega T/2)$ and the $i$ cancels.
+W: Value at zero :: For small angles $\sin x\approx x$, so $X(0)=T$. That is the area (height 1 times length $T$).
+W: First zero :: $\omega T/2=\pi$ gives $\omega=2\pi/T$, so $f=1/T=1/(1.0\U{\mu s})=1.0\U{MHz}$.
+T: $X(0)$ | $T$
+T: First zero in $\omega$ | $2\pi/T$
+T: First zero in $f$ | $1.0\U{MHz}$
+R: Always check that $X(0)$ equals the area. It catches most mistakes.
+C: The first zero is $f=1/T$. Written with $\omega$ there is an extra $2\pi$.
+
+=== fourier-05
+I: A tone is switched on for a short time only. Because it is short, its frequency becomes a bit blurred.
+F: x(t)\cos\omega_0t\ \to\ \tfrac12X(\omega-\omega_0)+\tfrac12X(\omega+\omega_0)
+P: $\omega_0$ | frequency of the tone
+P: $X$ | spectrum of the on–off window, $2\sin(\omega T/2)/\omega$
+P: $\tfrac12$ | the tone is shared between $+\omega_0$ and $-\omega_0$
+U: Take the spectrum of the window.
+U: Make two copies of half size.
+U: Slide one to $+\omega_0$ and one to $-\omega_0$.
+W: Split the cosine :: $\cos\omega_0t=\frac12e^{i\omega_0t}+\frac12e^{-i\omega_0t}$.
+W: Slide the window spectrum :: $$X(\omega)=\frac{\sin[(\omega-\omega_0)T/2]}{\omega-\omega_0}+\frac{\sin[(\omega+\omega_0)T/2]}{\omega+\omega_0}$$
+W: Read it :: Two humps at $\pm\omega_0$ ← →. Each has the height $T/2$ (for many swings in the burst) and ends $2\pi/T$ away from its centre.
+H: Burst | Spectrum
+T: Longer | sharper humps
+T: Shorter | wider humps
+T: Never ends | two sharp lines
+R: A tone is only perfectly sharp if it lasts for ever.
+C: Don't forget the hump at $-\omega_0$ and the $\frac12$ in the height.
+
+=== fourier-06
+I: Slide one block over another and the overlap grows and shrinks like a triangle. That turns a hard transform into an easy square.
+F: x*h\to X\,H,\qquad \int|x|^2\,\dd t=\frac1{2\pi}\int|X|^2\,\dd\omega
+P: $*$ | convolution: slide one signal over the other and measure the overlap
+P: second formula | Parseval: the energy is the same in time and in frequency
+U: (a) Write the triangle as block $*$ block.
+U: (b) Use Parseval on one block and solve for the integral.
+W: Triangle :: Two blocks of length $T$ overlap fully (overlap $T$) and then less and less. So the triangle has height $T$ and base $2T$.
+W: Multiply :: $$X=\left[\frac{2\sin(\omega T/2)}\omega\right]^2$$ Check: $X(0)=T^2$, and the area is $\frac12\times2T\times T=T^2$.
+W: Parseval for one block :: Left side: $T$. Right side: $\frac1{2\pi}\int\frac{4\sin^2(\omega T/2)}{\omega^2}\,\dd\omega$.
+W: Substitute $s=\omega T/2$ :: The right side becomes $\frac T\pi\int\frac{\sin^2s}{s^2}\,\dd s$.
+W: Compare :: $T=\frac T\pi\times$ (integral), so the integral is $\pi$.
+T: Transform of the triangle | $[2\sin(\omega T/2)/\omega]^2$
+T: $X(0)$ | $T^2$
+T: The integral | $\pi$
+R: Convolution in time becomes plain multiplication in frequency.
+C: Don't lose the $1/2\pi$ in Parseval.
+
+=== fourier-07
+I: A leaky tank is filled by a flow that dies away. In frequency language the equation is just algebra.
+F: \dot y\to i\omega Y,\qquad e^{-at}u(t)\to\frac1{a+i\omega}
+P: $u(t)$ | step: 0 before $t=0$, 1 after
+P: $Y$ | spectrum of the answer $y$
+P: $a$ | how fast the exponential falls
+U: Replace the slope by $i\omega$.
+U: Solve for $Y$.
+U: Split into simple fractions and go back.
+W: Transform :: $(i\omega+2)Y=\dfrac1{1+i\omega}$, so $Y=\dfrac1{(1+i\omega)(2+i\omega)}$.
+W: Split :: $Y=\dfrac1{1+i\omega}-\dfrac1{2+i\omega}$. Check the top: $(2+i\omega)-(1+i\omega)=1$.
+W: Go back :: Each piece is in the table: $y=(e^{-t}-e^{-2t})u(t)$.
+H: Time | Frequency
+T: $e^{-t}u(t)$ | $1/(1+i\omega)$
+T: $e^{-2t}u(t)$ | $1/(2+i\omega)$
+T: $y(t)$ | first minus second
+R: At $t=0$ the answer is $1-1=0$, as it must be for a system at rest.
+C: Don't stop at $Y$. The question asks for $y(t)$.
+
+=== fourier-x02
+I: This is AM radio. A slow sound changes the loudness of a fast radio wave, and two new lines appear beside the main one.
+F: \cos a\cos b=\tfrac12\cos(a+b)+\tfrac12\cos(a-b)
+P: $f_0$ | carrier, the fast wave, $1.0\U{MHz}$
+P: $\Omega/2\pi$ | the slow sound, $5.0\U{kHz}$
+P: $m$ | how strongly the loudness changes, $0.50$
+U: Multiply out and turn the product into a sum.
+U: Read the three frequencies.
+U: Power goes with amplitude squared, divided by 2.
+W: Product to sum :: $$x=A\cos\omega_0t+\frac{mA}2\cos(\omega_0+\Omega)t+\frac{mA}2\cos(\omega_0-\Omega)t$$
+W: Frequencies :: $1.000\U{MHz}$, $1.005\U{MHz}$ and $0.995\U{MHz}$. The width from the lowest to the highest is $10\U{kHz}$.
+W: Power :: Carrier: $A^2/2$. Both side lines together: $m^2A^2/4$.
+W: Fraction :: $$\frac{m^2}{2+m^2}=\frac{0.25}{2.25}=0.111$$
+H: Line | Amplitude
+T: $1.000\U{MHz}$ | $A$
+T: $1.005\U{MHz}$ | $0.25A$
+T: $0.995\U{MHz}$ | $0.25A$
+R: Bandwidth is twice the sound frequency. Only $11.1\%$ of the power carries the message.
+C: There is no line at $5\U{kHz}$. The sound only shows up as the distance of the side lines.
+
+=== fourier-x05
+I: Play the same song 5 seconds later. All the notes are the same, only the start is different.
+F: x(t-t_0)\ \to\ e^{-i\omega t_0}\,X(\omega)
+P: $t_0$ | delay
+P: $e^{-i\omega t_0}$ | an arrow of length 1. It turns but never stretches
+P: $|X|$ | how much of each tone there is
+U: Look at the extra factor.
+U: Its length is 1, so sizes stay. Its angle is $-\omega t_0$.
+W: Size :: $|e^{-i\omega t_0}|=1$, so $|X|$ stays the same.
+W: Phase :: The angle $-\omega t_0$ is added. Faster tones turn more.
+H: Quantity | After the delay
+T: $|X|$ | same
+T: Phase | changes by $-\omega t_0$
+R: The size tells you **which** tones. The phase tells you **when**.
+C: A delay does not shift the frequency. For that you must multiply by a tone.
+
+=== fourier-x06
+I: Play a recording at double speed. It is over in half the time and all tones go up.
+F: x(at)\ \to\ \frac1{|a|}\,X\!\left(\frac\omega a\right)
+P: $a$ | squeeze factor, here 2
+P: $X(\omega/a)$ | spectrum stretched by $a$
+P: $1/|a|$ | height goes down by $a$
+U: Put in $a=2$.
+U: Check with the area: $X(0)$ is the area of the pulse.
+W: Width :: $X(\omega/2)$ is twice as wide.
+W: Height :: The factor is $\frac12$. It makes sense, because half the length means half the area.
+H: Pulse | Spectrum
+T: Half as long | twice as wide
+T: Half the area | half as high
+R: Short in time means wide in frequency.
+C: Don't forget the height. It is easy to remember only the width.
+
+=== fourier-x07
+I: The signal looks the same in a mirror. This symmetry wipes out one half of the integral.
+F: X(\omega)=\int x\cos\omega t\,\dd t-i\int x\sin\omega t\,\dd t
+P: first part | real part, uses cosine (an even function)
+P: second part | imaginary part, uses sine (an odd function)
+U: Even times odd is odd, and an odd function adds up to zero.
+U: See what is left.
+W: Sine part :: $x$ is even, sine is odd. Left and right cancel, so this part is zero.
+W: Cosine part :: It is real. Changing $\omega$ to $-\omega$ does not change a cosine, so it is even.
+H: Signal | Spectrum
+T: Real and even | real and even
+T: Real and odd | imaginary and odd
+T: Real, no symmetry | complex
+R: Symmetry can save you half the work.
+C: Real is not enough for a real spectrum. It must also be even.
+
+=== fourier-m02
+I: Three basic signals: a click that comes late, a sound that dies away, and a tone that dies away.
+F: X(\omega)=\int x(t)\,e^{-i\omega t}\,\dd t
+P: $\delta(t-5)$ | an extremely short click at $t=5$
+P: $u(t)$ | step: the signal starts at $t=0$
+P: $|X|$ and $\arg X$ | size and phase of the spectrum
+U: A click just picks the value at its own time.
+U: The step changes the lower limit to 0.
+U: A tone $e^{i\omega_0t}$ slides the spectrum by $\omega_0$.
+W: Signal (a) :: Put $t=5$: $X=e^{-5i\omega}$. Size 1, phase $-5\omega$.
+W: Signal (b) :: $$X=\int_0^\infty e^{-(a+i\omega)t}\,\dd t=\frac1{a+i\omega}$$ Size $1/\sqrt{a^2+\omega^2}$, phase $-\arctan(\omega/a)$.
+W: Signal (c) :: The part $e^{2it}$ slides (b) with $a=1$ by 2 →: $X=\dfrac1{1+i(\omega-2)}$. Size $1/\sqrt{1+(\omega-2)^2}$, phase $-\arctan(\omega-2)$.
+H: Signal | Largest at
+T: (a) click | equal everywhere
+T: (b) dying signal | $\omega=0$
+T: (c) dying tone | $\omega=2$
+R: A click contains all tones equally.
+C: Because of the step, the integral starts at 0 and not at $-\infty$.
+
+=== fourier-m03
+I: A system leaks at rate 2 and gets a dying input. We first find how it treats each tone, then the answer in time.
+F: H(\omega)=\frac{Y(\omega)}{X(\omega)}
+P: $H$ | frequency response: what the system does to each tone
+P: $X,\ Y$ | spectra of input and output
+P: $i\omega$ | replaces a slope
+U: Transform the equation and solve for $Y/X$.
+U: Multiply $H$ by the spectrum of the input.
+U: Split and go back to time.
+W: Frequency response :: $i\omega Y+2Y=X$ gives $H=\dfrac1{2+i\omega}$.
+W: Output spectrum :: The input is $X=\dfrac1{1+i\omega}$, so $Y=\dfrac1{(1+i\omega)(2+i\omega)}$.
+W: Split :: Write $1=A(2+i\omega)+B(1+i\omega)$. The $i\omega$ parts give $A+B=0$, the rest gives $2A+B=1$. So $A=1$, $B=-1$.
+W: Back to time :: $y=(e^{-t}-e^{-2t})u(t)$.
+W: Check :: $\dot y+2y=-e^{-t}+2e^{-2t}+2e^{-t}-2e^{-2t}=e^{-t}$. That is the input.
+H: Step | Result
+T: $H$ | $1/(2+i\omega)$
+T: $Y$ | $1/[(1+i\omega)(2+i\omega)]$
+T: $y(t)$ | $e^{-t}-e^{-2t}$ for $t>0$
+R: Differential equation → algebra → back. That is the whole trick.
+C: You can't go back from a product piece by piece. Split it into a sum first.
+
+=== fourier-03
+I: Something rings and dies away, like a bell. The faster it dies, the less clear its note.
+F: e^{-at}u(t)\to\frac1{a+i\omega},\qquad \Delta\nu=\frac1{2\pi\tau}
+P: $a$ | how fast the **field** dies
+P: $\tau$ | how long the **energy** lives, $10\U{ns}$
+P: $\Delta\nu$ | width of the line at half height
+U: Do the one-sided integral.
+U: For $|t|$ add the mirror half.
+U: For the atom use $a=1/2\tau$.
+W: One-sided :: $\int_0^\infty e^{-(a+i\omega)t}\,\dd t=\dfrac1{a+i\omega}$.
+W: Two-sided :: The left half gives $\dfrac1{a-i\omega}$. Together: $\dfrac{2a}{a^2+\omega^2}$.
+W: Atom :: Energy is field squared. If the energy falls as $e^{-t/\tau}$, the field falls as $e^{-t/2\tau}$. So $a=1/2\tau$.
+W: Line shape :: $|X|^2\propto\dfrac1{(\omega-\omega_0)^2+a^2}$. It is half at $\pm a$, so the full width is $2a=1/\tau$ in $\omega$.
+W: Numbers :: Divide by $2\pi$: $\Delta\nu=1/(2\pi\times10^{-8})=15.9\U{MHz}$.
+T: (a) | $\frac1{a+i\omega}$
+T: (b) | $\frac{2a}{a^2+\omega^2}$
+T: (c) | $15.9\U{MHz}$
+R: Long life, sharp line. This is called the natural line width.
+C: Use $1/2\tau$ for the field. With $1/\tau$ your line is twice too wide.
+
+=== fourier-04
+I: A bell-shaped pulse has a bell-shaped spectrum. We find how much colour a very short pulse needs.
+F: e^{-at^2}\to\sqrt{\frac\pi a}\,e^{-\omega^2/4a},\qquad \Delta\nu\,\Delta t=0.441
+P: $a$ | how narrow the bell is
+P: $\Delta t$ | length at half brightness
+P: $\Delta\nu$ | width of the spectrum at half height
+U: Complete the square to do the integral.
+U: Find both widths from “half of the peak”.
+U: Multiply them. The $a$ drops out.
+W: Complete the square :: $-at^2-i\omega t=-a\left(t+\frac{i\omega}{2a}\right)^2-\frac{\omega^2}{4a}$. The first part integrates to $\sqrt{\pi/a}$, and the second part is the new bell.
+W: Width in time :: Brightness is $e^{-2at^2}=\frac12$, so $\Delta t=2\sqrt{\ln2/2a}$.
+W: Width in frequency :: Brightness is $e^{-\omega^2/2a}=\frac12$, so $\Delta\omega=2\sqrt{2a\ln2}$.
+W: Multiply :: $\Delta t\,\Delta\omega=4\ln2$. Divide by $2\pi$: $\Delta\nu\,\Delta t=0.441$.
+W: Numbers :: $\Delta\nu=0.441/10^{-13}=4.41\U{THz}$ and $$\Delta\lambda=\frac{\lambda^2}c\Delta\nu=\frac{(800\times10^{-9})^2}{2.998\times10^8}\times4.41\times10^{12}=9.4\U{nm}$$
+T: $\Delta\nu\,\Delta t$ | $0.441$
+T: Bandwidth in Hz | $4.41\U{THz}$
+T: Bandwidth in nm | $9.4\U{nm}$
+R: Make the pulse 10 times shorter and it needs 10 times more colour.
+C: $0.441$ is for the widths of the **brightness**. Field widths give another number.
+
+=== fourier-x01
+I: The laser has a wide range of colours. We ask for the shortest flash we can build from them.
+F: \Delta\nu=\frac{c\,\Delta\lambda}{\lambda^2},\qquad \Delta t=\frac{0.441}{\Delta\nu}
+P: $\Delta\lambda$ | width in nm, $100\U{nm}$
+P: $\Delta\nu$ | the same width in Hz
+P: $\Delta t$ | shortest pulse
+U: Change nm to Hz first.
+U: Then divide $0.441$ by it.
+W: Width in Hz :: $$\Delta\nu=\frac{2.998\times10^8\times10^{-7}}{(800\times10^{-9})^2}=4.68\times10^{13}\U{Hz}$$
+W: Shortest pulse :: $0.441/(4.68\times10^{13})=9.41\times10^{-15}\U{s}$.
+W: Feel for it :: One swing of this light takes $\lambda/c=2.67\U{fs}$. So the pulse holds only about 3.5 swings.
+T: $\Delta\nu$ | $4.68\times10^{13}\U{Hz}$
+T: $\Delta t$ | $9.41\U{fs}$
+R: This is the best case. It needs all colours to be in step.
+C: Don't use $c/\Delta\lambda$. You need $c\,\Delta\lambda/\lambda^2$.
+
+=== fourier-x04
+I: A laser fires equal flashes in a steady rhythm. The rhythm makes sharp lines, and the shortness of each flash decides how many.
+F: \text{line spacing}=f_{rep},\qquad L=\frac c{2f_{rep}},\qquad \Delta\nu=\frac{0.441}{\Delta t}
+P: $f_{rep}$ | flashes per second, $80\U{MHz}$
+P: $L$ | length of the cavity. One flash runs around it
+P: $\Delta t$ | length of one flash
+P: $\Delta\nu$ | width of the whole comb of lines
+U: Rhythm gives the spacing and the length.
+U: Flash length gives the total width.
+U: Power divided by flashes gives the energy of one.
+W: Spacing :: A repeating signal only holds multiples of its rhythm. So the lines are $80\U{MHz}$ apart.
+W: Cavity :: One flash goes there and back in one period: $L=2.998\times10^8/(2\times80\times10^6)=1.87\U{m}$.
+W: Number of lines :: $\Delta\nu=0.441/10^{-13}=4.41\times10^{12}\U{Hz}$. Divide by $80\U{MHz}$: $5.5\times10^4$ lines.
+W: Energy and peak power :: One flash: $1.0/(80\times10^6)=12.5\U{nJ}$. Spread over $100\U{fs}$: $1.25\times10^5\U{W}$. For a Gaussian shape multiply by $0.94$: about $0.12\U{MW}$.
+T: Line spacing | $80\U{MHz}$
+T: Cavity length | $1.87\U{m}$
+T: Lines | $5.5\times10^4$
+T: Energy per flash | $12.5\U{nJ}$
+T: Peak power | about $0.12\U{MW}$
+R: One watt on average becomes over 100 kilowatts, because all the energy comes in tiny moments.
+C: Don't mix the two times. Time **between** flashes sets the spacing, length **of** a flash sets the total width.
+
+=== fourier-m07
+I: Different colours run at different speeds in the fibre. After 100 km each bit is smeared out. Bits must be far enough apart that they don't overlap.
+F: \Delta\lambda=\frac{\lambda^2\,\Delta\nu}c,\qquad \Delta t=D\,L\,\Delta\lambda,\qquad B\approx\frac1{\Delta t}
+P: $D$ | spread in ps per km and per nm
+P: $L$ | length in km
+P: $\Delta\lambda$ | width of the laser line in nm
+P: $B$ | bits per second
+U: Turn the line width into nm.
+U: Find the smear.
+U: One bit must be at least as long as the smear.
+W: Line width in nm :: $(1.55\times10^{-6})^2\times10^{11}/(2.998\times10^8)=8.0\times10^{-10}\U{m}=0.80\U{nm}$.
+W: Smear :: $20\times100\times0.80=1600\U{ps}=1.6\U{ns}$.
+W: Data rate :: $1/(1.6\times10^{-9})=0.62\times10^9$ bits per second.
+T: $\Delta\lambda$ | $0.80\U{nm}$
+T: $\Delta t$ | $1.6\U{ns}$
+T: $B$ | about $0.6\U{Gbit/s}$
+R: A laser with a sharper line gives a higher data rate.
+C: $D$ asks for nm. Putting in GHz gives nonsense.
+
+=== fourier-08
+I: Two slits make fine stripes. Each slit alone makes a wide bright band. You see the stripes only inside the band.
+F: I\propto\left(\frac{\sin\beta}\beta\right)^2\cos^2\!\left(\frac{\pi dx'}{\lambda f}\right),\qquad \beta=\frac{\pi ax'}{\lambda f}
+P: $a$ | width of one slit, makes the wide band (envelope)
+P: $d$ | distance between the slits, makes the stripes
+P: $f$ | focal length
+P: $x'$ | place in the focal plane
+U: Stripe spacing is $\lambda f/d$.
+U: The band ends at $\lambda f/a$.
+U: Count the stripes that fit inside.
+W: Why a product? :: Two slits = one slit repeated at two places (a convolution). In the Fourier plane this becomes band times stripes.
+W: Stripe spacing :: $500\times10^{-9}\times1.0/(200\times10^{-6})=2.5\U{mm}$.
+W: End of the band :: $500\times10^{-9}\times1.0/(50\times10^{-6})=10\U{mm}$.
+W: Count :: Stripe number 4 would sit at $4\times2.5=10\U{mm}$, exactly where the band is dark. So it is missing. Left are $0,\pm1,\pm2,\pm3$: 7 stripes.
+T: Stripe spacing | $2.5\U{mm}$
+T: Band ends at | $\pm10\U{mm}$
+T: Bright stripes inside | 7
+R: If $d/a$ is a whole number, that stripe is missing.
+C: Don't count stripe 4. It falls on a dark place.
+
+=== fourier-09
+I: A resistor fills a capacitor like a thin pipe fills a bucket. Slow signals get through, fast ones don't have the time.
+F: H=\frac1{1+i\omega RC},\qquad f_c=\frac1{2\pi RC}
+P: $H$ | output voltage divided by input voltage
+P: $RC$ | time constant
+P: $f_c$ | cut-off frequency
+U: Use the voltage divider with $Z_C=1/i\omega C$.
+U: Find $f_c$ and compare the frequency with it.
+W: Voltage divider :: $H=\dfrac{Z_C}{R+Z_C}=\dfrac1{1+i\omega RC}$.
+W: Cut-off :: $1/(2\pi\times10^3\times159\times10^{-9})=1.00\U{kHz}$.
+W: At 10 kHz :: $f/f_c=10$, so $|H|=1/\sqrt{1+100}=0.0995$, which is $-20\U{dB}$. Phase: $-\tan^{-1}10=-84^\circ$.
+W: After a step :: The capacitor fills up: $V=V_0(1-e^{-t/RC})$ with $RC=159\U{\mu s}$.
+T: $f_c$ | $1.00\U{kHz}$
+T: Gain at $10\U{kHz}$ | $0.0995=-20\U{dB}$
+T: Phase at $10\U{kHz}$ | $-84^\circ$
+T: Time constant | $159\U{\mu s}$
+R: Far above the cut-off, 10 times the frequency gives $\frac1{10}$ of the output.
+C: Voltage in decibel uses $20\log_{10}$, not $10\log_{10}$.
+
+=== fourier-10
+I: Coil and capacitor swap energy like a swing. At the right frequency the current gets large and the capacitor voltage gets much larger than what you put in.
+F: \omega_0=\frac1{\sqrt{LC}},\qquad Q=\frac{\omega_0L}R,\qquad \Delta f=\frac{f_0}Q
+P: $\omega_0$ | resonance in rad/s
+P: $Q$ | sharpness, and how much the voltage is lifted
+P: $\Delta f$ | width of the resonance in Hz
+U: Find $\omega_0$ and divide by $2\pi$ for $f_0$.
+U: Find $Q$.
+U: At resonance only $R$ limits the current.
+W: Frequency :: $\omega_0=1/\sqrt{10^{-3}\times10^{-9}}=10^6\U{rad/s}$, so $f_0=159\U{kHz}$.
+W: Q and width :: $Q=1000/50=20$ and $\Delta f=159/20=7.96\U{kHz}$.
+W: Current :: Coil and capacitor cancel, so $Z=R$. $I=1.0/50=20\U{mA}$.
+W: Capacitor voltage :: $0.020\times1000\U{\Omega}=20\U{V}$. That is $Q$ times the $1\U{V}$ input.
+T: $f_0$ | $159\U{kHz}$
+T: $Q$ | 20
+T: Bandwidth | $7.96\U{kHz}$
+T: Current | $20\U{mA}$
+T: Capacitor voltage | $20\U{V}$
+R: Coil and capacitor both have $20\U{V}$, but in opposite directions ↑↓. So together they give zero.
+C: The capacitor voltage can be far above the input. Choose a part that survives it.
+
+=== fourier-11
+I: Light makes a tiny current. The op-amp turns this current into a voltage that we can read.
+F: |V_{out}|=I\,R_f,\qquad f_c=\frac1{2\pi R_fC_f}
+P: $I$ | photocurrent = responsivity times light power
+P: $R_f$ | feedback resistor
+P: $C_f$ | small capacitor beside it
+U: Find the current.
+U: All of it flows through $R_f$.
+U: $R_f$ and $C_f$ set the speed.
+W: Current :: $0.50\U{A/W}\times10\U{\mu W}=5.0\U{\mu A}$.
+W: Where does it go? :: The op-amp takes no current, so it all runs through $R_f$. The $-$ input stays at $0\U{V}$.
+W: Output :: $5.0\times10^{-6}\times10^5=0.50\U{V}$. Minus if the current flows into the node, plus if it is drawn out.
+W: Bandwidth :: $1/(2\pi\times10^5\times10^{-11})=159\U{kHz}$.
+T: Photocurrent | $5.0\U{\mu A}$
+T: Output | $0.50\U{V}$
+T: Bandwidth | $159\U{kHz}$
+R: Larger $R_f$: more signal but slower. You can't have both.
+C: A photodiode gives a **current**. Don't use $-R_f/R_{in}$.
+
+=== fourier-x03
+I: The capacitor now stands in the way. It blocks slow signals and lets fast ones through. $100\U{Hz}$ is slow here.
+F: |H|=\frac{f/f_c}{\sqrt{1+(f/f_c)^2}},\qquad f_c=\frac1{2\pi RC}
+P: $f_c$ | cut-off frequency
+P: $f/f_c$ | how far you are below or above the border
+U: Find $f_c$.
+U: Find the ratio and put it in.
+W: Cut-off :: $1/(2\pi\times1.6\times10^3\times100\times10^{-9})=995\U{Hz}$.
+W: Ratio :: $100/995=0.1005$.
+W: Gain :: $0.1005/\sqrt{1+0.0101}=0.100$, which is $-20\U{dB}$.
+T: $f_c$ | $995\U{Hz}$
+T: $f/f_c$ | $0.1005$
+T: Gain | $0.100=-20\U{dB}$
+R: Test your formula: at $f=0$ a high-pass must give 0.
+C: Output at the resistor is a high-pass. Output at the capacitor is a low-pass. Look at the drawing first.
+
+=== fourier-x08
+I: The op-amp changes its output until both inputs are equal. We only feed back a tenth of the output, so the output must be ten times the input.
+F: \text{gain}=1+\frac{R_f}{R_1}
+P: $R_f$ | from output to the $-$ input, $90\U{k\Omega}$
+P: $R_1$ | from the $-$ input to ground, $10\U{k\Omega}$
+U: See where the signal goes in: $+$ input means this formula.
+U: Put in the two resistors.
+W: Feedback part :: The $-$ input gets $V_{out}\times10/(10+90)=0.1\,V_{out}$.
+W: Both inputs equal :: $V_{in}=0.1\,V_{out}$, so the gain is $1+90/10=10$.
+H: Circuit | Gain
+T: Signal at $+$ (here) | $1+9=10$
+T: Signal at $-$ | $-9$
+R: The non-inverting gain is never below 1.
+C: Don't forget the 1.
+
+=== fourier-m04
+I: The system passes slow signals well and fast signals badly. We look for the frequency where only a third is left.
+F: |H(\omega)|=\frac1{\sqrt{4+\omega^2}}
+P: $|H|$ | output amplitude divided by input amplitude
+P: $\omega$ | frequency of the input
+P: 4 | comes from the 2 in the equation, squared
+U: Put a rotating arrow $e^{i\omega_0t}$ into the equation.
+U: Take the size.
+U: Set it to $\frac13$.
+W: Frequency response :: $(i\omega_0+2)Y=A$, so $H=\dfrac1{2+i\omega_0}$.
+W: Size :: The arrow $2+i\omega_0$ has the length $\sqrt{4+\omega_0^2}$.
+W: Solve :: $\sqrt{4+\omega_0^2}=3$ gives $\omega_0^2=5$ and $\omega_0=2.236$.
+H: $\omega_0$ | Output amplitude
+T: $0$ | $A/2$, the largest
+T: $2.24\U{rad/s}$ | $A/3$
+T: very large | almost 0
+R: This is the same as an RC filter with $1/RC=2$.
+C: Set the **size** $|H|$ to $\frac13$, not $H$ itself. $H$ is complex.
+
+=== fourier-12
+I: We take 10 000 pictures per second of something that swings 7000 times. That is too few, so we see a false, slower swing.
+F: f_{seen}=|f-f_s|,\qquad f_s>2f_{max}
+P: $f$ | real frequency, $7\U{kHz}$
+P: $f_s$ | sampling rate, $10\U{kHz}$
+P: $f_{seen}$ | what the samples show
+U: Check: is $f$ below half the sampling rate?
+U: If not, take away the sampling rate.
+W: Check :: Half of $10\U{kHz}$ is $5\U{kHz}$. $7$ is above it, so we are fooled.
+W: False frequency :: $|7-10|=3\U{kHz}$.
+W: What is needed :: More than $2\times7=14\U{kHz}$.
+T: Limit $f_s/2$ | $5\U{kHz}$
+T: Seen | $3\U{kHz}$
+T: Needed rate | above $14\U{kHz}$
+R: Put a low-pass filter before the sampler to keep fast signals out.
+C: $10\U{kHz}$ is above $7\U{kHz}$, but that is not enough. You need twice.
+
+=== fourier-m05
+I: We only see the wave at certain moments: up, down, up, down. Many different waves could do exactly that.
+F: \omega_0T=\pi+2\pi k,\qquad k=0,1,2,\dots
+P: $T$ | time between samples, $1\U{ms}$
+P: $\omega_0T$ | angle the wave turns between two samples
+P: $2\pi k$ | extra full turns that nobody notices
+U: Find the smallest angle per sample that fits.
+U: Add full turns.
+U: Divide by $T$.
+W: Smallest angle :: $+1,-1,+1,\dots$ means half a turn, $\pi$, each time.
+W: Add full turns :: $\pi,\ 3\pi,\ 5\pi$ all look the same.
+W: Divide by $T=10^{-3}\U{s}$ :: $\omega_0=1000\pi,\ 3000\pi,\ 5000\pi\U{rad/s}$.
+H: $\omega_0$ | $f$
+T: $1000\pi$ | $500\U{Hz}$
+T: $3000\pi$ | $1500\U{Hz}$
+T: $5000\pi$ | $2500\U{Hz}$
+R: They are $1000\U{Hz}$ apart, exactly the sampling rate.
+C: Samples never tell you which one was there. Don't answer with only the lowest.
+
+=== fourier-m06
+I: We sample a wave and then draw the smoothest wave through the dots. It is the right wave only if we sampled fast enough.
+F: f_{seen}=f_0-f_s,\qquad \text{safe if }f_0<\frac{f_s}2
+P: $f_s$ | $1/T=1000\U{Hz}$
+P: $f_s/2$ | $500\U{Hz}$, the limit
+P: $\theta$ | starting phase of the wave
+U: Below the limit: nothing changes.
+U: Above: take away $1000\U{Hz}$. If the result is negative, flip the sign of the phase.
+U: Exactly at the limit: write down the samples.
+W: Case (a) :: $250<500$. Safe: $x_r=\cos(500\pi t+\frac\pi4)$.
+W: Case (b) :: $750-1000=-250\U{Hz}$. A negative frequency with $\cos(-\phi)=\cos\phi$ flips the phase: $x_r=\cos(500\pi t-\frac\pi2)=\sin500\pi t$.
+W: Case (c) :: The samples are $\cos(\pi n+\frac\pi2)=0$ for every $n$. We always look when the wave crosses zero. So $x_r=0$.
+H: Case | Rebuilt signal
+T: $250\U{Hz}$ | right, $250\U{Hz}$
+T: $750\U{Hz}$ | wrong, $250\U{Hz}$
+T: $500\U{Hz}$ | nothing at all
+R: This is why the rule says **more** than twice, not exactly twice.
+C: When the frequency folds back, the phase changes sign too.

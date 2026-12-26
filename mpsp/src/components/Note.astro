@@ -1,0 +1,6 @@
+---
+interface Props { kind: 'remember' | 'caution' | 'try' }
+const { kind } = Astro.props;
+const title = { remember: 'What to remember', caution: 'Common mistake', try: 'Now you try' }[kind];
+---
+<div class:list={['box', kind === 'caution' ? 'mistakes' : kind]}><h4>{title}</h4><slot /></div>

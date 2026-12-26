@@ -1,0 +1,410 @@
+{
+ "optics-01": {
+  "topic": "fibres",
+  "difficulty": 1,
+  "idea": "Everything about a step-index fibre follows from $n_1^2-n_2^2$. Find NA first; the angle, the V-number and the mode count all use it.",
+  "mistake": "Using the critical angle as the acceptance angle. One is inside the glass, the other is in air."
+ },
+ "optics-02": {
+  "topic": "lenses",
+  "difficulty": 1,
+  "idea": "A lens is designed with the lensmaker's formula. Shape and index are separate factors, so in water only the index factor changes.",
+  "mistake": "Taking $R_2$ as positive for a biconvex lens. Its centre is on the left, so $R_2=-R$."
+ },
+ "optics-03": {
+  "topic": "lenses",
+  "difficulty": 1,
+  "idea": "A picture on a screen is real and therefore inverted. This gives $s'/s$ at once, and the total distance gives the rest.",
+  "mistake": "Writing $m=+4$. That leads to a virtual image, which cannot fall on a screen."
+ },
+ "optics-04": {
+  "topic": "lenses",
+  "difficulty": 2,
+  "idea": "Work through the lenses one by one. The image from lens 1 is the object for lens 2.",
+  "mistake": "Using $s_2=+30\\U{mm}$. The rays are still converging when they reach lens 2, so the object is virtual and $s_2$ is negative."
+ },
+ "optics-05": {
+  "topic": "lenses",
+  "difficulty": 3,
+  "idea": "Two conditions fix two powers: the powers must add up to $P$, and the colour errors $P/V$ must cancel.",
+  "mistake": "Giving the shared surface a different sign for the two glasses. It is one surface with one radius."
+ },
+ "optics-06": {
+  "topic": "abcd",
+  "difficulty": 2,
+  "idea": "Multiply the matrices of lens, space and lens, then read the answer from the four entries. $C=0$ means parallel light leaves parallel.",
+  "mistake": "Multiplying in the order the light travels. The first element must be on the right."
+ },
+ "optics-07": {
+  "topic": "interference",
+  "difficulty": 1,
+  "idea": "The film adds optical path $(n-1)t$ to one beam. Divide by $\\lambda$ to get the shift in fringes.",
+  "mistake": "Using $nt$ instead of $(n-1)t$. The film replaces air of the same thickness."
+ },
+ "optics-08": {
+  "topic": "interference",
+  "difficulty": 2,
+  "idea": "First count the $\\pi$ flips, then set the condition on the path $2n_1t$.",
+  "mistake": "Using $\\lambda/4$ of the vacuum wavelength. Inside the film the wavelength is $\\lambda/n_1$."
+ },
+ "optics-09": {
+  "topic": "interference",
+  "difficulty": 2,
+  "idea": "The gap thickness is $r^2/2R$. The dark condition then links the ring number to $r^2$.",
+  "mistake": "Putting the diameter in place of the radius. This makes $R$ four times too large."
+ },
+ "optics-10": {
+  "topic": "fabry-perot",
+  "difficulty": 2,
+  "idea": "Two numbers describe the cavity: the FSR depends on length, the finesse on the mirrors. Everything else follows.",
+  "mistake": "Forgetting that the light travels $2L$ per round trip, so the FSR is $c/2L$, not $c/L$."
+ },
+ "optics-11": {
+  "topic": "diffraction",
+  "difficulty": 2,
+  "idea": "The grating equation gives the angle. Its derivative gives the separation. The number of lit lines gives the resolution.",
+  "mistake": "Rounding $d/\\lambda=2.83$ up to 3. The third order would need $\\sin\\theta>1$."
+ },
+ "optics-12": {
+  "topic": "diffraction",
+  "difficulty": 1,
+  "idea": "The round aperture sets the smallest angle $1.22\\lambda/D$. Multiply by the distance to get a length.",
+  "mistake": "Using the aperture radius instead of the diameter $D$."
+ },
+ "optics-13": {
+  "topic": "polarisation",
+  "difficulty": 1,
+  "idea": "Apply Malus' law one polariser at a time. The angle is always measured from the previous polariser.",
+  "mistake": "Forgetting the first factor $\\frac12$ for unpolarised light."
+ },
+ "optics-14": {
+  "topic": "polarisation",
+  "difficulty": 2,
+  "idea": "At Brewster's angle the reflected and refracted rays are at right angles, and the $p$ part is not reflected.",
+  "mistake": "Forgetting to average $s$ and $p$ for unpolarised light, which gives $14.8\\%$ instead of $7.4\\%$."
+ },
+ "optics-15": {
+  "topic": "gaussian",
+  "difficulty": 2,
+  "idea": "Find $z_R$ first. Compare every distance with it to see whether you are near or far from the waist.",
+  "mistake": "Mixing up $w_0$ (radius) and beam diameter, or half angle and full angle."
+ },
+ "waves-01": {
+  "topic": "ode",
+  "difficulty": 1,
+  "idea": "A first-order linear equation becomes a simple integral after multiplying by $e^{\\int p\\,\\dd t}$.",
+  "mistake": "Forgetting the constant $C$, so the starting value cannot be met."
+ },
+ "waves-02": {
+  "topic": "shm",
+  "difficulty": 1,
+  "idea": "Write the general solution with two constants. The starting position and velocity fix them.",
+  "mistake": "Forgetting the factor $\\omega_0=3$ in the velocity, which gives $B=3$ instead of 1."
+ },
+ "waves-03": {
+  "topic": "shm",
+  "difficulty": 2,
+  "idea": "The roots of the characteristic equation show the motion at once: real part is decay, imaginary part is oscillation.",
+  "mistake": "Setting $B=0$ because the start velocity is zero. The decay also contributes to the velocity."
+ },
+ "waves-04": {
+  "topic": "shm",
+  "difficulty": 2,
+  "idea": "A double root means critical damping, and the second solution has an extra factor $t$.",
+  "mistake": "Writing only $Ae^{-3t}$. One constant cannot satisfy two starting conditions."
+ },
+ "waves-05": {
+  "topic": "shm",
+  "difficulty": 1,
+  "idea": "Energy goes as amplitude squared, so energy decays twice as fast as amplitude.",
+  "mistake": "Using $f$ instead of $\\omega_0=2\\pi f$ in $Q$. The result is then wrong by $2\\pi$."
+ },
+ "waves-06": {
+  "topic": "driven",
+  "difficulty": 2,
+  "idea": "Find $\\omega_0$, $\\gamma$ and $Q$ first. At resonance the amplitude is $Q$ times the static deflection.",
+  "mistake": "Taking the amplitude at resonance as $F_0/k$. That is the value for a very slow force."
+ },
+ "waves-07": {
+  "topic": "driven",
+  "difficulty": 3,
+  "idea": "Full solution = homogeneous part + particular part. Apply the starting conditions to the sum.",
+  "mistake": "Fitting $A$ and $B$ before adding the particular solution."
+ },
+ "waves-08": {
+  "topic": "modes",
+  "difficulty": 3,
+  "idea": "In a normal mode both masses share one frequency, so Newton's laws become an eigenvalue problem.",
+  "mistake": "Taking a full beat period for the transfer. The energy has already moved after half of it, when $(\\omega_2-\\omega_1)t=\\pi$."
+ },
+ "waves-09": {
+  "topic": "modes",
+  "difficulty": 2,
+  "idea": "In the eigenvector basis a matrix only stretches, so a power of the matrix is a power of each eigenvalue.",
+  "mistake": "Raising each matrix entry to the fifth power."
+ },
+ "waves-10": {
+  "topic": "waves",
+  "difficulty": 1,
+  "idea": "The length fixes the wavelength, the frequency then gives the speed, and the speed gives the tension.",
+  "mistake": "Using $\\lambda=L$ for the fundamental. It is $\\lambda=2L$."
+ },
+ "waves-11": {
+  "topic": "waves",
+  "difficulty": 2,
+  "idea": "Displacement and slope must match at the knot. The ratio of impedances decides how much is reflected.",
+  "mistake": "Adding $r^2+t^2$ and expecting 1. The transmitted power also needs $Z_2/Z_1$."
+ },
+ "waves-12": {
+  "topic": "waves",
+  "difficulty": 2,
+  "idea": "Phase velocity is $\\omega/k$, group velocity is the slope $\\dd\\omega/\\dd k$. Differentiate the dispersion relation.",
+  "mistake": "Using the refractive index instead of the group index for a pulse."
+ },
+ "waves-13": {
+  "topic": "maths",
+  "difficulty": 2,
+  "idea": "Equal phase steps make a geometric series. Pull out half of each phase to get sines.",
+  "mistake": "Adding intensities. Coherent waves add as fields first, then you square."
+ },
+ "em-01": {
+  "topic": "motion",
+  "difficulty": 2,
+  "idea": "Accelerate, bend as in projectile motion, then travel straight. Using $mv^2=2eV$ makes $e$ and $m$ cancel.",
+  "mistake": "Continuing the parabola after the plates. There is no force there, so the path is straight."
+ },
+ "em-02": {
+  "topic": "motion",
+  "difficulty": 1,
+  "idea": "The magnetic force is the centripetal force. The period does not depend on the speed.",
+  "mistake": "Forgetting $2\\pi$: $qB/m$ is $\\omega$ in rad/s, not $f$ in Hz."
+ },
+ "em-03": {
+  "topic": "motion",
+  "difficulty": 1,
+  "idea": "Split the velocity. The part across $\\mathbf B$ makes the circle, the part along $\\mathbf B$ makes the pitch.",
+  "mistake": "Using the full speed in the radius."
+ },
+ "em-04": {
+  "topic": "motion",
+  "difficulty": 3,
+  "idea": "Subtract the drift $E/B$ from $v_x$. What is left is plain circular motion.",
+  "mistake": "Thinking the charge drifts along $\\mathbf E$. It drifts at right angles to both fields."
+ },
+ "em-05": {
+  "topic": "motion",
+  "difficulty": 2,
+  "idea": "The selector gives every ion the same speed. After that the radius depends only on the mass.",
+  "mistake": "Using the radius difference as the separation. The ions land one diameter away, so there is a factor 2."
+ },
+ "em-06": {
+  "topic": "motion",
+  "difficulty": 2,
+  "idea": "The friction term makes the equation first order. The steady speed gives Ohm's law.",
+  "mistake": "Using $e$ once instead of $e^2$ in $\\sigma$: one $e$ comes from the force, one from the current."
+ },
+ "em-07": {
+  "topic": "statics",
+  "difficulty": 2,
+  "idea": "Symmetry makes $E$ constant on a sphere, so Gauss's law becomes simple algebra.",
+  "mistake": "Using the full charge $Q$ inside the sphere. Only the part within radius $r$ counts."
+ },
+ "em-08": {
+  "topic": "statics",
+  "difficulty": 2,
+  "idea": "Find $E$ and $B$ between the conductors, integrate from $a$ to $b$, and read off $C'$ and $L'$.",
+  "mistake": "Using $\\varepsilon_0$ without $\\varepsilon_r$, which gives the wrong impedance and speed."
+ },
+ "em-09": {
+  "topic": "induction",
+  "difficulty": 2,
+  "idea": "Motion gives an EMF, the EMF a current, and the current a braking force proportional to $v$.",
+  "mistake": "Expecting a constant deceleration. The force falls as the rod slows, so the speed decays exponentially."
+ },
+ "em-10": {
+  "topic": "maxwell",
+  "difficulty": 2,
+  "idea": "Take the curl of Faraday's law and use Ampère–Maxwell to remove $\\mathbf B$.",
+  "mistake": "Leaving out the displacement current. Without it there is no wave."
+ },
+ "em-11": {
+  "topic": "maxwell",
+  "difficulty": 2,
+  "idea": "Two boundary conditions give two equations for $r$ and $t$.",
+  "mistake": "Writing $T=t^2$. The intensity also depends on the index, so $T=(n_2/n_1)t^2$."
+ },
+ "em-12": {
+  "topic": "maxwell",
+  "difficulty": 1,
+  "idea": "$E_0$, $B_0$, intensity and pressure are linked by simple formulas. Go from one to the next.",
+  "mistake": "Leaving out the $\\frac12$ of the time average."
+ },
+ "em-13": {
+  "topic": "maxwell",
+  "difficulty": 3,
+  "idea": "In a good conductor the current term dominates. The wave number becomes complex, and its imaginary part is the decay.",
+  "mistake": "Using $f$ instead of $\\omega=2\\pi f$ in $\\delta$."
+ },
+ "fourier-01": {
+  "topic": "series",
+  "difficulty": 2,
+  "idea": "Use symmetry first: an odd wave has only sine terms.",
+  "mistake": "Integrating over the whole period with $x=+1$. The second half has $x=-1$."
+ },
+ "fourier-02": {
+  "topic": "transform",
+  "difficulty": 1,
+  "idea": "Integrate $e^{-i\\omega t}$ over the pulse and turn the two exponentials into a sine.",
+  "mistake": "Taking the first zero as $\\omega=1/T$. It is $\\omega=2\\pi/T$, that is $f=1/T$."
+ },
+ "fourier-03": {
+  "topic": "pulses",
+  "difficulty": 2,
+  "idea": "A decaying field has a Lorentzian spectrum, and the decay rate is its width.",
+  "mistake": "Using the energy decay rate for the field. The field decays with $1/2\\tau$."
+ },
+ "fourier-04": {
+  "topic": "pulses",
+  "difficulty": 3,
+  "idea": "A Gaussian stays a Gaussian. The product of the two widths is a constant, so a short pulse needs a wide spectrum.",
+  "mistake": "Mixing field width and intensity width. The product $0.441$ holds only when both widths are FWHM of the intensity."
+ },
+ "fourier-05": {
+  "topic": "transform",
+  "difficulty": 2,
+  "idea": "A cosine is two exponentials, and each one only shifts the spectrum of the window.",
+  "mistake": "Forgetting the second peak at $-\\omega_0$, or the factor $\\frac12$ in its height."
+ },
+ "fourier-06": {
+  "topic": "transform",
+  "difficulty": 3,
+  "idea": "Recognise the triangle as rect $*$ rect. Convolution in time is multiplication in frequency.",
+  "mistake": "Leaving out the $1/2\\pi$ in Parseval's theorem."
+ },
+ "fourier-07": {
+  "topic": "transform",
+  "difficulty": 2,
+  "idea": "The transform turns a derivative into $i\\omega$, so the differential equation becomes algebra.",
+  "mistake": "Stopping at $Y(\\omega)$. Partial fractions are needed to return to time."
+ },
+ "fourier-08": {
+  "topic": "fourier-optics",
+  "difficulty": 2,
+  "idea": "Two slits = one slit convolved with two points. So the pattern is envelope times fringes.",
+  "mistake": "Counting the missing fourth order, which gives 9 fringes instead of 7."
+ },
+ "fourier-09": {
+  "topic": "circuits",
+  "difficulty": 1,
+  "idea": "Treat the circuit as a voltage divider with complex impedances.",
+  "mistake": "Using $10\\log_{10}$ for a voltage ratio. Voltage needs $20\\log_{10}$."
+ },
+ "fourier-10": {
+  "topic": "circuits",
+  "difficulty": 2,
+  "idea": "At resonance the two reactances cancel, so only $R$ limits the current.",
+  "mistake": "Expecting the capacitor voltage to be below the drive. It is $Q$ times larger."
+ },
+ "fourier-11": {
+  "topic": "circuits",
+  "difficulty": 2,
+  "idea": "The op-amp holds its input at virtual ground, so the whole photocurrent flows through $R_f$.",
+  "mistake": "Treating the photodiode as a voltage source and using $-R_f/R_{in}$."
+ },
+ "fourier-12": {
+  "topic": "sampling",
+  "difficulty": 1,
+  "idea": "Sampling copies the spectrum around every multiple of $f_s$. Look for the copy below $f_s/2$.",
+  "mistake": "Thinking that $10\\U{kHz}$ is fast enough because it is above $7\\U{kHz}$. It must be above $14\\U{kHz}$."
+ },
+ "quantum-01": {
+  "topic": "photons",
+  "difficulty": 1,
+  "idea": "One photon gives its energy to one electron. The metal keeps $W$, the electron keeps the rest.",
+  "mistake": "Putting eV into $\\frac12mv^2$ without converting to joule."
+ },
+ "quantum-02": {
+  "topic": "photons",
+  "difficulty": 1,
+  "idea": "The voltage gives the momentum, and the momentum gives the wavelength.",
+  "mistake": "Using $E=1240/\\lambda$. That holds for photons, not for electrons."
+ },
+ "quantum-03": {
+  "topic": "photons",
+  "difficulty": 1,
+  "idea": "Two laws for a black body: the peak position goes as $1/T$, the total power as $T^4$.",
+  "mistake": "Using the temperature in °C."
+ },
+ "quantum-04": {
+  "topic": "schrodinger",
+  "difficulty": 2,
+  "idea": "The wave must fit between the walls. This allows only certain wavelengths, and so only certain energies.",
+  "mistake": "Assuming the probability is one third. The ground state is largest in the middle."
+ },
+ "quantum-05": {
+  "topic": "schrodinger",
+  "difficulty": 3,
+  "idea": "Each energy state turns with its own phase. Only the phase difference can be seen.",
+  "mistake": "Saying a measurement gives $2.5E_1$. That is only the average."
+ },
+ "quantum-06": {
+  "topic": "schrodinger",
+  "difficulty": 1,
+  "idea": "Match $\\psi$ and its slope at the step, just like light at a glass surface.",
+  "mistake": "Expecting no reflection because $E>V$. That is classical thinking."
+ },
+ "quantum-07": {
+  "topic": "schrodinger",
+  "difficulty": 3,
+  "idea": "Inside the barrier the wave decays with $\\kappa$. The product $\\kappa a$ decides how much gets through.",
+  "mistake": "Using $E$ instead of $V-E$ in $\\kappa$. Here they are equal by chance, so watch out in other problems."
+ },
+ "quantum-08": {
+  "topic": "atoms",
+  "difficulty": 2,
+  "idea": "Squeezing the particle costs kinetic energy, spreading it costs potential energy. The minimum of the sum is the ground energy.",
+  "mistake": "Setting the lowest energy to zero. The oscillator always keeps $\\frac12\\hbar\\omega$."
+ },
+ "quantum-09": {
+  "topic": "atoms",
+  "difficulty": 1,
+  "idea": "The photon carries the difference between two levels $-13.6\\U{eV}/n^2$.",
+  "mistake": "Using $13.6\\U{eV}$ as the ionisation energy from $n=2$. It is only $3.40\\U{eV}$ there."
+ },
+ "quantum-10": {
+  "topic": "lasers",
+  "difficulty": 2,
+  "idea": "Compare the photon energy with $k_BT$. This one ratio decides both answers.",
+  "mistake": "Setting $h\\nu=k_BT$ in (b). Equal rates need $e^{h\\nu/k_BT}=2$, so there is a factor $\\ln2$."
+ },
+ "quantum-11": {
+  "topic": "lasers",
+  "difficulty": 3,
+  "idea": "At threshold the gain of one round trip exactly replaces the loss at the mirrors and inside.",
+  "mistake": "Using $L$ instead of $2L$ for the round trip."
+ },
+ "quantum-12": {
+  "topic": "devices",
+  "difficulty": 1,
+  "idea": "A photon must carry at least the gap energy. Compare wavelengths with $1240/E_g$.",
+  "mistake": "Thinking that longer wavelength means more energy."
+ },
+ "quantum-13": {
+  "topic": "devices",
+  "difficulty": 3,
+  "idea": "The doping gives the built-in voltage, and the voltage gives the width of the empty region.",
+  "mistake": "Leaving $N$ in $\\mathrm{cm^{-3}}$ while $\\varepsilon_0$ is in SI units."
+ },
+ "quantum-14": {
+  "topic": "devices",
+  "difficulty": 2,
+  "idea": "Count photons, turn them into electrons, then compare the current with its shot noise.",
+  "mistake": "Using $10\\log_{10}$ on a current ratio when the electrical power ratio is wanted."
+ },
+ "quantum-15": {
+  "topic": "devices",
+  "difficulty": 1,
+  "idea": "Below threshold there is almost no light. Only the current above threshold counts.",
+  "mistake": "Using the full $50\\U{mA}$ in $\\eta_sI$ without subtracting the threshold."
+ }
+}

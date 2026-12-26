@@ -1,0 +1,308 @@
+\documentclass[11pt]{article}\newcommand{\booktitle}{Optics and Lens Design}\usepackage{mpsp}\begin{document}
+\maketop{1}{Lenses, matrices, interference, diffraction, polarisation, Gaussian beams}
+
+\section{How to choose the right model}
+Most optics questions become easy once you pick the correct model.
+\begin{center}\begin{tikzpicture}[node distance=7mm and 5mm]
+\node[fbox](a){Read the question: what is asked?};
+\node[fbox,below left=9mm and 14mm of a](b){Image position, size,\\focal length};
+\node[fbox,below=9mm of a](c){Bright and dark fringes,\\resolution, colours};
+\node[fbox,below right=9mm and 14mm of a](d){Reflected power,\\polarisation angle};
+\node[fbox,below=of b](b2){\textbf{Ray optics}\\lens formula, ABCD};
+\node[fbox,below=of c](c2){\textbf{Wave optics}\\path difference, phase};
+\node[fbox,below=of d](d2){\textbf{EM optics}\\Malus, Fresnel, Brewster};
+\draw[ar](a)--(b);\draw[ar](a)--(c);\draw[ar](a)--(d);\draw[ar](b)--(b2);\draw[ar](c)--(c2);\draw[ar](d)--(d2);
+\end{tikzpicture}\end{center}
+
+\section{Refraction, total internal reflection and fibres}
+\begin{itemize}
+\item Refractive index: $n=c/v$. In a medium the frequency stays the same but the wavelength becomes $\lambda/n$.
+\item Snell's law: $n_1\sin\theta_1=n_2\sin\theta_2$. Angles are measured from the \textbf{normal}.
+\item Light going from high $n_1$ to low $n_2$ is totally reflected when $\theta_1>\theta_c$, with $\sin\theta_c=n_2/n_1$.
+\end{itemize}
+\textbf{Derivation of numerical aperture (NA).} Light enters the flat end of a fibre from air at angle $\theta_a$. Inside the core it makes angle $\theta_r$ with the axis:
+\[\sin\theta_a=n_1\sin\theta_r .\]
+At the core--cladding wall the angle from the normal is $90^\circ-\theta_r$. For guiding, this must be at least $\theta_c$, so in the limiting case $\cos\theta_r=n_2/n_1$. Then
+\[\sin\theta_a=n_1\sqrt{1-\cos^2\theta_r}=n_1\sqrt{1-\frac{n_2^2}{n_1^2}}=\sqrt{n_1^2-n_2^2}\equiv \mathrm{NA}.\]
+\begin{keybox}{Fibre formulas}
+$\mathrm{NA}=\sqrt{n_1^2-n_2^2}$,\quad $V=\dfrac{2\pi a}{\lambda}\mathrm{NA}$,\quad single mode if $V<2.405$,\quad number of modes $\approx V^2/2$ when $V\gg1$ (step index).
+\end{keybox}
+
+\begin{prob}{Step-index fibre}
+A fibre has $n_1=1.48$, $n_2=1.46$ and core radius $a=25\U{\mu m}$. It is used at $\lambda=1.30\U{\mu m}$. Find (a) NA and acceptance angle, (b) critical angle, (c) number of modes, (d) the largest core radius for single-mode use.
+\sol
+\step{Find NA.} $n_1^2-n_2^2=2.1904-2.1316=0.0588$, so $\mathrm{NA}=\sqrt{0.0588}=0.2425$.
+\step{Acceptance angle.} In air $\sin\theta_a=\mathrm{NA}$, so $\theta_a=\sin^{-1}(0.2425)=14.0^\circ$. The full acceptance cone is $28.1^\circ$.
+\step{Critical angle.} $\sin\theta_c=1.46/1.48=0.9865$, so $\theta_c=80.6^\circ$.
+\step{V-number.} \[V=\frac{2\pi(25)(0.2425)}{1.30}=29.3\]
+The units of $a$ and $\lambda$ are both $\mathrm{\mu m}$, so they cancel.
+\step{Modes.} $V^2/2=29.3^2/2\approx 429$. Since $V\gg2.405$, this fibre is multimode.
+\step{Single-mode radius.} Set $V=2.405$: \[a_{\max}=\frac{2.405\,\lambda}{2\pi\,\mathrm{NA}}=\frac{2.405(1.30)}{2\pi(0.2425)}=2.05\U{\mu m}.\]
+\ans{NA $=0.242$, $\theta_a=14.0^\circ$, $\theta_c=80.6^\circ$, about 429 modes, $a_{\max}=2.05\U{\mu m}$.}
+\end{prob}
+
+\section{Lenses and lens design}
+\subsection{Sign convention used here}
+Light travels left to right. Object distance $s$ is positive for a real object on the left. Image distance $s'$ is positive when the image is on the right. A radius $R$ is positive when its centre of curvature is on the right.
+\begin{keybox}{Core lens formulas}
+\[\frac1s+\frac1{s'}=\frac1f,\qquad m=-\frac{s'}{s},\qquad \frac1f=\left(\frac{n_{lens}}{n_{med}}-1\right)\left(\frac1{R_1}-\frac1{R_2}\right)\]
+\[\text{Two thin lenses a distance } d \text{ apart: }\ \frac1f=\frac1{f_1}+\frac1{f_2}-\frac{d}{f_1f_2}\]
+Power $P=1/f$ is in dioptre (D) when $f$ is in metres.
+\end{keybox}
+\textbf{Lensmaker's formula, derived.} A single spherical surface between $n_a$ and $n_b$ obeys $\dfrac{n_a}{s}+\dfrac{n_b}{s'}=\dfrac{n_b-n_a}{R}$ (small angles).
+\begin{enumerate}
+\item First surface (medium $\to$ lens): $\dfrac{n_m}{s}+\dfrac{n_l}{s_1'}=\dfrac{n_l-n_m}{R_1}$.
+\item The first image is the object for surface two. For a thin lens $s_2=-s_1'$: $-\dfrac{n_l}{s_1'}+\dfrac{n_m}{s'}=\dfrac{n_m-n_l}{R_2}$.
+\item Add the two. The $n_l/s_1'$ terms cancel: $n_m\left(\dfrac1s+\dfrac1{s'}\right)=(n_l-n_m)\left(\dfrac1{R_1}-\dfrac1{R_2}\right)$.
+\item Divide by $n_m$. The right side is $1/f$.
+\end{enumerate}
+\begin{center}\begin{tikzpicture}[scale=.95]
+\draw[gray](-5,0)--(5.6,0);
+\draw[ink,thick,fill=ink!10](0,-1.6) to[bend left=18](0,1.6) to[bend left=18](0,-1.6);
+\draw[ar](-4,0)--(-4,1.1)node[above]{object};
+\draw[ar,acc](4,0)--(4,-1.1)node[below]{image};
+\draw[acc,thick](-4,1.1)--(0,1.1)--(4,-1.1);\draw[grn,thick](-4,1.1)--(4,-1.1);
+\fill(2,0)circle(1.5pt)node[above right]{$F'$};\fill(-2,0)circle(1.5pt)node[below]{$F$};
+\draw[<->](-4,-1.9)--(0,-1.9)node[midway,below]{$s$};\draw[<->](0,-1.9)--(4,-1.9)node[midway,below]{$s'$};
+\end{tikzpicture}\\{\small Two rays are enough: one parallel to the axis bends through $F'$; one through the lens centre goes straight.}\end{center}
+\subsection{Aberrations and stops}
+\begin{itemize}
+\item \textbf{Chromatic}: $n$ depends on $\lambda$, so each colour has its own focus. Cure: achromatic doublet.
+\item \textbf{Spherical}: outer rays focus closer than central rays. Cure: smaller aperture, lens bending, aspheres.
+\item \textbf{Coma, astigmatism, field curvature, distortion}: appear for off-axis points.
+\item To reduce spherical aberration with a plano-convex lens, put the \textbf{curved side towards the collimated beam}, so both surfaces share the bending.
+\item Aperture stop limits the light; field stop limits the view. $f$-number $N=f/D$. Image brightness $\propto1/N^2$.
+\end{itemize}
+
+\begin{prob}{Designing a simple lens}
+You need $f=100\U{mm}$ in air using glass with $n=1.50$. (a) Find the radii for a symmetric biconvex lens. (b) Find the radius for a plano-convex lens. (c) What is $f$ of the biconvex lens in water ($n=1.33$)?
+\sol
+\step{Symmetric biconvex.} Here $R_1=R$ and $R_2=-R$, so $\dfrac1{R_1}-\dfrac1{R_2}=\dfrac2R$.
+\[\frac1{100}=(1.50-1)\frac2R=\frac1R\ \Rightarrow\ R=100\U{mm}.\]
+\step{Plano-convex.} The flat face has $R_2=\infty$, so $\dfrac1{100}=\dfrac{0.5}{R}$ and $R=50\U{mm}$.
+\step{In water.} Only the index factor changes:
+\[\frac1f=\left(\frac{1.50}{1.33}-1\right)\frac{2}{100}=(0.1278)(0.02)=2.556\times10^{-3}\U{mm^{-1}}.\]
+So $f=391\U{mm}$. The lens is almost four times weaker because glass and water have similar indices.
+\ans{(a) $R=100\U{mm}$ each, (b) $R=50\U{mm}$, (c) $f\approx391\U{mm}$.}
+\end{prob}
+
+\begin{prob}{Projector lens}
+A slide and a screen are $1.00\U{m}$ apart. The image must be four times the slide size. Find the lens position and focal length.
+\sol
+\step{Use the magnification.} A real image on a screen is inverted: $m=-4=-s'/s$, so $s'=4s$.
+\step{Use the total distance.} $s+s'=5s=1000\U{mm}$, giving $s=200\U{mm}$ and $s'=800\U{mm}$.
+\step{Lens formula.} $\dfrac1f=\dfrac1{200}+\dfrac1{800}=\dfrac5{800}$, so $f=160\U{mm}$.
+\step{Check.} A real image needs total distance $\ge4f=640\U{mm}$. We have $1000\U{mm}$, so it is possible.
+\ans{Lens $200\U{mm}$ from the slide, $f=160\U{mm}$.}
+\end{prob}
+
+\begin{prob}{Telephoto lens}
+A converging lens ($f_1=100\U{mm}$) is followed after $d=70\U{mm}$ by a diverging lens ($f_2=-50\U{mm}$). The object is very far away. Find the final image position and effective focal length. Why is this design useful?
+\sol
+\step{First lens.} A distant object is imaged at $s_1'=f_1=100\U{mm}$ behind lens 1.
+\step{Object for lens 2.} This point is $100-70=30\U{mm}$ \emph{beyond} lens 2. It is a virtual object, so $s_2=-30\U{mm}$.
+\step{Second lens.}
+\[\frac1{s_2'}=\frac1{f_2}-\frac1{s_2}=-\frac1{50}+\frac1{30}=\frac{1}{75}\ \Rightarrow\ s_2'=75\U{mm}.\]
+\step{Effective focal length.}
+\[f=\frac{f_1f_2}{f_1+f_2-d}=\frac{(100)(-50)}{100-50-70}=\frac{-5000}{-20}=250\U{mm}.\]
+\step{Interpret.} The physical length from lens 1 to the sensor is $70+75=145\U{mm}$, but the lens behaves like a $250\U{mm}$ lens. The camera is much shorter than its focal length.
+\ans{Image $75\U{mm}$ after lens 2; $f=250\U{mm}$ in a length of only $145\U{mm}$.}
+\end{prob}
+
+\begin{prob}{Achromatic doublet}
+Design a cemented doublet with $f=200\U{mm}$. Crown glass: $n_1=1.5168$, $V_1=64.2$. Flint glass: $n_2=1.6200$, $V_2=36.4$. The crown lens is symmetric biconvex. ($V$ is the Abbe number.)
+\sol
+\step{Write the two conditions.} Total power: $P_1+P_2=P=1/0.200=5\U{D}$. The change of power of a lens between blue and red is $P/V$. For no colour error:
+\[\frac{P_1}{V_1}+\frac{P_2}{V_2}=0.\]
+\step{Solve.} From the second, $P_2=-P_1V_2/V_1$. Put this in the first:
+\[P_1=P\frac{V_1}{V_1-V_2}=5\cdot\frac{64.2}{27.8}=11.55\U{D},\qquad P_2=-P\frac{V_2}{V_1-V_2}=-5\cdot\frac{36.4}{27.8}=-6.55\U{D}.\]
+Check: $11.55-6.55=5.00\U{D}$. So $f_1=86.6\U{mm}$ and $f_2=-152.8\U{mm}$.
+\step{Radii of the crown.} $P_1=(n_1-1)\dfrac2R$, so $R=\dfrac{2(0.5168)}{11.55}=0.0895\U{m}=89.5\U{mm}$. Thus $R_1=+89.5$, $R_2=-89.5\U{mm}$.
+\step{Last radius of the flint.} Cemented means its first radius is also $-89.5\U{mm}$.
+\[-6.547=0.6200\left(-\frac1{0.08951}-\frac1{R_3}\right)\Rightarrow \frac1{R_3}=-11.17+10.56=-0.612\U{m^{-1}}\]
+So $R_3\approx-1.63\U{m}$, almost flat.
+\ans{$f_1=+86.6\U{mm}$ (crown), $f_2=-152.8\U{mm}$ (flint); radii $+89.5$, $-89.5$, $-1630\U{mm}$.}
+\end{prob}
+
+\section{ABCD matrix method}
+A ray is described by its height $y$ and small angle $\theta$. Each element multiplies the ray vector by a matrix.
+\begin{keybox}{Matrices to remember}
+\[\text{Free space }d:\begin{pmatrix}1&d\\0&1\end{pmatrix}\quad \text{Thin lens}:\begin{pmatrix}1&0\\-1/f&1\end{pmatrix}\]
+\[\text{Flat surface}:\begin{pmatrix}1&0\\0&n_1/n_2\end{pmatrix}\quad \text{Curved mirror}:\begin{pmatrix}1&0\\-2/R&1\end{pmatrix}\]
+(For the mirror, $R>0$ means concave.) The \textbf{first} element the ray meets goes on the \textbf{right}. $B=0$ means imaging, $A$ is then the magnification. $C=-1/f$ for the system. $C=0$ means afocal (a telescope).
+\end{keybox}
+
+\begin{prob}{Beam expander}
+Two lenses, $f_1=20\U{mm}$ and $f_2=100\U{mm}$, are placed $f_1+f_2$ apart. Find the system matrix. What happens to a collimated laser beam of diameter $2\U{mm}$ with a small divergence?
+\sol
+\step{Write the product.} Order: lens 1, space $d$, lens 2.
+\[M=\begin{pmatrix}1&0\\-1/f_2&1\end{pmatrix}\begin{pmatrix}1&d\\0&1\end{pmatrix}\begin{pmatrix}1&0\\-1/f_1&1\end{pmatrix}\]
+\step{Multiply the last two.} $\begin{pmatrix}1-d/f_1&d\\-1/f_1&1\end{pmatrix}$. With $d=f_1+f_2$, the first entry is $1-1-f_2/f_1=-f_2/f_1$.
+\step{Multiply by lens 2.} The lower-left entry is $\dfrac{1}{f_1}-\dfrac1{f_1}=0$, and the lower-right entry is $1-\dfrac{d}{f_2}=-\dfrac{f_1}{f_2}$.
+\[M=\begin{pmatrix}-f_2/f_1&f_1+f_2\\0&-f_1/f_2\end{pmatrix}=\begin{pmatrix}-5&120\U{mm}\\0&-0.2\end{pmatrix}\]
+\step{Read the result.} A parallel ray ($\theta=0$) leaves parallel, with height multiplied by $-5$. Beam diameter becomes $10\U{mm}$. Angles are multiplied by $0.2$, so divergence falls five times.
+\step{Check.} $\det M=(-5)(-0.2)-0=1$, as it must be when input and output are both in air.
+\ans{Diameter $10\U{mm}$, divergence reduced to one fifth, beam still collimated.}
+\end{prob}
+
+\section{Interference}
+Two waves of equal polarisation with phase difference $\delta$ add as fields, not as intensities:
+\[I=I_1+I_2+2\sqrt{I_1I_2}\cos\delta,\qquad \delta=\frac{2\pi}{\lambda}\times(\text{optical path difference}).\]
+For $I_1=I_2=I_0$: $I=4I_0\cos^2(\delta/2)$. Visibility: $\dfrac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}$.
+\begin{itemize}
+\item Double slit: bright at $d\sin\theta=m\lambda$, fringe spacing $\Delta y=\lambda L/d$.
+\item A sheet of index $n$ and thickness $t$ adds optical path $(n-1)t$.
+\item Reflection from a \textbf{higher} index gives an extra phase $\pi$ (at near-normal incidence).
+\item Michelson: moving a mirror by $\Delta x$ moves $2\Delta x/\lambda$ fringes.
+\item Coherence length $L_c\approx\lambda^2/\Delta\lambda=c/\Delta\nu$. No fringes if the path difference is much larger.
+\end{itemize}
+
+\begin{prob}{Double slit with a thin sheet}
+$\lambda=600\U{nm}$, slit separation $0.30\U{mm}$, screen at $1.50\U{m}$. A film with $n=1.50$, $t=2.4\U{\mu m}$ covers one slit. Find the fringe spacing and how far the pattern moves.
+\sol
+\step{Fringe spacing.} $\Delta y=\dfrac{\lambda L}{d}=\dfrac{(600\times10^{-9})(1.50)}{0.30\times10^{-3}}=3.0\U{mm}$.
+\step{Extra optical path.} $(n-1)t=0.50\times2.4\U{\mu m}=1.2\U{\mu m}$.
+\step{In wavelengths.} $1.2/0.600=2$. The central (zero path difference) fringe moves by exactly 2 fringes.
+\step{Distance.} $2\times3.0=6.0\U{mm}$, \textbf{towards the covered slit}, because the other beam must travel a longer way in air to compensate.
+\ans{Spacing $3.0\U{mm}$; shift $6.0\U{mm}$ towards the covered slit.}
+\end{prob}
+
+\begin{prob}{Anti-reflection coating}
+A glass lens ($n_s=1.52$) is coated with MgF$_2$ ($n_1=1.38$) to reduce reflection at $550\U{nm}$. Find the thinnest coating, the reflectance left over, and the ideal coating index.
+\sol
+\step{Count phase flips.} Air$\to$MgF$_2$: low to high, flip $\pi$. MgF$_2\to$glass: low to high, flip $\pi$. The two flips cancel, so only the path matters.
+\step{Destructive condition.} $2n_1t=\lambda/2$, so $t=\dfrac{\lambda}{4n_1}=\dfrac{550}{4(1.38)}=99.6\U{nm}$.
+\step{Remaining reflectance.} For a quarter-wave layer the surface acts as if its index were $n_1^2/n_s$. Therefore
+\[R=\left(\frac{n_0n_s-n_1^2}{n_0n_s+n_1^2}\right)^2=\left(\frac{1.52-1.904}{1.52+1.904}\right)^2=0.0126.\]
+\step{Compare with bare glass.} $R_0=\left(\dfrac{0.52}{2.52}\right)^2=0.0426$. Reflection falls from $4.3\%$ to $1.3\%$.
+\step{Ideal index.} $R=0$ requires $n_1=\sqrt{n_0n_s}=\sqrt{1.52}=1.23$.
+\ans{$t=99.6\U{nm}$, $R=1.26\%$, ideal index $1.23$.}
+\end{prob}
+
+\begin{prob}{Newton's rings}
+A plano-convex lens rests on a flat glass plate. With $\lambda=589\U{nm}$ in reflected light, the 10th dark ring has diameter $6.0\U{mm}$. Find the radius of curvature. What is the diameter if water ($n=1.33$) fills the gap?
+\sol
+\step{Gap thickness.} From the circle geometry, $R^2=r^2+(R-t)^2$. For $t\ll R$ this gives $t=\dfrac{r^2}{2R}$.
+\step{Dark condition.} Only the reflection at the lower plate has a $\pi$ flip, so dark rings need $2nt=m\lambda$. The centre ($t=0$) is dark, $m=0$.
+\step{Combine.} $r_m^2=\dfrac{m\lambda R}{n}$. In air ($n=1$):
+\[R=\frac{r^2}{m\lambda}=\frac{(3.0\times10^{-3})^2}{10(589\times10^{-9})}=1.53\U{m}.\]
+\step{With water.} $r\propto1/\sqrt n$, so diameter $=6.0/\sqrt{1.33}=5.20\U{mm}$. The rings shrink. The flip argument still holds because water has a lower index than glass.
+\ans{$R=1.53\U{m}$; diameter in water $5.20\U{mm}$.}
+\end{prob}
+
+\subsection{Fabry--Perot cavity}
+Two mirrors with intensity reflectivity $R$ and spacing $L$ make light bounce many times. Adding all transmitted waves gives a geometric series:
+\[T=\frac{1}{1+F\sin^2(\delta/2)},\qquad F=\frac{4R}{(1-R)^2},\qquad \delta=\frac{4\pi nL}{\lambda}\ \text{(normal incidence, no loss)}.\]
+\begin{center}\begin{tikzpicture}\begin{axis}[xlabel={round-trip phase $\delta/2\pi$},ylabel={transmission $T$},ymin=0,ymax=1.25,xmin=-.2,xmax=2.2,legend columns=3,legend pos=north east]
+\addplot[ink,thick,samples=400,domain=-.2:2.2]{1/(1+4*.3/(.7^2)*sin(180*x)^2)};
+\addplot[acc,thick,samples=600,domain=-.2:2.2]{1/(1+4*.7/(.3^2)*sin(180*x)^2)};
+\addplot[grn,thick,samples=1200,domain=-.2:2.2]{1/(1+4*.95/(.05^2)*sin(180*x)^2)};
+\legend{$R=0.3$,$R=0.7$,$R=0.95$}\end{axis}\end{tikzpicture}\\{\small Higher reflectivity gives sharper peaks.}\end{center}
+\begin{keybox}{Fabry--Perot formulas}
+Free spectral range $\Delta\nu_{FSR}=\dfrac{c}{2nL}$,\quad finesse $\mathcal F=\dfrac{\pi\sqrt R}{1-R}$,\quad linewidth $\delta\nu=\dfrac{\Delta\nu_{FSR}}{\mathcal F}$,\quad photon lifetime $\tau=\dfrac{1}{2\pi\,\delta\nu}$.
+\end{keybox}
+
+\begin{prob}{Fabry--Perot numbers}
+An air-spaced cavity has $L=5.0\U{mm}$ and $R=0.98$ mirrors. At $\lambda=600\U{nm}$ find the FSR, finesse, linewidth in Hz and in nm, resolving power and photon lifetime.
+\sol
+\step{FSR.} $\dfrac{3\times10^8}{2(5\times10^{-3})}=3.0\times10^{10}\U{Hz}=30\U{GHz}$.
+\step{Finesse.} $\mathcal F=\dfrac{\pi\sqrt{0.98}}{0.02}=155.5$.
+\step{Linewidth.} $\delta\nu=\dfrac{30\U{GHz}}{155.5}=193\U{MHz}$.
+\step{Convert to wavelength.} From $\nu=c/\lambda$, $|\delta\lambda|=\dfrac{\lambda^2}{c}\delta\nu=\dfrac{(600\times10^{-9})^2}{3\times10^8}(1.93\times10^8)=2.3\times10^{-13}\U{m}$.
+\step{Resolving power.} $\nu=c/\lambda=5.0\times10^{14}\U{Hz}$, so $\nu/\delta\nu=2.6\times10^6$.
+\step{Photon lifetime.} $\tau=\dfrac1{2\pi(1.93\times10^8)}=0.82\U{ns}$.
+\ans{30 GHz; 155; 193 MHz $=0.23\U{pm}$; $2.6\times10^6$; $0.82\U{ns}$.}
+\end{prob}
+
+\section{Diffraction and resolution}
+\textbf{Single slit, derived.} Split a slit of width $a$ into tiny sources. In the far field add their phases:
+\[E(\theta)\propto\int_{-a/2}^{a/2}e^{-ikx\sin\theta}\,\dd x=a\,\frac{\sin\beta}{\beta},\qquad \beta=\frac{\pi a\sin\theta}{\lambda}.\]
+So $I=I_0\left(\dfrac{\sin\beta}{\beta}\right)^2$, with zeros at $a\sin\theta=m\lambda$, $m=\pm1,\pm2,\dots$ (not $m=0$).
+\begin{center}\begin{tikzpicture}\begin{axis}[xlabel={$a\sin\theta/\lambda$},ylabel={$I/I_0$},xmin=-4,xmax=4,ymin=0,ymax=1.05]
+\addplot[ink,very thick,samples=401,domain=-4:4]{abs(x)<0.001?1:(sin(180*x)/(pi*x))^2};
+\end{axis}\end{tikzpicture}\\{\small Single-slit pattern. The central peak is twice as wide as the others.}\end{center}
+\begin{keybox}{Diffraction formulas}
+Grating maxima (normal incidence): $d\sin\theta=m\lambda$; resolving power $\lambda/\Delta\lambda=mN$ ($N$ lines lit).\\
+Circular aperture, first dark ring: $\sin\theta=1.22\lambda/D$. This is also the Rayleigh limit.\\
+Focused spot radius (Airy): $1.22\lambda f/D$. Microscope limit: $0.61\lambda/\mathrm{NA}$.\\
+Fraunhofer (far-field) condition: $L\gg a^2/\lambda$.
+\end{keybox}
+
+\begin{prob}{Can this grating split the sodium lines?}
+A grating has 600 lines/mm and is $20\U{mm}$ wide. Sodium lines: $589.0$ and $589.6\U{nm}$. Find the first-order angle, the angular separation, the highest order, and whether the lines are resolved.
+\sol
+\step{Line spacing.} $d=\dfrac{1\U{mm}}{600}=1.667\U{\mu m}$.
+\step{Angle.} $\sin\theta=\lambda/d=0.5890/1.667=0.3534$, so $\theta=20.7^\circ$.
+\step{Angular separation.} Differentiate $d\sin\theta=m\lambda$: $d\cos\theta\,\Delta\theta=m\,\Delta\lambda$.
+\[\Delta\theta=\frac{0.6\times10^{-9}}{(1.667\times10^{-6})(0.9355)}=3.85\times10^{-4}\U{rad}.\]
+\step{Highest order.} $m\le d/\lambda=2.83$, so $m_{\max}=2$.
+\step{Resolution test.} Needed: $\lambda/\Delta\lambda=589.3/0.6=982$. Available in first order: $mN=600\times20=12\,000$. This is far more than needed.
+\ans{$20.7^\circ$; $3.85\times10^{-4}\U{rad}$; second order is highest; yes, easily resolved.}
+\end{prob}
+
+\begin{prob}{Telescope resolution}
+A telescope has a $10\U{cm}$ aperture and is used at $550\U{nm}$. Find its angular resolution and the smallest separation it can resolve on the Moon ($3.84\times10^8\U{m}$ away).
+\sol
+\step{Rayleigh limit.} $\theta_{\min}=\dfrac{1.22(550\times10^{-9})}{0.10}=6.71\times10^{-6}\U{rad}$.
+\step{Convert to arcseconds.} $6.71\times10^{-6}\times\dfrac{180}{\pi}\times3600=1.38''$.
+\step{Distance on the Moon.} $x=\theta_{\min}L=(6.71\times10^{-6})(3.84\times10^8)=2.58\times10^3\U{m}$.
+\ans{$6.71\U{\mu rad}$ ($1.38''$); about $2.6\U{km}$ on the Moon.}
+\end{prob}
+
+\section{Polarisation and reflection}
+\begin{keybox}{Polarisation toolkit}
+Malus: $I=I_0\cos^2\theta$. Unpolarised light through one ideal polariser: $I_0/2$.\\
+Jones vectors: horizontal $\binom10$, vertical $\binom01$, $45^\circ$: $\frac1{\sqrt2}\binom11$, circular: $\frac1{\sqrt2}\binom1{\pm i}$.\\
+Quarter-wave plate (axes along $x,y$): $\begin{pmatrix}1&0\\0&i\end{pmatrix}$ (or $-i$); half-wave plate: $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.\\
+Plate thickness: $|n_e-n_o|\,t=\lambda/4$ or $\lambda/2$ (lowest order).\\
+Normal-incidence reflectance: $R=\left(\dfrac{n_1-n_2}{n_1+n_2}\right)^2$. Brewster: $\tan\theta_B=n_2/n_1$ (no $p$ reflection).
+\end{keybox}
+
+\begin{prob}{Polarisers and a wave plate}
+(a) Unpolarised light $I_0$ passes three polarisers at $0^\circ,45^\circ,90^\circ$. Find the output. (b) What if the middle one is removed? (c) Light polarised at $45^\circ$ enters a quarter-wave plate with axes along $x$ and $y$. What comes out?
+\sol
+\step{Three polarisers.} After the first: $I_0/2$. After the second: $\frac{I_0}2\cos^245^\circ=\frac{I_0}4$. After the third (again $45^\circ$ from the second): $\frac{I_0}4\cdot\frac12=\frac{I_0}8$.
+\step{Middle removed.} The angle between the two left is $90^\circ$, so $\cos^290^\circ=0$ and nothing passes. The middle polariser \emph{rotates} the polarisation; it does not only block light.
+\step{Wave plate.} $\begin{pmatrix}1&0\\0&i\end{pmatrix}\dfrac1{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}=\dfrac1{\sqrt2}\begin{pmatrix}1\\i\end{pmatrix}$. The two components are equal in size and $90^\circ$ out of phase. That is circular polarisation.
+\ans{(a) $I_0/8$, (b) zero, (c) circularly polarised light.}
+\end{prob}
+
+\begin{prob}{Brewster angle}
+Unpolarised light hits glass ($n=1.50$) from air at Brewster's angle. Find the angle, the refraction angle and the fraction of power reflected.
+\sol
+\step{Brewster angle.} $\theta_B=\tan^{-1}1.50=56.3^\circ$.
+\step{Refraction angle.} At Brewster's angle the reflected and refracted rays are perpendicular: $\theta_t=90^\circ-56.3^\circ=33.7^\circ$. Check: $1.5\sin33.7^\circ=0.832=\sin56.3^\circ$.
+\step{$p$ polarisation.} $R_p=0$ by definition.
+\step{$s$ polarisation.} $R_s=\dfrac{\sin^2(\theta_i-\theta_t)}{\sin^2(\theta_i+\theta_t)}=\dfrac{\sin^2 22.6^\circ}{\sin^2 90^\circ}=0.148$.
+\step{Average.} Unpolarised light is half $s$, half $p$: $R=0.148/2=0.074$.
+\ans{$\theta_B=56.3^\circ$, $\theta_t=33.7^\circ$, $7.4\%$ reflected, fully $s$-polarised.}
+\end{prob}
+\begin{center}\begin{tikzpicture}\begin{axis}[xlabel={angle of incidence (degrees)},ylabel={reflectance},xmin=0,xmax=90,ymin=0,ymax=1,legend pos=north west]
+\addplot[ink,thick,samples=200,domain=1:89.9]{((cos(x)-1.5*cos(asin(sin(x)/1.5)))/(cos(x)+1.5*cos(asin(sin(x)/1.5))))^2};
+\addplot[acc,thick,samples=200,domain=1:89.9]{((1.5*cos(x)-cos(asin(sin(x)/1.5)))/(1.5*cos(x)+cos(asin(sin(x)/1.5))))^2};
+\legend{$R_s$,$R_p$}\end{axis}\end{tikzpicture}\\{\small Air to glass ($n=1.5$). $R_p$ touches zero at $56.3^\circ$.}\end{center}
+
+\section{Gaussian beams}
+A real laser beam is not a perfect parallel ray bundle. Its $1/e^2$ intensity radius is
+\[w(z)=w_0\sqrt{1+(z/z_R)^2},\qquad z_R=\frac{\pi w_0^2}{\lambda},\qquad \theta_{\text{half}}=\frac{\lambda}{\pi w_0}.\]
+A small waist spreads fast; a large waist spreads slowly. You cannot make both $w_0$ and $\theta$ small, because $w_0\theta=\lambda/\pi$.
+
+\begin{prob}{HeNe beam}
+A HeNe laser ($633\U{nm}$) has waist $w_0=0.50\U{mm}$. Find $z_R$, divergence, radius at $10\U{m}$, and the spot radius after a lens with $f=50\U{mm}$ placed near the waist.
+\sol
+\step{Rayleigh range.} $z_R=\dfrac{\pi(0.50\times10^{-3})^2}{633\times10^{-9}}=1.24\U{m}$.
+\step{Divergence.} $\theta=\dfrac{633\times10^{-9}}{\pi(0.50\times10^{-3})}=4.03\times10^{-4}\U{rad}=0.40\U{mrad}$ (half angle).
+\step{At 10 m.} $w=0.50\sqrt{1+(10/1.24)^2}=0.50(8.12)=4.06\U{mm}$.
+\step{Focused spot.} Since $f\ll z_R$, $w_0'\approx\dfrac{\lambda f}{\pi w_0}=(4.03\times10^{-4})(50\U{mm})=0.0201\U{mm}$.
+\ans{$1.24\U{m}$; $0.40\U{mrad}$; $4.06\U{mm}$; about $20\U{\mu m}$.}
+\end{prob}
+
+\begin{warn}\begin{itemize}
+\item Measuring the angle from the surface instead of from the normal.
+\item Forgetting that the object for lens 2 can be virtual (negative $s$).
+\item Counting only the path and forgetting the $\pi$ flip on reflection.
+\item Using $\lambda$ in air inside a film. Use $\lambda/n$, or optical path $nt$.
+\item Writing ABCD matrices left to right. The first element is on the right.
+\item Mixing beam radius and diameter, or half angle and full angle.
+\end{itemize}\end{warn}
+\end{document}

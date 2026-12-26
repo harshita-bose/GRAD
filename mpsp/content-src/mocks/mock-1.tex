@@ -1,0 +1,206 @@
+\begin{mcq}{Total internal reflection}
+\meta{chapter=optics; topic=fibres; difficulty=1}
+When can light be totally reflected at the flat surface between two clear materials?
+\opt{When it goes from the lower to the higher index at a large angle.}{Then the ray bends towards the normal and there is always a refracted ray.}
+\correct{When it goes from the higher to the lower index and the angle is above the critical angle.}{Snell's law would need $\sin\theta_2>1$. This is impossible, so no light is refracted.}
+\opt{When it goes from the higher to the lower index at any angle.}{Below the critical angle a part of the light still passes.}
+\opt{When it arrives at Brewster's angle.}{At this angle one polarisation has no reflection at all. This is the opposite effect.}
+\end{mcq}
+\begin{mcq}{Diverging lens}
+\meta{chapter=optics; topic=lenses; difficulty=1}
+A real object stands in front of a diverging lens. What is the image like?
+\opt{Real, inverted and smaller}{A diverging lens cannot bring light from a real object to a point behind it.}
+\opt{Virtual, upright and larger}{This is a converging lens with the object inside the focal length.}
+\opt{It depends on the object distance.}{For a diverging lens $1/s'=1/f-1/s$ is negative for every real object.}
+\correct{Virtual, upright and smaller}{$s'<0$ and $|s'|<s$ for every $s>0$, so $m=-s'/s$ is between 0 and 1.}
+\end{mcq}
+\begin{mcq}{Double slit under water}
+\meta{chapter=optics; topic=interference; difficulty=2}
+A double-slit experiment is put completely under water ($n=1.33$). The laser stays the same. What happens to the fringe spacing?
+\correct{It becomes 1.33 times smaller.}{The spacing is $\lambda L/d$ and the wavelength in water is $\lambda/n$.}
+\opt{It becomes 1.33 times larger.}{The wavelength becomes shorter in water, not longer.}
+\opt{It does not change.}{The frequency does not change, but the spacing depends on the wavelength.}
+\opt{The fringes disappear.}{The light is still coherent. Only the wavelength is different.}
+\end{mcq}
+\begin{mcq}{Better resolution}
+\meta{chapter=optics; topic=diffraction; difficulty=1}
+A telescope is limited by diffraction. The new one has twice the diameter and works at half the wavelength. By what factor does the smallest angle that it can resolve change?
+\opt{$1$ (no change)}{Both changes make the angle smaller. They do not cancel.}
+\opt{$\frac12$}{This counts only one of the two changes.}
+\correct{$\frac14$}{$\theta=1.22\,\lambda/D$. Half the wavelength and twice the diameter give $\frac12\times\frac12$.}
+\opt{$4$}{The angle becomes smaller, so the resolution becomes better.}
+\end{mcq}
+\begin{mcq}{Pendulum on the Moon}
+\meta{chapter=waves; topic=shm; difficulty=1}
+A pendulum is taken to the Moon, where $g$ is six times smaller. How does its period change (small swings)?
+\opt{It does not change.}{This is true for a mass on a spring. The restoring force of a pendulum depends on $g$.}
+\correct{It becomes $\sqrt6$ times longer.}{$T=2\pi\sqrt{l/g}$, so $T\propto1/\sqrt g$.}
+\opt{It becomes 6 times longer.}{The period depends on the square root of $g$.}
+\opt{It becomes $\sqrt6$ times shorter.}{A weaker pull gives slower swings.}
+\end{mcq}
+\begin{mcq}{Work done by a magnetic field}
+\meta{chapter=em; topic=motion; difficulty=1}
+A particle with charge $q$ makes one full circle of radius $r$ in a uniform field $B$ at speed $v$. How much work does the magnetic force do?
+\opt{$2\pi r\,qvB$}{This would need a force along the path. The magnetic force is at right angles to it.}
+\opt{$\pi r^2qvB$}{This does not even have the unit of energy.}
+\opt{$qvB\,r$}{Work needs a force along the direction of motion.}
+\correct{Zero}{The force is always perpendicular to the velocity, so $\mathbf F\cdot\mathbf v=0$ at every moment.}
+\end{mcq}
+\begin{mcq}{Centre of a charged ring}
+\meta{chapter=em; topic=statics; difficulty=1}
+A thin ring of radius $R$ carries the charge $Q$, spread evenly. What are the field $E$ and the potential $V$ at its centre ($V=0$ far away)?
+\opt{$E=0$ and $V=0$}{The field is zero, but every piece of charge adds a potential of the same sign.}
+\opt{$E=Q/4\pi\varepsilon_0R^2$ and $V=Q/4\pi\varepsilon_0R$}{The fields of opposite pieces point in opposite directions and cancel.}
+\correct{$E=0$ and $V=Q/4\pi\varepsilon_0R$}{The field vectors cancel by symmetry. The potential is a number, and all the charge is at the distance $R$.}
+\opt{$E=Q/4\pi\varepsilon_0R^2$ and $V=0$}{It is the other way round: vectors can cancel here, numbers with the same sign cannot.}
+\end{mcq}
+\begin{mcq}{A very short click}
+\meta{chapter=fourier; topic=transform; difficulty=1}
+Which spectrum does an ideal, infinitely short pulse $\delta(t)$ have?
+\correct{The same size at all frequencies}{$\int\delta(t)e^{-i\omega t}\dd t=1$ for every $\omega$.}
+\opt{Only one frequency}{One frequency needs a wave that lasts forever.}
+\opt{Only low frequencies}{A long, slow pulse has only low frequencies.}
+\opt{A Gaussian}{A Gaussian spectrum belongs to a Gaussian pulse of finite length.}
+\end{mcq}
+\begin{mcq}{Matter waves}
+\meta{chapter=quantum; topic=photons; difficulty=1}
+The kinetic energy of a slow electron becomes four times larger. What happens to its de Broglie wavelength?
+\opt{It becomes four times shorter.}{$\lambda=h/p$, and $p$ goes as the square root of the energy.}
+\opt{It becomes twice as long.}{A faster particle has a shorter wavelength.}
+\correct{It becomes half as long.}{$p=\sqrt{2mK}$ doubles, so $\lambda=h/p$ is halved.}
+\opt{It does not change.}{The wavelength depends on the momentum.}
+\end{mcq}
+\begin{mcq}{Doped silicon}
+\meta{chapter=quantum; topic=devices; difficulty=1}
+Silicon has $n_i=10^{10}\U{cm^{-3}}$. It is doped with $10^{16}\U{cm^{-3}}$ donors. What is the density of holes?
+\opt{$10^{16}\U{cm^{-3}}$}{This is the density of the electrons.}
+\correct{$10^4\U{cm^{-3}}$}{$np=n_i^2$, so $p=10^{20}/10^{16}=10^4\U{cm^{-3}}$.}
+\opt{$10^{10}\U{cm^{-3}}$}{This is the density in pure silicon. The many electrons reduce the number of holes.}
+\opt{Zero}{There are few holes, but not none. Heat always makes new pairs.}
+\end{mcq}
+
+\begin{prob}{Designing a small projector}
+\meta{chapter=optics; topic=lenses; difficulty=1}
+A thin lens has $f=120\U{mm}$. (a) An object $10\U{mm}$ tall stands $300\U{mm}$ in front of it. Find the position, the size and the type of the image. (b) The lens is plano-convex and made of glass with $n=1.60$. Find the radius of its curved side. (c) Where must the object stand to give a real image twice as large as the object?
+\sol
+\step[3]{Image position.} \[\frac1{s'}=\frac1{120}-\frac1{300}=\frac{5-2}{600}=\frac1{200}\ \Rightarrow\ s'=200\U{mm}.\]
+\step[2]{Image size.} $m=-\dfrac{200}{300}=-0.667$. The image is real, inverted and $6.67\U{mm}$ tall.
+\step[2]{Radius.} One side is flat, so $1/f=(n-1)/R$: \[R=(n-1)f=0.60\times120=72\U{mm}.\]
+\step[3]{Twice as large.} A real image is inverted, so $m=-2$ and $s'=2s$: \[\frac1s+\frac1{2s}=\frac3{2s}=\frac1{120}\ \Rightarrow\ s=180\U{mm},\quad s'=360\U{mm}.\]
+\ans{(a) $200\U{mm}$ behind the lens, real, inverted, $6.67\U{mm}$ tall. (b) $R=72\U{mm}$. (c) $180\U{mm}$ in front of the lens.}
+\end{prob}
+\begin{prob}{One lens with matrices}
+\meta{chapter=optics; topic=abcd; difficulty=2}
+A ray starts at a plane a distance $s$ in front of a thin lens and ends at a plane a distance $s'$ behind it. (a) Find the matrix of the system. (b) Which element must be zero if the two planes are object and image? Derive the lens formula from it. (c) Now take $s=s'=f=50\U{mm}$. Where does a ray with angle $2.0\U{mrad}$ arrive, and why does its start height not matter?
+\sol
+\step[3]{Matrix.} The first element goes on the right:
+\[M=\begin{pmatrix}1&s'\\0&1\end{pmatrix}\begin{pmatrix}1&0\\-1/f&1\end{pmatrix}\begin{pmatrix}1&s\\0&1\end{pmatrix}=\begin{pmatrix}1-\dfrac{s'}f&s+s'-\dfrac{ss'}f\\-\dfrac1f&1-\dfrac sf\end{pmatrix}.\]
+\step[2]{Condition for an image.} $y_2=Ay_1+B\theta_1$. All rays from one point must meet again, whatever their angle. So $B=0$.
+\step[2]{Lens formula.} $s+s'-ss'/f=0$. Divide by $ss'$: \[\frac1{s'}+\frac1s=\frac1f.\]
+\step[3]{Focal planes.} With $s=s'=f$: $A=1-1=0$ and $B=f+f-f=f$. So $y_2=f\theta_1=50\U{mm}\times2.0\times10^{-3}=0.10\U{mm}$. The start height has the factor $A=0$. The lens turns angles into positions. This is the plane where the Fourier transform appears.
+\ans{$B=0$ gives $1/s+1/s'=1/f$. In the focal plane the ray arrives at $y_2=f\theta_1=0.10\U{mm}$ for every start height.}
+\end{prob}
+\begin{prob}{Colours of an oil film}
+\meta{chapter=optics; topic=interference; difficulty=2}
+An oil film ($n=1.45$, thickness $310\U{nm}$) floats on water ($n=1.33$). White light falls on it from above, at right angles. (a) Which reflected wave gets an extra phase $\pi$? (b) Which visible wavelength ($400$ to $700\U{nm}$) is reflected most strongly, and which most weakly? (c) Find the strongest wavelength for light that arrives at $40^\circ$ to the normal.
+\sol
+\step[2]{Phase shifts.} Air to oil goes to a higher index: extra phase $\pi$. Oil to water goes to a lower index: no extra phase. So there is one extra $\pi$ in total.
+\step[3]{Strongest.} The path in the film must make up for the $\pi$: \[2nt=\left(m+\tfrac12\right)\lambda,\qquad2nt=2\times1.45\times310=899\U{nm}.\] $m=0$: $1798\U{nm}$. $m=1$: $899/1.5=599\U{nm}$. $m=2$: $360\U{nm}$. Only $599\U{nm}$ is visible.
+\step[2]{Weakest.} $2nt=m\lambda$: $899\U{nm}$, $450\U{nm}$, $300\U{nm}$. Only $450\U{nm}$ is visible.
+\step[3]{Light at an angle.} Inside the oil $\sin\theta_t=\sin40^\circ/1.45=0.443$, so $\cos\theta_t=0.896$. The path difference is $2nt\cos\theta_t$: \[\lambda=\frac{899\times0.896}{1.5}=537\U{nm}.\]
+\ans{(a) Only the wave from the upper surface. (b) Strongest $599\U{nm}$ (orange), weakest $450\U{nm}$ (blue). (c) $537\U{nm}$ (green).}
+\end{prob}
+\begin{prob}{Grating spectrometer}
+\meta{chapter=optics; topic=diffraction; difficulty=2}
+A grating has 500 lines per mm and is $25\U{mm}$ wide. Light of $532\U{nm}$ falls on it at right angles. (a) Find the angle of the first order and the highest order that exists. (b) Find the smallest wavelength difference that the grating can resolve in first order. (c) A lens with $f=200\U{mm}$ makes the spectrum on a camera. How far apart are $532\U{nm}$ and $533\U{nm}$?
+\sol
+\step[2]{First order.} $d=1\U{mm}/500=2.00\U{\mu m}$. \[\sin\theta=\frac\lambda d=\frac{532}{2000}=0.266\ \Rightarrow\ \theta=15.4^\circ.\]
+\step[2]{Highest order.} $m\le d/\lambda=2000/532=3.76$, so $m=3$.
+\step[3]{Resolution.} The number of lines is $N=500\times25=12500$. \[\frac\lambda{\Delta\lambda}=mN\ \Rightarrow\ \Delta\lambda=\frac{532}{12500}=0.0426\U{nm}.\]
+\step[3]{Distance on the camera.} Differentiate $d\sin\theta=\lambda$: \[\Delta\theta=\frac{\Delta\lambda}{d\cos\theta}=\frac{1}{2000\times0.964}=5.19\times10^{-4}\U{rad}.\] The distance is $f\Delta\theta=200\U{mm}\times5.19\times10^{-4}=0.104\U{mm}$.
+\ans{(a) $15.4^\circ$, highest order 3. (b) $0.0426\U{nm}$. (c) $0.104\U{mm}$.}
+\end{prob}
+\begin{prob}{Laser power control}
+\meta{chapter=optics; topic=polarisation; difficulty=2}
+A vertically polarised laser beam of $10\U{mW}$ passes a half-wave plate and then a polariser that transmits only horizontal light. (a) A half-wave plate reverses the part of the field across its fast axis. Show that it turns the polarisation by $2\theta$, if $\theta$ is the angle between the field and the fast axis. (b) Find the output for $\theta=22.5^\circ$. (c) Which angle gives $2.0\U{mW}$? (d) The plate is made of quartz with $\Delta n=0.0091$. How thin can it be for $633\U{nm}$?
+\sol
+\step[3]{Rotation.} Along the fast axis the field is $E\cos\theta$, across it $E\sin\theta$. After the plate the parts are $E\cos\theta$ and $-E\sin\theta$. This is a field at the angle $-\theta$ on the other side of the axis. The polarisation has turned by $2\theta$.
+\step[3]{Output power.} After the plate the field is at $2\theta$ from the vertical, so at $90^\circ-2\theta$ from the horizontal. Malus's law: \[P=P_0\cos^2(90^\circ-2\theta)=P_0\sin^22\theta.\] For $\theta=22.5^\circ$: $P=10\sin^245^\circ=5.0\U{mW}$.
+\step[2]{Angle for 2.0 mW.} $\sin^22\theta=0.20$, so $\sin2\theta=0.447$, $2\theta=26.6^\circ$ and $\theta=13.3^\circ$.
+\step[2]{Thickness.} The two parts must differ by half a wavelength: $\Delta n\,t=\lambda/2$. \[t=\frac{633\times10^{-9}}{2\times0.0091}=3.48\times10^{-5}\U{m}.\]
+\ans{(b) $5.0\U{mW}$. (c) $13.3^\circ$. (d) $34.8\U{\mu m}$.}
+\end{prob}
+\begin{prob}{Electron beam in a short magnet}
+\meta{chapter=em; topic=motion; difficulty=2}
+Electrons are accelerated through $500\U{V}$. They then enter a region of width $2.0\U{cm}$ with $B=1.0\U{mT}$ perpendicular to the beam. Find (a) the speed and the radius of the path, (b) the angle and the sideways shift at the exit, (c) the electric field that would keep the beam straight.
+\sol
+\step[2]{Speed.} \[v=\sqrt{\frac{2eU}m}=\sqrt{\frac{2\times1.602\times10^{-19}\times500}{9.109\times10^{-31}}}=1.33\times10^7\U{m/s}.\]
+\step[2]{Radius.} \[r=\frac{mv}{eB}=\frac{9.109\times10^{-31}\times1.326\times10^7}{1.602\times10^{-19}\times1.0\times10^{-3}}=0.0754\U{m}.\]
+\step[2]{Angle.} The path is a part of a circle. It covers $w=r\sin\theta$ in the forward direction: \[\sin\theta=\frac{2.0}{7.54}=0.265\ \Rightarrow\ \theta=15.4^\circ.\]
+\step[2]{Shift.} $r(1-\cos\theta)=7.54\U{cm}\times(1-0.9642)=0.270\U{cm}$.
+\step[2]{Straight beam.} The two forces must cancel: $eE=evB$, so \[E=vB=1.326\times10^7\times1.0\times10^{-3}=1.33\times10^4\U{V/m}.\] The field is at right angles to both the beam and $\mathbf B$.
+\ans{(a) $1.33\times10^7\U{m/s}$, $r=7.54\U{cm}$. (b) $15.4^\circ$ and $2.7\U{mm}$. (c) $1.33\times10^4\U{V/m}$.}
+\end{prob}
+\begin{prob}{Capacitor with a glass plate}
+\meta{chapter=em; topic=statics; difficulty=2}
+Two metal plates of area $100\U{cm^2}$ are $2.0\U{mm}$ apart. A glass plate ($\varepsilon_r=4.0$, thickness $1.0\U{mm}$) fills half of the gap. The rest is air. A battery holds the voltage at $100\U{V}$. (a) Derive the capacitance. (b) Find the field in the air and in the glass. (c) Find the stored energy.
+\sol
+\step[2]{Fields.} Let $\sigma=Q/A$. Gauss's law gives $E_{air}=\sigma/\varepsilon_0$ and $E_{glass}=\sigma/\varepsilon_r\varepsilon_0$.
+\step[2]{Voltage.} With the gap $d$ and the glass thickness $t$: \[V=E_{air}(d-t)+E_{glass}t=\frac\sigma{\varepsilon_0}\left(d-t+\frac t{\varepsilon_r}\right).\]
+\step[2]{Capacitance.} \[C=\frac QV=\frac{\varepsilon_0A}{d-t+t/\varepsilon_r}=\frac{8.854\times10^{-12}\times0.0100}{1.25\times10^{-3}}=7.08\times10^{-11}\U{F}.\]
+\step[2]{Field values.} \[E_{air}=\frac V{d-t+t/\varepsilon_r}=\frac{100}{1.25\times10^{-3}}=8.0\times10^4\U{V/m}.\] In the glass it is four times smaller: $2.0\times10^4\U{V/m}$.
+\step[2]{Energy.} \[W=\tfrac12CV^2=\tfrac12\times7.08\times10^{-11}\times100^2=3.54\times10^{-7}\U{J}.\]
+\ans{(a) $C=70.8\U{pF}$. (b) $8.0\times10^4\U{V/m}$ in air and $2.0\times10^4\U{V/m}$ in glass. (c) $3.54\times10^{-7}\U{J}$.}
+\end{prob}
+\begin{prob}{Two pulses make fringes}
+\meta{chapter=fourier; topic=transform; difficulty=2}
+(a) Find the Fourier transform of $x(t)=e^{-a|t|}$ with $a>0$. (b) A second, equal pulse follows after the time $T$: $y(t)=x(t)+x(t-T)$. Find $|Y(\omega)|^2$. (c) A spectrometer shows two equal laser pulses, one behind the other. The spectrum has fringes $2.0\U{THz}$ apart. Find the delay and the difference in path length.
+\sol
+\step[3]{One pulse.} Split the integral at $t=0$: \[X=\int_{-\infty}^0e^{(a-i\omega)t}\dd t+\int_0^\infty e^{-(a+i\omega)t}\dd t=\frac1{a-i\omega}+\frac1{a+i\omega}=\frac{2a}{a^2+\omega^2}.\]
+\step[2]{Two pulses.} A delay gives the factor $e^{-i\omega T}$: $Y=X(1+e^{-i\omega T})$.
+\step[2]{Square.} $|1+e^{-i\omega T}|^2=2+2\cos\omega T=4\cos^2(\omega T/2)$, so \[|Y|^2=\frac{16a^2}{(a^2+\omega^2)^2}\cos^2\frac{\omega T}2.\]
+\step[3]{Delay from the fringes.} The $\cos^2$ repeats when $\omega T$ grows by $2\pi$. This is a step of $1/T$ in frequency. \[T=\frac1{2.0\times10^{12}}=5.0\times10^{-13}\U{s},\qquad cT=2.998\times10^8\times5.0\times10^{-13}=1.50\times10^{-4}\U{m}.\]
+\ans{(a) $2a/(a^2+\omega^2)$. (b) $4|X|^2\cos^2(\omega T/2)$. (c) $0.50\U{ps}$ and $0.150\U{mm}$.}
+\end{prob}
+\begin{prob}{Filter and amplifier}
+\meta{chapter=fourier; topic=circuits; difficulty=2}
+A sensor signal passes a high-pass filter ($C=10\U{nF}$ in series, $R$ to ground). Then an ideal non-inverting op-amp amplifies it 20 times. (a) Find $R$ for a cut-off frequency of $1.0\U{kHz}$. (b) Choose the feedback resistors. (c) Find the total gain at $100\U{Hz}$ as a number and in dB. (d) Find the phase shift at $100\U{Hz}$.
+\sol
+\step[2]{Resistor.} \[R=\frac1{2\pi f_cC}=\frac1{2\pi\times1.0\times10^3\times10\times10^{-9}}=1.59\times10^4\U{\Omega}.\]
+\step[2]{Feedback.} The gain is $1+R_f/R_1=20$, so $R_f=19R_1$. For example $R_1=1.0\U{k\Omega}$ and $R_f=19\U{k\Omega}$. The op-amp takes no input current, so it does not load the filter.
+\step[4]{Gain at 100 Hz.} With $x=f/f_c=0.10$: \[H=\frac{ix}{1+ix},\qquad|H|=\frac{0.10}{\sqrt{1.01}}=0.0995.\] The total gain is $20\times0.0995=1.99$. In decibel: $20\log_{10}1.99=5.98\U{dB}$.
+\step[2]{Phase.} $\arg H=90^\circ-\arctan0.10=84.3^\circ$. The output is ahead of the input.
+\ans{(a) $15.9\U{k\Omega}$. (b) $R_f/R_1=19$. (c) $1.99$, which is $5.98\U{dB}$. (d) $+84.3^\circ$.}
+\end{prob}
+\begin{prob}{Weakly damped mass on a spring}
+\meta{chapter=waves; topic=shm; difficulty=2}
+A mass of $0.20\U{kg}$ hangs on a spring with $k=80\U{N/m}$. The friction force is $-b\dot x$ with $b=0.40\U{kg/s}$. It is pulled $5.0\U{cm}$ away from rest and let go. (a) Show that the motion is underdamped. (b) Find $x(t)$. (c) When has the energy fallen to about $1\%$? (d) Which $b$ gives critical damping?
+\sol
+\step[2]{Type of motion.} $\omega_0=\sqrt{80/0.20}=20\U{s^{-1}}$ and $\gamma=b/m=2.0\U{s^{-1}}$. Since $\gamma<2\omega_0$, the motion is underdamped. $Q=\omega_0/\gamma=10$.
+\step[1]{Frequency.} \[\omega_d=\sqrt{\omega_0^2-\gamma^2/4}=\sqrt{400-1}=19.97\U{s^{-1}}.\]
+\step[3]{Solution.} Put $x=e^{-\gamma t/2}(A\cos\omega_dt+B\sin\omega_dt)$. $x(0)=A=5.0\U{cm}$. The speed at the start is $-\frac\gamma2A+\omega_dB=0$, so $B=\dfrac{\gamma A}{2\omega_d}=\dfrac{1.0\times5.0}{19.97}=0.25\U{cm}$: \[x(t)=e^{-t}\left(5.0\cos19.97t+0.25\sin19.97t\right)\U{cm}\quad(t\text{ in s}).\]
+\step[2]{Energy.} The energy falls as $e^{-\gamma t}$ on average: $e^{-2.0t}=0.01$, so $t=\ln100/2.0=2.30\U{s}$.
+\step[2]{Critical damping.} $\gamma=2\omega_0$, so $b=2m\omega_0=2\times0.20\times20=8.0\U{kg/s}$.
+\ans{(b) $x=e^{-t}(5.0\cos19.97t+0.25\sin19.97t)\U{cm}$. (c) $2.30\U{s}$. (d) $8.0\U{kg/s}$.}
+\end{prob}
+\begin{prob}{Second level of a box}
+\meta{chapter=quantum; topic=schrodinger; difficulty=2}
+An electron is in the second level ($n=2$) of a box $0<x<L$ with infinite walls, $L=0.80\U{nm}$. (a) Write the normalised wavefunction and calculate the energy in eV. (b) Find the probability to find the electron in $0<x<L/4$. (c) What is $\langle x\rangle$, and how likely is the electron close to this point? (d) Which wavelength lifts it to $n=3$?
+\sol
+\step[1]{Wavefunction.} $\psi_2=\sqrt{\dfrac2L}\sin\dfrac{2\pi x}L$.
+\step[3]{Energy.} \[E_1=\frac{h^2}{8mL^2}=\frac{(6.626\times10^{-34})^2}{8\times9.109\times10^{-31}\times(0.80\times10^{-9})^2}=9.41\times10^{-20}\U{J}=0.588\U{eV}.\] $E_2=4E_1=2.35\U{eV}$.
+\step[3]{Probability.} With $\sin^2a=\frac12(1-\cos2a)$: \[P=\frac2L\int_0^{L/4}\sin^2\frac{2\pi x}L\dd x=\frac1L\left[x-\frac L{4\pi}\sin\frac{4\pi x}L\right]_0^{L/4}=\frac14-0=0.25.\]
+\step[1]{Average position.} The density is symmetric about the middle, so $\langle x\rangle=L/2$. But $\psi_2(L/2)=0$: the electron is almost never close to its average position.
+\step[2]{Wavelength.} $E_3-E_2=(9-4)E_1=5\times0.588=2.94\U{eV}$, so $\lambda=1240/2.94=422\U{nm}$.
+\ans{(a) $E_2=2.35\U{eV}$. (b) $0.25$. (c) $L/2$, where the density is zero. (d) $422\U{nm}$.}
+\end{prob}
+\begin{prob}{Threshold of a solid-state laser}
+\meta{chapter=quantum; topic=lasers; difficulty=3}
+A four-level laser has a crystal of length $l=0.10\U{m}$ and radius $2.0\U{mm}$. The mirrors have $R_1=1.00$ and $R_2=0.90$. The light loses another $2.0\%$ on each pass. The optical length of the cavity is $0.50\U{m}$. For the crystal $\sigma=2.8\times10^{-23}\U{m^2}$ and $\tau=230\U{\mu s}$. Find (a) the threshold gain coefficient, (b) the inversion at threshold, (c) the mode spacing and the photon lifetime, (d) the smallest pump power that the crystal must absorb at $808\U{nm}$.
+\sol
+\step[3]{Threshold gain.} After one round trip the light must have the same power. The gain acts over $2l$ and there are two passes with the loss $0.020$: \[R_1R_2\,e^{2\gamma l-2\times0.020}=1\ \Rightarrow\ \gamma=\frac{0.040-\ln0.90}{2\times0.10}=\frac{0.145}{0.20}=0.727\U{m^{-1}}.\]
+\step[1]{Inversion.} \[\Delta N=\frac\gamma\sigma=\frac{0.727}{2.8\times10^{-23}}=2.60\times10^{22}\U{m^{-3}}.\]
+\step[3]{Cavity.} One round trip is $1.0\U{m}$ of optical path. The mode spacing is $c/1.0\U{m}=300\U{MHz}$. A round trip takes $3.34\U{ns}$ and loses the fraction $0.145$ (as an exponent), so \[\tau_c=\frac{3.34}{0.145}=23\U{ns}.\]
+\step[3]{Pump power.} The lower laser level is empty, so $N_2=\Delta N$. The atoms decay after $\tau$ on average, and one pump photon replaces each: \[P=\frac{\Delta N\,V}\tau\cdot\frac{hc}{\lambda_p},\qquad V=\pi(2.0\times10^{-3})^2\times0.10=1.26\times10^{-6}\U{m^3}.\] With $hc/\lambda_p=2.46\times10^{-19}\U{J}$ this gives $P=35\U{W}$.
+\ans{(a) $0.727\U{m^{-1}}$. (b) $2.60\times10^{22}\U{m^{-3}}$. (c) $300\U{MHz}$ and $23\U{ns}$. (d) $35\U{W}$.}
+\end{prob}

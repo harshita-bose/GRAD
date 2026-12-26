@@ -1,0 +1,14 @@
+---
+import Barrier from './demos/Barrier';
+import CrossedFields from './demos/CrossedFields';
+import Oscillator from './demos/Oscillator';
+import Pulse from './demos/Pulse';
+import TwoLens from './demos/TwoLens';
+interface Props { name: string }
+const { name } = Astro.props;
+---
+{name === 'two-lens' && <TwoLens client:visible />}
+{name === 'oscillator' && <Oscillator client:visible />}
+{name === 'crossed-fields' && <CrossedFields client:visible />}
+{name === 'pulse' && <Pulse client:visible />}
+{name === 'barrier' && <Barrier client:visible />}

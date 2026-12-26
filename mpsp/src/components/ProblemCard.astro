@@ -1,0 +1,11 @@
+---
+import { getEntry } from 'astro:content';
+import { LEVEL, TYPE, url } from '../lib/site';
+import Md from './Md.astro';
+interface Props { id: string }
+const p = (await getEntry('problems', Astro.props.id))!;
+---
+<a class="card p-card plain" href={url(`practice/${p.id}/`)}>
+  <span><small>Question {p.data.n} · {TYPE[p.data.type]} · {LEVEL[p.data.difficulty]}{p.data.origin === 'mit' && ' · MIT OpenCourseWare'}</small><strong><Md text={p.data.title} inline /></strong></span>
+  <svg class="ml-auto shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+</a>

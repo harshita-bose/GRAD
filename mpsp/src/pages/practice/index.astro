@@ -1,0 +1,16 @@
+---
+import Filters from '../../components/Filters';
+import IndexData from '../../components/IndexData.astro';
+import { QuestionList } from '../../components/QuestionNav';
+import Base from '../../layouts/Base.astro';
+import { chapters, url } from '../../lib/site';
+const cs = await chapters();
+const list = cs.map((x) => ({ id: x.id, title: x.data.title, topics: x.data.topics }));
+const names = Object.fromEntries(cs.flatMap((c) => c.data.topics.map((t) => [`${c.id}/${t.id}`, t.title])));
+---
+<Base title="Practice">
+  <IndexData />
+  <h1 class="title">Practice</h1>
+  <p class="muted mt-1 mb-5">Choose a filter, then open a question. Next and Previous stay inside your list.</p>
+  <div class="practice" style="--n:2"><Filters client:load chapters={list} /><div class="min-w-0 min-[1101px]:col-span-2"><QuestionList client:load base={url()} names={names} /></div></div>
+</Base>

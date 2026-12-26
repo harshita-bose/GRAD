@@ -1,0 +1,16 @@
+---
+import charts from '../content/generated/charts.json';
+import figures from '../../content-src/figures.json';
+import Chart from './Chart.astro';
+import Diagram from './Diagram.astro';
+import Flow from './Flow.astro';
+import Md from './Md.astro';
+interface Props { name: string; caption?: string }
+const { name, caption } = Astro.props;
+const f = (figures as Record<string, { component?: string; alt: string }>)[name];
+const chart = (charts as Record<string, unknown>)[name];
+---
+<figure>
+  {chart ? <Chart name={name} /> : f.component!.startsWith('Flow') ? <Flow name={f.component!} label={f.alt} /> : <Diagram name={f.component!} label={f.alt} />}
+  {caption && <figcaption><Md text={caption} inline /></figcaption>}
+</figure>

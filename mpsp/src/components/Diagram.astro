@@ -1,0 +1,77 @@
+---
+interface Props { name: string; label: string }
+const { name, label } = Astro.props;
+const wave = (x: number, y: number) => `M${x} ${y}` + 'q4 -9 8 0t8 0t8 0t8 0t8 0t8 0' + 'h8m-7 -5l7 5l-7 5';
+const coil = (a: number, b: number) => { const n = Math.round((b - a - 20) / 11); return `M${a} 60h10` + Array.from({ length: n }, () => `c4 -22 ${(b - a - 20) / n + 4} -22 ${(b - a - 20) / n} 0c-2 14 -9 14 -7 0m7 0`).join('') + `h10`; };
+---
+{name === 'LensRays' && <svg class="diagram" viewBox="0 0 640 260" role="img" aria-label={label}>
+  <path class="g" d="M20 120H620" /><path class="a" d="M320 28C345 80 345 160 320 212C295 160 295 80 320 28Z" style="fill:var(--surface-2)" />
+  <path class="l" d="M80 120V56m-6 9l6 -10l6 10" /><path class="r" d="M560 120V184m-6 -9l6 10l6 -10" />
+  <path class="r" d="M80 56H320L560 184" style="stroke-width:1.9" /><path d="M80 56L560 184" style="stroke:var(--c3);fill:none;stroke-width:1.9" stroke-dasharray="7 4" />
+  <circle cx="440" cy="120" r="4" fill="var(--text)" /><circle cx="200" cy="120" r="4" fill="var(--text)" />
+  <text x="446" y="110" class="it">F′</text><text x="194" y="145" class="it">F</text><text x="58" y="42">object</text><text x="536" y="206">image</text>
+  <path class="g" d="M82 228H318m-9 -5l9 5l-9 5M91 223l-9 5l9 5M322 228H558m-9 -5l9 5l-9 5M331 223l-9 5l9 5" /><text x="196" y="250" class="it">s</text><text x="436" y="250" class="it">s′</text>
+</svg>}
+{name === 'CoupledMasses' && <svg class="diagram" viewBox="0 0 640 120" role="img" aria-label={label} style="max-width:560px">
+  <path d="M8 20h12v80h-12zM620 20h12v80h-12z" fill="var(--edge)" />
+  <path class="g" d={coil(20, 160)} /><path class="r" d={coil(220, 420)} /><path class="g" d={coil(480, 620)} />
+  <rect class="a" x="160" y="32" width="60" height="56" rx="6" style="fill:var(--surface-2)" /><rect class="a" x="420" y="32" width="60" height="56" rx="6" style="fill:var(--surface-2)" />
+  <text x="182" y="66" class="it">m</text><text x="442" y="66" class="it">m</text><text x="84" y="28" class="it">k</text><text x="310" y="28" class="it">k<tspan dy="5" font-size="13">c</tspan></text><text x="544" y="28" class="it">k</text>
+</svg>}
+{name === 'RcCircuit' && <svg class="diagram" viewBox="0 0 420 190" role="img" aria-label={label} style="max-width:420px">
+  <path class="l" d="M70 72V30H130M210 30H290V84M290 98V160H70V114M290 30H345" /><circle class="l" cx="70" cy="93" r="21" /><path class="l" d="M58 93q6 -13 12 0t12 0" />
+  <rect class="a" x="130" y="19" width="80" height="22" /><path class="a" d="M268 84H312M268 98H312" /><circle cx="290" cy="30" r="4" fill="var(--text)" />
+  <text x="8" y="99" class="it">V<tspan dy="5" font-size="12">in</tspan></text><text x="163" y="64" class="it">R</text><text x="324" y="98" class="it">C</text><text x="352" y="36" class="it">V<tspan dy="5" font-size="12">out</tspan></text>
+</svg>}
+{name === 'ThreeProcesses' && <div class="grid gap-5 sm:grid-cols-3" role="img" aria-label={label}>
+  {['Absorption', 'Spontaneous emission', 'Stimulated emission'].map((t, i) => <div class="text-center" aria-hidden="true">
+    <svg class="diagram" viewBox="0 0 220 130" style="max-width:240px;margin:auto">
+      <path class="l" d="M60 20H160M60 110H160" /><path class="a" d={i ? 'M110 24V102m-6 -9l6 10l6 -10' : 'M110 106V28m-6 9l6 -10l6 10'} />
+      {i !== 1 && <path class="r" d={wave(18, 65)} />}{i === 1 && <path class="r" d={wave(130, 65)} />}{i === 2 && <><path class="r" d={wave(130, 52)} /><path class="r" d={wave(130, 80)} /></>}
+      <circle cx="110" cy={i ? 20 : 110} r="6" fill="var(--c1)" />
+    </svg><span class="text-[14.5px]">{t}</span></div>)}
+</div>}
+{name === 'BlockSprings' && <svg class="diagram" viewBox="0 0 440 110" role="img" aria-label={label} style="max-width:440px">
+  <path d="M8 20h12v72h-12zM420 20h12v72h-12z" fill="var(--edge)" /><path class="l" d="M8 92H432" />
+  <path class="a" d={coil(20, 180)} /><path class="r" d={coil(260, 420)} /><rect class="a" x="180" y="32" width="80" height="58" rx="6" style="fill:var(--surface-2)" />
+  <text x="210" y="67" class="it">M</text><text x="90" y="28" class="it">K</text><text x="328" y="28" class="it">2K</text>
+</svg>}
+{name === 'TwoBeads' && <svg class="diagram" viewBox="0 0 480 130" role="img" aria-label={label} style="max-width:480px">
+  <path class="l" d="M20 40V100M460 40V100" stroke-width="5" /><path class="g" d="M20 80H460" stroke-dasharray="5 5" /><path class="a" d="M20 80L167 48L313 36L460 80" />
+  <circle cx="167" cy="48" r="9" fill="var(--c2)" /><circle cx="313" cy="36" r="9" fill="var(--c2)" /><path class="l" d="M167 58V80M313 46V80" stroke-width="1.5" />
+  <text x="176" y="74" class="it">y<tspan dy="4" font-size="12">1</tspan></text><text x="322" y="70" class="it">y<tspan dy="4" font-size="12">2</tspan></text><text x="160" y="30" class="it">m</text><text x="306" y="20" class="it">m</text>
+  <text x="88" y="106" class="it">a</text><text x="236" y="106" class="it">a</text><text x="384" y="106" class="it">a</text>
+</svg>}
+{name === 'BentWire' && <svg class="diagram" viewBox="0 0 530 220" role="img" aria-label={label} style="max-width:530px">
+  <path class="a" d="M90 15V205M390 205V110H250" /><path class="l" d="M76 70V35m-5 9l5 -9l5 9M340 96H305m9 -5l-9 5l9 5" /><path class="g" d="M90 110H170M390 110H470" stroke-dasharray="5 5" />
+  <circle cx="172" cy="110" r="4" fill="var(--text)" /><circle cx="472" cy="110" r="4" fill="var(--text)" />
+  <text x="58" y="58" class="it">I</text><text x="318" y="84" class="it">I</text><text x="122" y="102" class="it">R</text><text x="424" y="102" class="it">R</text><text x="182" y="116">X</text><text x="482" y="116">X</text><text x="104" y="200">(a)</text><text x="404" y="200">(b)</text>
+</svg>}
+{name === 'FallingLoop' && <svg class="diagram" viewBox="0 0 480 290" role="img" aria-label={label} style="max-width:460px">
+  <rect x="20" y="70" width="440" height="150" fill="var(--surface-2)" />
+  {[0, 1, 2, 3, 4, 5, 6, 7].flatMap((i) => [0, 1, 2].map((j) => <path class="g" d={`M${44 + i * 56 - 5} ${92 + j * 52 - 5}l10 10m0 -10l-10 10`} />))}
+  <rect class="a" x="62" y="30" width="76" height="76" /><rect class="a" x="202" y="106" width="76" height="76" /><rect class="a" x="342" y="184" width="76" height="76" />
+  <path class="r" d="M100 112V138m-5 -8l5 8l5 -8M240 188V214m-5 -8l5 8l5 -8M380 264V286m-5 -8l5 8l5 -8" />
+  <text x="94" y="24">I</text><text x="234" y="100">II</text><text x="370" y="178">III</text><text x="300" y="60"><tspan class="it">B</tspan> into the page</text>
+</svg>}
+{name === 'FibreRay' && <svg class="diagram" viewBox="0 0 560 190" role="img" aria-label={label} style="max-width:560px">
+  <rect x="150" y="25" width="400" height="140" fill="var(--surface-2)" /><rect x="150" y="60" width="400" height="70" fill="var(--bg)" stroke="var(--edge)" />
+  <path class="g" d="M20 95H550" stroke-dasharray="6 5" /><path class="a" d="M60 162L150 95L250 60L450 130L550 95" stroke-linejoin="round" /><path class="g" d="M250 40V125" />
+  <text x="80" y="116" class="it">θ<tspan dy="4" font-size="12">a</tspan></text><text x="200" y="91" class="it">θ<tspan dy="4" font-size="12">r</tspan></text><text x="497" y="122" class="it">n<tspan dy="4" font-size="12">1</tspan></text><text x="497" y="52" class="it">n<tspan dy="4" font-size="12">2</tspan></text>
+  <text x="20" y="30">air</text><text x="160" y="50">cladding</text><text x="360" y="85">core</text>
+</svg>}
+{name === 'DoubleSlit' && <svg class="diagram" viewBox="0 0 440 230" role="img" aria-label={label} style="max-width:440px">
+  <path class="l" d="M110 10V62M110 78V152M110 168V220" stroke-width="5" /><path class="a" d="M110 70L350 12M110 160L350 102" /><path class="g" d="M110 70L131 155M110 70H200M110 160H200" stroke-dasharray="5 4" />
+  <path class="r" d="M110 160L131 155" stroke-width="4" /><path class="g" d="M84 70V160m-4 -8l4 8l4 -8M80 78l4 -8l4 8M20 70H76M20 160H76" />
+  <text x="62" y="120" class="it">d</text><text x="206" y="66" class="it">θ</text><text x="206" y="156" class="it">θ</text><text x="138" y="184"><tspan class="it">d</tspan> sin <tspan class="it">θ</tspan></text>
+</svg>}
+{name === 'ThinFilm' && <svg class="diagram" viewBox="0 0 440 200" role="img" aria-label={label} style="max-width:440px">
+  <rect x="10" y="80" width="420" height="60" fill="var(--surface-2)" /><rect x="10" y="140" width="420" height="50" fill="var(--border)" />
+  <path class="l" d="M10 80H430M10 140H430" /><path class="g" d="M110 15L160 80" /><path class="a" d="M160 80L210 15m-9 5l9 -5l-2 10" /><path class="r" d="M160 80L190 140L220 80L270 15m-9 5l9 -5l-2 10" />
+  <path class="g" d="M390 82V138m-4 -8l4 8l4 -8M386 90l4 -8l4 8" /><text x="398" y="116" class="it">t</text><text x="30" y="118" class="it">n</text><text x="30" y="56">air</text><text x="216" y="24">1</text><text x="278" y="24">2</text>
+</svg>}
+{name === 'PnBands' && <svg class="diagram" viewBox="0 0 460 220" role="img" aria-label={label} style="max-width:460px">
+  <path class="a" d="M20 40H170C215 40 235 95 280 95H440" /><path class="a" d="M20 135H170C215 135 235 190 280 190H440" /><path class="r" d="M20 115H440" stroke-dasharray="7 5" />
+  <path class="g" d="M280 95H150M150 42V93m-4 -8l4 8l4 -8M146 50l4 -8l4 8" /><text x="92" y="76" class="it">eV<tspan dy="4" font-size="12">bi</tspan></text>
+  <text x="50" y="28">p side</text><text x="372" y="84">n side</text><text x="330" y="136">Fermi level</text><text x="300" y="60">conduction band</text><text x="30" y="164">valence band</text>
+</svg>}

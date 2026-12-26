@@ -1,0 +1,167 @@
+\topic{ode}
+\subsection{Name the equation first}
+\begin{itemize}
+\item \textbf{Order}: the highest derivative. A second-order equation needs two starting values.
+\item \textbf{Linear}: $x$ and its derivatives appear only alone, not as $x^2$ or $\sin x$. Then the sum of two solutions is also a solution.
+\item \textbf{Homogeneous}: no term without $x$. With a term $f(t)$ on the right, something drives the system.
+\end{itemize}
+
+\subsection{First order: three methods}
+\textbf{Separate the variables.} For $\dot x=-x/\tau$ bring all $x$ to the left:
+\[\frac{\dd x}x=-\frac{\dd t}\tau\ \Rightarrow\ \ln x=-\frac t\tau+c\ \Rightarrow\ x=x_0e^{-t/\tau}.\]
+
+\textbf{Constant drive.} For $\dot x+x/\tau=a$ the end value follows from $\dot x=0$: $x_\infty=a\tau$. The distance to the end value decays: $x=x_\infty+(x_0-x_\infty)e^{-t/\tau}$. This one line solves every RC, RL and heating problem.
+
+\textbf{Integrating factor.} For $\dot x+p(t)x=q(t)$ multiply by $\mu=e^{\int p\,\dd t}$. The left side becomes $\dv{}t(\mu x)$, and you only have to integrate: $x=\frac1\mu\left(\int\mu q\,\dd t+c\right)$.
+
+\textbf{Example.} $\dot x+2x=e^{-t}$, $x(0)=0$. Here $\mu=e^{2t}$. Then $\dv{}t(e^{2t}x)=e^t$, so $e^{2t}x=e^t+c$ and $x=e^{-t}+ce^{-2t}$. From $x(0)=0$: $c=-1$. So $x=e^{-t}-e^{-2t}$.
+
+\subsection{Second order with constant coefficients}
+\begin{enumerate}
+\item Solve the equation without the drive: put in $e^{rt}$ and find $r$ from a quadratic equation.
+\item Two real roots: two exponentials. Complex roots $\alpha\pm i\beta$: $e^{\alpha t}(A\cos\beta t+B\sin\beta t)$. Equal roots: $(A+Bt)e^{rt}$.
+\item Find one solution with the drive. Guess the same type as the drive: a constant for a constant, $e^{i\omega t}$ for a cosine, a polynomial for a polynomial. If the guess already solves the equation without the drive, multiply it by $t$.
+\item Add both. \textbf{Only now} use the starting values.
+\end{enumerate}
+
+\subsection{Why equal roots need the extra term}
+Take $\ddot x+\gamma\dot x+\omega_0^2x=0$ with two roots $r$ and $r+\varepsilon$ that are almost equal. Any sum of the two solutions is a solution. Choose this one:
+\[x=\frac{e^{(r+\varepsilon)t}-e^{rt}}\varepsilon=e^{rt}\,\frac{e^{\varepsilon t}-1}\varepsilon.\]
+For small $\varepsilon$ we have $e^{\varepsilon t}\approx1+\varepsilon t$, so $x\to te^{rt}$. This is the second solution when the roots are equal. The general solution is $x=(A+Bt)e^{rt}$.
+
+\topic{simple-harmonic-motion}
+\subsection{How to find the frequency of any system}
+\begin{enumerate}
+\item Find the equilibrium position, where the total force is zero.
+\item Move the system a little, by $x$. Write the force (or the torque). Keep only terms with $x$ to the first power.
+\item Bring it to the form $\ddot x=-(\dots)x$. The bracket is $\omega_0^2$.
+\end{enumerate}
+\textbf{Pendulum.} The force along the path is $-mg\sin\theta$. With $s=l\theta$: $ml\ddot\theta=-mg\sin\theta\approx-mg\theta$. So $\omega_0^2=g/l$. The mass cancels.
+
+\textbf{Hanging mass on a spring.} In equilibrium $kx_s=mg$. Measure $x$ from there. Then the weight cancels, and $m\ddot x=-kx$ as without gravity. Gravity moves the centre but not the frequency.
+
+\textbf{Springs.} Side by side (or one on each side of the mass): $k=k_1+k_2$. One after the other: $\frac1k=\frac1{k_1}+\frac1{k_2}$.
+
+\subsection{Starting values and energy}
+With $x(0)=x_0$ and $\dot x(0)=v_0$ the solution is $x=x_0\cos\omega_0t+\dfrac{v_0}{\omega_0}\sin\omega_0t$. The amplitude is $\sqrt{x_0^2+(v_0/\omega_0)^2}$. The energy moves between kinetic and potential, twice per period. On average each has half of it. The speed at the position $x$ is $v=\omega_0\sqrt{C^2-x^2}$.
+
+\subsection{Why almost everything is a spring}
+Near a minimum $x_0$ write the Taylor series of the potential:
+\[V(x)=V(x_0)+V'(x_0)(x-x_0)+\tfrac12V''(x_0)(x-x_0)^2+\dots\]
+At a minimum $V'=0$. The first interesting term is $\frac12V''(x-x_0)^2$. This is a spring with $k=V''(x_0)$. So atoms in a molecule, ions in a trap and electrons in glass are all harmonic oscillators for small motion.
+
+\topic{shm}
+\subsection{Reading the three cases}
+The friction takes energy: $\dv Et=-b\dot x^2$, never positive. In the underdamped case the motion is a cosine inside the shrinking envelope $\pm Ce^{-\gamma t/2}$.
+\begin{itemize}
+\item The amplitude falls to $1/e$ after $\tau=2/\gamma$. The energy falls to $1/e$ after $1/\gamma$, twice as fast, because $E\propto x^2$.
+\item The ratio of two neighbouring maxima is the same each time: $x_1/x_2=e^{\gamma T_d/2}$. So $\gamma=\frac2{T_d}\ln\frac{x_1}{x_2}$. You can measure the damping in this way.
+\item $Q=\omega_0/\gamma$. After $Q/\pi$ oscillations the amplitude has fallen to about $1/e$.
+\end{itemize}
+
+\subsection{Worked example with starting values}
+$\ddot x+2\dot x+26x=0$ with $x(0)=1$, $\dot x(0)=0$. Here $\gamma=2$ and $\omega_0^2=26$.
+\[r=-1\pm\sqrt{1-26}=-1\pm5i\ \Rightarrow\ x=e^{-t}(A\cos5t+B\sin5t).\]
+$x(0)=A=1$. The derivative at 0 is $-A+5B=0$, so $B=0.2$. The result is $x=e^{-t}(\cos5t+0.2\sin5t)$. The common mistake is to take $B=0$ because the start speed is zero. The derivative of $e^{-t}$ also counts.
+
+\textbf{Where critical damping is useful.} A door closer, a car suspension or a measuring needle should come to rest fast and should not swing. All three are built close to $\gamma=2\omega_0$.
+
+\topic{driven}
+\subsection{Two parts of the motion}
+Switch on the drive at $t=0$. The motion has two parts:
+\[x(t)=\underbrace{e^{-\gamma t/2}(A\cos\omega_dt+B\sin\omega_dt)}_{\text{dies out}}+\underbrace{|X|\cos(\omega t-\delta)}_{\text{steady state}}.\]
+After a few times $2/\gamma$ only the second part is left. It has the frequency of the \emph{drive}, not the natural one. $A$ and $B$ follow from the starting values.
+
+\subsection{Why the lag changes from 0 to 180 degrees}
+Look at the three forces. For a slow drive the spring wins: $x\approx F/k$, in phase. For a fast drive the mass wins: $m\ddot x\approx F$, so $x\approx-F/(m\omega^2)$, in opposite phase. At $\omega_0$ spring and mass cancel. The drive works only against the friction: $F=b\dot x$. So the force is in phase with the \emph{speed}, and the power is largest. The amplitude is $F_0/(b\omega_0)=QF_0/k$.
+
+\textbf{Where is the peak?} The largest amplitude is where $(\omega_0^2-\omega^2)^2+\gamma^2\omega^2$ is smallest. Differentiate with respect to $\omega^2$: $-2(\omega_0^2-\omega^2)+\gamma^2=0$, so $\omega_{max}=\sqrt{\omega_0^2-\gamma^2/2}$. This is a little below $\omega_0$. The power has its peak exactly at $\omega_0$.
+
+\subsection{Width of a resonance}
+The average power taken from the force is proportional to
+\[P(\omega)\propto\frac{\gamma\omega^2}{(\omega_0^2-\omega^2)^2+\gamma^2\omega^2}.\]
+Close to a sharp resonance $\omega\approx\omega_0$, so
+\[\omega_0^2-\omega^2=(\omega_0-\omega)(\omega_0+\omega)\approx2\omega_0(\omega_0-\omega).\]
+Put this in and cancel $\omega_0^2$:
+\[P\propto\frac\gamma{4(\omega_0-\omega)^2+\gamma^2}.\]
+The power is half of its peak when $4(\omega_0-\omega)^2=\gamma^2$, which means $\omega=\omega_0\pm\gamma/2$. The full width is $\Delta\omega=\gamma$. This shape is called a Lorentzian. The same shape appears for spectral lines.
+
+\subsection{The same model gives the refractive index}
+An electron in glass is bound like a mass on a spring and driven by the light: $\ddot x+\gamma\dot x+\omega_0^2x=-\frac e{m}E$. The moving charges make a polarisation $P=-Nex$. The result is
+\[n^2=1+\frac{Ne^2}{\varepsilon_0m}\,\frac1{\omega_0^2-\omega^2+i\gamma\omega}\]
+for fields that go as $e^{i\omega t}$. The resonance of glass is in the ultraviolet. Visible light is below it, so $n>1$, and $n$ grows towards blue. This is why a prism bends blue more than red. Close to a resonance the imaginary part is large: the material absorbs.
+
+\topic{modes}
+\subsection{Recipe with a full example}
+Take two equal masses $m$ between two walls. The outer springs are $k$, the middle spring is $k_c$.
+\begin{enumerate}
+\item \textbf{Newton for each mass.} Be careful with the middle spring, it feels $x_2-x_1$:
+\[m\ddot x_1=-kx_1+k_c(x_2-x_1),\qquad m\ddot x_2=-kx_2-k_c(x_2-x_1).\]
+\item \textbf{Put in} $x_j=a_je^{i\omega t}$. Every $\ddot x_j$ becomes $-\omega^2x_j$:
+\[\begin{pmatrix}k+k_c&-k_c\\-k_c&k+k_c\end{pmatrix}\begin{pmatrix}a_1\\a_2\end{pmatrix}=m\omega^2\begin{pmatrix}a_1\\a_2\end{pmatrix}.\]
+\item \textbf{Determinant.} $(k+k_c-m\omega^2)^2=k_c^2$, so $k+k_c-m\omega^2=\pm k_c$.
+\item \textbf{Frequencies.} $\omega_1^2=\dfrac km$ and $\omega_2^2=\dfrac{k+2k_c}m$.
+\item \textbf{Shapes.} Put each $\omega^2$ back. $\omega_1$ gives $a_1=a_2$: both move together and the middle spring is never stretched. $\omega_2$ gives $a_1=-a_2$.
+\end{enumerate}
+
+\subsection{What to do with the modes}
+Any motion is a sum of the modes. Pull only mass 1 by $x_0$ and let go. This start is half of each mode, so
+\[x_1=\tfrac{x_0}2(\cos\omega_1t+\cos\omega_2t),\qquad x_2=\tfrac{x_0}2(\cos\omega_1t-\cos\omega_2t).\]
+For a weak spring $k_c$ the two frequencies are close and you see beats. The energy goes from mass 1 to mass 2 and back. Two optical waveguides that are close together do exactly the same with light.
+
+\subsection{Eigenvalues of a 2 by 2 matrix}
+For $M=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ solve $\lambda^2-(a+d)\lambda+(ad-bc)=0$. \textbf{Check:} the sum of the eigenvalues is $a+d$ and their product is the determinant. For the eigenvector use one row: $(a-\lambda)v_1+bv_2=0$, so $\mathbf v=(b,\ \lambda-a)$. A symmetric matrix has real eigenvalues, and its eigenvectors are at right angles.
+
+\textbf{Example.} $\begin{pmatrix}2&1\\1&2\end{pmatrix}$: $\lambda^2-4\lambda+3=0$, so $\lambda=1$ and $3$, with the vectors $(1,-1)$ and $(1,1)$.
+
+\topic{waves}
+\subsection{Reading a wave}
+In $y=A\sin(kx-\omega t+\phi)$ you find everything:
+\begin{itemize}
+\item $\lambda=2\pi/k$, $f=\omega/2\pi$, speed $v=\omega/k=\lambda f$.
+\item Opposite signs of $kx$ and $\omega t$: the wave moves to $+x$. Equal signs: it moves to $-x$.
+\item The speed of a piece of the string is $\pd yt$, at most $\omega A$. This is \emph{not} the speed of the wave.
+\end{itemize}
+
+\subsection{Standing waves}
+Add two equal waves that run in opposite directions:
+\[A\sin(kx-\omega t)+A\sin(kx+\omega t)=2A\sin kx\cos\omega t .\]
+Every point swings in time, and the pattern stands still. The points with $\sin kx=0$ never move (nodes). They are $\lambda/2$ apart. If both ends are fixed, a whole number of half waves must fit: $L=n\lambda/2$ and $f_n=nv/2L$. A laser cavity follows the same rule for light.
+
+\subsection{Reflection at a boundary, derived}
+A wave comes from string 1 (speed $v_1$) to string 2 ($v_2$) at $x=0$. Left: $e^{i(k_1x-\omega t)}+re^{i(-k_1x-\omega t)}$. Right: $te^{i(k_2x-\omega t)}$. The string does not break: $1+r=t$. The slope has no jump: $k_1(1-r)=k_2t$. Solve both:
+\[r=\frac{k_1-k_2}{k_1+k_2},\qquad t=\frac{2k_1}{k_1+k_2}.\]
+With the same tension $k\propto1/v\propto Z$, so this is the formula with $Z$. If string 2 is heavier, $r<0$: the reflected pulse is upside down. For light replace $k$ by $n$. This is the reason for the phase jump $\pi$ at a higher index.
+
+\subsection{Group velocity}
+Add two waves with almost the same frequency, $\omega\pm\Delta\omega$ and $k\pm\Delta k$. Use $\cos a+\cos b=2\cos\frac{a+b}2\cos\frac{a-b}2$:
+\[y=2A\cos(\Delta k\,x-\Delta\omega\,t)\cos(kx-\omega t).\]
+The second factor is the fast wave. It moves at $v_p=\omega/k$. The first factor is the slow envelope. It moves at $\Delta\omega/\Delta k$. For a very small difference this becomes $v_g=\dd\omega/\dd k$. Energy and signals travel with the envelope.
+
+\subsection{Dispersion}
+The relation $\omega(k)$ belongs to the material. If it is a straight line through zero, all waves have the same speed and a pulse keeps its shape. If it is curved, the parts of a pulse run at different speeds and the pulse spreads. In glass $v_g=\dfrac c{n-\lambda\,\dd n/\dd\lambda}$. The number $n_g=n-\lambda\,\dd n/\dd\lambda$ is called the group index. In the visible $\dd n/\dd\lambda<0$, so pulses are slower than the wave crests.
+
+\topic{maths}
+\subsection{Complex numbers in practice}
+\begin{itemize}
+\item From $a+ib$ to $re^{i\theta}$: $r=\sqrt{a^2+b^2}$, $\tan\theta=b/a$. Look at the signs to find the right quarter.
+\item Add and subtract in the form $a+ib$. Multiply and divide in the form $re^{i\theta}$.
+\item Divide: multiply above and below by the conjugate. $\dfrac{1}{1+2i}=\dfrac{1-2i}{5}$.
+\item Roots: $z^n=re^{i\theta}$ has $n$ solutions $r^{1/n}e^{i(\theta+2\pi m)/n}$. They form a regular polygon.
+\end{itemize}
+\textbf{Why physics uses them.} $\cos\omega t$ becomes $\mathrm{Re}\,e^{i\omega t}$. A derivative is then only a factor $i\omega$. Be careful with products: first take the real part, then multiply. For averages use $\langle\mathrm{Re}(Ae^{i\omega t})\,\mathrm{Re}(Be^{i\omega t})\rangle=\frac12\mathrm{Re}(AB^*)$.
+
+\subsection{Taylor series and approximations}
+$f(x)\approx f(a)+f'(a)(x-a)+\frac12f''(a)(x-a)^2$. The most useful case is $(1+x)^n\approx1+nx$.
+
+\textbf{Example.} $\sqrt{1+\epsilon}\approx1+\epsilon/2$. The path from a slit to a screen is $\sqrt{L^2+y^2}=L\sqrt{1+y^2/L^2}\approx L+\dfrac{y^2}{2L}$. This one line gives Newton’s rings and the Fresnel formulas.
+
+\subsection{Integrals you need often}
+\begin{itemize}
+\item \textbf{By parts:} $\int uv'\dd x=uv-\int u'v\,\dd x$. Example: $\int_0^\infty xe^{-ax}\dd x=\left[-\frac xae^{-ax}\right]_0^\infty+\frac1a\int_0^\infty e^{-ax}\dd x=\frac1{a^2}$.
+\item \textbf{Average of} $\sin^2$ or $\cos^2$ over whole periods: $\frac12$, because $\cos^2x=\frac12(1+\cos2x)$.
+\item \textbf{Odd function} from $-a$ to $a$: zero.
+\end{itemize}
+
+\subsection{Gradient, divergence and curl in words}
+The gradient $\nabla f$ points in the direction in which $f$ grows fastest. The divergence tells how much a field flows out of a point: it is not zero at charges. The curl tells how much a field turns around a point: the magnetic field around a wire has a curl at the wire. Gauss: the flux through a closed surface is the volume integral of the divergence. Stokes: the integral around a loop is the flux of the curl.

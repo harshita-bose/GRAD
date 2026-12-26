@@ -1,0 +1,531 @@
+=== em-01
+I: An electron flies between two charged plates like a ball that rolls off a table. It goes forward → at a steady speed and is pushed to one side ↑ at the same time.
+F: \tfrac12mv^2=eV,\qquad y=\frac12\,\frac{eE}m\left(\frac Lv\right)^2,\qquad \tan\theta=\frac{v_y}v
+P: $V$ | accelerating voltage, $1000\U{V}$
+P: $E$ | field between the plates
+P: $L$ | length of the plates
+P: $\theta$ | angle at which it leaves
+U: Voltage gives the speed.
+U: Between the plates it falls to one side.
+U: After the plates it goes straight.
+W: Speed :: $$v=\sqrt{\frac{2\times1.602\times10^{-19}\times1000}{9.109\times10^{-31}}}=1.88\times10^7\U{m/s}$$ That is only $0.06c$, so no relativity is needed.
+W: Field :: Voltage divided by gap: $50/0.010=5000\U{V/m}$.
+W: Sideways inside the plates :: Put $mv^2=2eV$ into the formula. Charge and mass cancel: $y=\frac{EL^2}{4V}=\frac{5000\times0.040^2}{4000}=2.0\U{mm}$. The plate is $5\U{mm}$ away, so it doesn't hit.
+W: Angle at the exit :: $\tan\theta=\frac{EL}{2V}=\frac{5000\times0.040}{2000}=0.10$.
+W: On the screen :: Straight line from there: $2.0+0.10\times200=22\U{mm}$.
+T: Speed | $1.88\times10^7\U{m/s}$
+T: At the plate exit | $2.0\U{mm}$
+T: On the screen | $22\U{mm}$
+R: Most of the shift comes after the plates, because the way is long.
+C: After the plates there is no force. Don't continue the curve ↷, go straight ↗.
+
+=== em-02
+I: The magnetic force always pulls to the side, like a string on a ball. So the proton runs in a circle.
+F: r=\frac{mv}{qB},\qquad f=\frac{qB}{2\pi m}
+P: $r$ | radius
+P: $f$ | rounds per second
+P: $m,\ q$ | mass and charge of the proton
+U: Magnetic force = force that keeps it on a circle.
+U: Solve for $r$. For $f$ the speed drops out.
+W: Radius :: $qvB=mv^2/r$ gives $$r=\frac{1.673\times10^{-27}\times2.0\times10^6}{1.602\times10^{-19}\times0.50}=0.0418\U{m}$$
+W: Rounds per second :: $f=\frac{1.602\times10^{-19}\times0.50}{2\pi\times1.673\times10^{-27}}=7.62\times10^6\U{Hz}$.
+W: Time for one round :: $T=1/f=1.31\times10^{-7}\U{s}$.
+W: Double the speed :: The circle is twice as big, but the proton is twice as fast. So the time stays the same.
+H: Quantity | Now, and at double speed
+T: Radius | $4.18\U{cm}\to8.36\U{cm}$
+T: Frequency | $7.62\U{MHz}$, same
+T: Period | $0.131\U{\mu s}$, same
+R: Same time for every speed: this is the idea of the cyclotron.
+C: $qB/m$ is in rad/s. Divide by $2\pi$ to get Hz.
+
+=== em-03
+I: The electron moves partly across the field and partly along it. Across makes a circle, along makes it move on. Together: a corkscrew.
+F: r=\frac{mv_\perp}{eB},\qquad T=\frac{2\pi m}{eB},\qquad \text{pitch}=v_\parallel T
+P: $v_\perp=v\sin60^\circ$ | speed across the field
+P: $v_\parallel=v\cos60^\circ$ | speed along the field
+P: pitch | how far it moves on in one turn
+U: Split the speed into two parts.
+U: Across part goes into $r$, along part into the pitch.
+W: Split :: $v_\perp=3.0\times10^6\times0.866=2.60\times10^6$ and $v_\parallel=1.50\times10^6\U{m/s}$.
+W: Radius :: $$r=\frac{9.109\times10^{-31}\times2.60\times10^6}{1.602\times10^{-19}\times0.010}=1.48\U{mm}$$
+W: Time for one turn :: $T=2\pi m/eB=3.57\times10^{-9}\U{s}$.
+W: Pitch :: $1.50\times10^6\times3.57\times10^{-9}=5.36\U{mm}$.
+T: Radius | $1.48\U{mm}$
+T: Period | $3.57\U{ns}$
+T: Pitch | $5.36\U{mm}$
+R: The field can't touch the motion along itself.
+C: Don't put the full speed into $r$. Only the part across counts.
+
+=== em-04
+I: $\mathbf E$ points ↑ and $\mathbf B$ points ⊙. The charge starts to go ↑, gets faster, is bent → more and more, and comes back to rest. Then it starts again. It hops along like a point on a rolling wheel.
+F: x=\frac EB\left(t-\frac{\sin\omega t}\omega\right),\qquad y=\frac E{B\omega}(1-\cos\omega t),\qquad v_d=\frac EB
+P: $\omega=qB/m$ | how fast it circles
+P: $v_d$ | drift: average speed to the right →
+P: $y$ | height above the start
+U: Write the force for $x$ and for $y$.
+U: Go along with the drift. Then only a circle is left.
+U: Integrate twice from the origin.
+W: Forces :: $\dot v_x=\omega v_y$ and $\dot v_y=\omega\left(\frac EB-v_x\right)$.
+W: Go along with the drift :: Let $u=v_x-E/B$. Then $\dot u=\omega v_y$ and $\dot v_y=-\omega u$: a pure circle.
+W: Fit the start :: At rest means $u=-E/B$. So $v_x=\frac EB(1-\cos\omega t)$ and $v_y=\frac EB\sin\omega t$.
+W: Integrate :: This gives $x(t)$ and $y(t)$ in the box, a cycloid. [[FIG em-chart-1]]
+W: Numbers :: $v_d=10^4/0.10=1.0\times10^5\U{m/s}$ and $\omega=9.58\times10^6\U{rad/s}$. Greatest height: $2E/B\omega=2.09\U{cm}$. Per hop: $v_d\times2\pi/\omega=6.56\U{cm}$.
+T: Drift | $1.0\times10^5\U{m/s}$ →
+T: Greatest height | $2.09\U{cm}$
+T: Length of one hop | $6.56\U{cm}$
+R: The drift has no charge and no mass in it. Electrons and protons drift the same way.
+C: It does not drift along $\mathbf E$ ↑. It drifts at $90^\circ$ to both fields →.
+
+=== em-05
+I: First a gate that lets only one speed through. Then a magnet that bends heavy ions less than light ones. So they land at different places.
+F: v=\frac EB,\qquad r=\frac{mv}{qB'},\qquad \text{landing distance}=2r
+P: $E,\ B$ | fields in the gate
+P: $B'$ | field of the second magnet
+P: $m$ | mass of the ion ($20$ or $22$ atomic units)
+U: Find the speed from the gate.
+U: Find the radius for each mass.
+U: After a half circle the ion is one **diameter** away.
+W: Speed :: $qE=qvB$ gives $v=3.0\times10^4/0.15=2.0\times10^5\U{m/s}$ for all of them.
+W: Radius for mass 20 :: $$r=\frac{20\times1.661\times10^{-27}\times2.0\times10^5}{1.602\times10^{-19}\times0.20}=0.207\U{m}$$
+W: Radius for mass 22 :: Radius goes with mass: $0.2073\times22/20=0.228\U{m}$.
+W: Distance :: $2\times(0.2280-0.2073)=0.0415\U{m}$.
+H: Ion | Radius
+T: $^{20}$Ne | $0.207\U{m}$
+T: $^{22}$Ne | $0.228\U{m}$
+T: Distance between the spots | $4.15\U{cm}$
+R: Same speed, same charge: the heavier ion makes the larger circle.
+C: Don't forget the 2. They land a diameter away, not a radius.
+
+=== em-06
+I: The field pulls the electron, and bumps hold it back. Soon both are equal, and it drifts at a steady speed, like a parachute jumper.
+F: v(t)=\frac{qE\tau}m\left(1-e^{-t/\tau}\right),\qquad \sigma=\frac{ne^2\tau}m
+P: $\tau$ | average time between bumps
+P: $n$ | electrons per cubic metre
+P: $\sigma$ | conductivity
+U: Solve the “settling” equation.
+U: Current = number × charge × speed.
+U: Compare with Ohm's law $J=\sigma E$.
+W: Equation :: $\dot v+\frac v\tau=\frac{qE}m$. The final speed (no change) is $qE\tau/m$.
+W: Solution :: It starts at 0 and settles: $v=\frac{qE\tau}m(1-e^{-t/\tau})$.
+W: Current :: $J=nqv=\frac{nq^2\tau}mE$, so $\sigma=ne^2\tau/m$.
+W: Copper :: $$\sigma=\frac{8.5\times10^{28}\times(1.602\times10^{-19})^2\times2.5\times10^{-14}}{9.109\times10^{-31}}=6.0\times10^7\U{S/m}$$
+T: Final speed | $qE\tau/m$
+T: Time to settle | a few $\tau$
+T: $\sigma$ of copper | $6.0\times10^7\U{S/m}$
+R: Longer time between bumps means a better conductor.
+C: Charge appears twice: once in the pull, once in the current. So it is $e^2$.
+
+=== em-x01
+I: A proton spirals outwards and gets faster in every round. At the edge it flies out. The size of the magnet decides how fast it can get.
+F: K=\frac{(qBr)^2}{2m},\qquad f=\frac{qB}{2\pi m}
+P: $K$ | energy when it leaves
+P: $r$ | radius at the edge
+P: $f$ | frequency of the voltage that pushes it
+U: The radius gives the momentum $p=qBr$.
+U: Energy is $p^2/2m$.
+U: Turn joule into MeV.
+W: Momentum :: From $r=mv/qB$: $p=qBr=1.602\times10^{-19}\times1.2\times0.50=9.61\times10^{-20}\U{kg\,m/s}$.
+W: Energy :: $$K=\frac{(9.61\times10^{-20})^2}{2\times1.673\times10^{-27}}=2.76\times10^{-12}\U{J}$$ Divide by $1.602\times10^{-13}\U{J}$ per MeV: $17.2\U{MeV}$.
+W: Frequency :: $\frac{1.602\times10^{-19}\times1.2}{2\pi\times1.673\times10^{-27}}=1.83\times10^7\U{Hz}$. No radius in it, so it can stay fixed.
+W: Is it too fast? :: $v=5.75\times10^7\U{m/s}$, about $19\%$ of light. The simple formulas are good to about $2\%$.
+T: Energy | $17.2\U{MeV}$
+T: Frequency | $18.3\U{MHz}$
+R: Twice the radius gives 4 times the energy.
+C: The accelerating voltage doesn't matter for the final energy. It only sets the number of rounds.
+
+=== em-x02
+I: Electrons leave one point in slightly different directions. Each one makes a corkscrew, and after one turn they all come back to the axis at the same place. A magnetic lens!
+F: z=vT=\frac{2\pi mv}{eB}
+P: $z$ | distance to the focus, $0.10\U{m}$
+P: $T$ | time for one turn, equal for all
+P: $v$ | speed of the electrons
+U: Across the axis: circle, back after $T$.
+U: Along the axis: all have nearly the same speed.
+U: Solve for $B$.
+W: Across :: After $T=2\pi m/eB$ every electron is back on the axis. $T$ has no speed in it.
+W: Along :: For small angles $\cos\theta\approx1$, so all go the same way $z=vT$. They meet.
+W: Speed :: $v=\sqrt{2K/m}=\sqrt{2\times1.602\times10^{-16}/9.109\times10^{-31}}=1.88\times10^7\U{m/s}$.
+W: Field :: $$B=\frac{2\pi\times9.109\times10^{-31}\times1.88\times10^7}{1.602\times10^{-19}\times0.10}=6.7\times10^{-3}\U{T}$$
+T: Speed | $1.88\times10^7\U{m/s}$
+T: Smallest field | $6.7\U{mT}$
+T: Two turns | needs twice the field
+R: Electron microscopes use this.
+C: A larger angle gives a larger circle, but not a later return. The time is the same.
+
+=== em-x03
+I: A current runs through a flat strip and a magnet pushes the carriers to one edge. Charge piles up there and makes a voltage across the strip.
+F: V_H=\frac{IB}{nqt}
+P: $I$ | current
+P: $B$ | field through the strip
+P: $n$ | carriers per cubic metre
+P: $t$ | thickness of the strip
+U: Magnetic push = electric push of the piled-up charge.
+U: Get the drift speed from the current.
+U: The width cancels.
+W: Balance :: $qE_H=qv_dB$, so $E_H=v_dB$. Over the width $w$: $V_H=v_dBw$.
+W: Drift speed :: $I=nqv_dwt$, so $v_d=\frac I{nqwt}$. Put it in and $w$ cancels.
+W: Numbers :: $$V_H=\frac{0.010\times0.50}{1.0\times10^{22}\times1.602\times10^{-19}\times1.0\times10^{-4}}=0.0312\U{V}$$
+W: The sign :: Plus carriers going → and minus carriers going ← are pushed to the **same** edge. So the edge becomes plus or minus, and this tells you the type.
+T: $V_H$ | $31.2\U{mV}$
+T: Sign tells | holes or electrons
+T: Size tells | how many carriers
+R: Few carriers give a large voltage. That is why Hall sensors use semiconductors.
+C: Use the thickness, not the width.
+
+=== em-x05
+I: A magnetic field only pushes things that move. A proton at rest feels nothing.
+F: \mathbf F=q\,\mathbf v\times\mathbf B
+P: $\mathbf v$ | velocity, zero here
+P: $\mathbf B$ | magnetic field
+U: Put in $\mathbf v=0$.
+U: No force means no change.
+W: Force :: $q\times0\times B=0$.
+W: Motion :: Nothing pushes it, so it stays at rest for ever.
+H: Start | Path in the field
+T: At rest | stays at rest
+T: Across $\mathbf B$ | circle
+T: At an angle | helix
+R: Electric fields push resting charges. Magnetic fields don't.
+C: Don't treat $\mathbf B$ like $\mathbf E$.
+
+=== em-x06
+I: Both have the same energy, but the proton is much heavier. Like a truck and a bike with equal energy: the truck is harder to turn.
+F: r=\frac{\sqrt{2mK}}{qB}
+P: $K$ | kinetic energy, the same for both
+P: $\sqrt{2mK}$ | momentum
+P: $m$ | mass
+U: Write the momentum with the energy.
+U: Only $\sqrt m$ is different.
+W: Compare :: $r\propto\sqrt m$ and the mass ratio is 1836.
+W: Root :: $\sqrt{1836}=42.8$.
+H: Same… | Ratio of the radii
+T: energy | 43
+T: speed | 1836
+T: momentum | 1
+R: Read carefully what is equal: energy, speed or momentum.
+C: $r\propto m$ is only right for equal **speed**.
+
+=== em-x07
+I: Both forces change sign for an electron: the electric push and the direction of turning. Two changes cancel, so both drift the same way.
+F: v_d=\frac EB
+P: $v_d$ | drift speed
+P: $E,\ B$ | the two fields
+U: Look for charge and mass in the formula.
+U: They are not there.
+W: Direction :: $\mathbf E\times\mathbf B$ has no $q$, so it is the same for both.
+W: Speed :: $E/B$ has no $m$. Only the size of the loops is different: small for the electron, large for the proton.
+H: Quantity | Proton and electron
+T: Drift direction | same
+T: Drift speed | same
+T: Loop size | very different
+R: The drift is at $90^\circ$ to both fields.
+C: Opposite charges move opposite ways only when there is no magnetic field.
+
+=== em-m01
+I: First the capacitor speeds the particle up, like a slide. Then the magnet steers it in a circle, but doesn't make it faster.
+F: Q\,\Delta V=\tfrac12mv^2,\qquad r=\frac1B\sqrt{\frac{2m\,\Delta V}Q}
+P: $\Delta V$ | voltage of the capacitor
+P: $Q,\ m$ | charge and mass
+P: $r$ | radius in the magnetic field
+U: Energy grows evenly between the plates.
+U: The magnetic force does no work.
+U: Put the speed into $r=mv/QB$.
+W: In the capacitor :: The force $Q\Delta V/D$ is constant, so the energy grows in a straight line: $K=Q\,\Delta V\frac LD$, up to $Q\,\Delta V$.
+W: In the magnetic field :: The force is always sideways, so $K$ stays the same.
+W: Which way? :: It moves → and $\mathbf B$ is ⊙. For a plus charge the push is ↓. So it turns clockwise ↻.
+W: Radius :: $v=\sqrt{2Q\Delta V/m}$ into $r=mv/QB$ gives the formula in the box.
+W: Charge 4Q :: $r\propto1/\sqrt Q$, so half the radius. Still ↻.
+H: Particle | Radius
+T: $Q$ | $r$
+T: $4Q$ | $r/2$, with 4 times the energy
+R: The gap $D$ is not in the answer. Only the voltage counts.
+C: A magnetic field never changes the energy, only the direction.
+
+=== em-07
+I: A ball full of charge. Outside it acts like one point. Inside, only the charge below you counts, like digging a tunnel into the Earth.
+F: E\times4\pi r^2=\frac{Q_{in}}{\varepsilon_0}
+P: $r$ | distance from the centre
+P: $Q_{in}$ | charge inside the radius $r$
+P: $R$ | radius of the ball
+U: Draw a ball of radius $r$ around the centre.
+U: Count the charge inside it.
+U: Add up the field for the potential.
+W: Outside :: All of $Q$ is inside: $E=\dfrac Q{4\pi\varepsilon_0r^2}$.
+W: Inside :: Charge goes with volume: $Q_{in}=Q\,r^3/R^3$. So $E=\dfrac{Qr}{4\pi\varepsilon_0R^3}$, a straight line.
+W: Check at the surface :: Both give $\dfrac Q{4\pi\varepsilon_0R^2}$. Good, no jump.
+W: Potential in the centre :: Add the field from the centre to infinity: $$V(0)=\frac Q{4\pi\varepsilon_0}\left(\frac1{2R}+\frac1R\right)=\frac{3Q}{8\pi\varepsilon_0R}$$
+H: Place | Field
+T: Centre | $0$
+T: Inside | grows as $r$
+T: Surface | largest
+T: Outside | falls as $1/r^2$
+R: The field is zero in the centre, but the potential is highest there ($1.5$ times the surface value).
+C: Inside the ball, don't use the full $Q$.
+
+=== em-08
+I: A cable with a wire in the middle and a tube around it. It acts as a capacitor and a coil at the same time, and this sets its $50\U{\Omega}$.
+F: C'=\frac{2\pi\varepsilon_0\varepsilon_r}{\ln(b/a)},\quad L'=\frac{\mu_0}{2\pi}\ln\frac ba,\quad Z_0=\sqrt{\frac{L'}{C'}},\quad v=\frac c{\sqrt{\varepsilon_r}}
+P: $a,\ b$ | inner and outer radius
+P: $C',\ L'$ | capacitance and inductance per metre
+P: $Z_0$ | characteristic impedance
+P: $v$ | speed of the signal
+U: Field between the conductors gives $C'$ (electric) and $L'$ (magnetic).
+U: Combine them.
+W: Capacitance :: $E=\lambda/2\pi\varepsilon r$. Add it up from $a$ to $b$ to get $V$, then $C'=\lambda/V$: $$C'=\frac{2\pi\times8.854\times10^{-12}\times2.25}{1.250}=1.00\times10^{-10}\U{F/m}$$
+W: Inductance :: $B=\mu_0I/2\pi r$. Add it up from $a$ to $b$ to get the flux: $L'=2\times10^{-7}\times1.250=2.50\times10^{-7}\U{H/m}$.
+W: Impedance :: $\sqrt{2.50\times10^{-7}/1.00\times10^{-10}}=\sqrt{2500}=50\U{\Omega}$.
+W: Speed :: $c/\sqrt{2.25}=c/1.5=2.0\times10^8\U{m/s}$.
+T: $C'$ | $100\U{pF/m}$
+T: $L'$ | $0.25\U{\mu H/m}$
+T: $Z_0$ | $50\U{\Omega}$
+T: Speed | $2.0\times10^8\U{m/s}$
+R: The speed depends only on the insulation, not on the size of the cable.
+C: Don't forget $\varepsilon_r$. The gap is filled with plastic, not with air.
+
+=== em-m02
+I: A straight wire makes a swirling field. Bend the upper half so that it points away from you, and that half stops helping.
+F: B=\frac{\mu_0I}{2\pi R}\ \text{(whole wire)},\qquad \dd\mathbf B\propto I\,\dd\mathbf l\times\hat r
+P: $R$ | distance from the wire
+P: $\dd\mathbf l$ | a small piece of the wire
+P: $\hat r$ | direction from that piece to the point X
+U: Whole wire: right-hand rule and Ampère.
+U: Bent wire: look at each half alone.
+W: Direction :: Right thumb ↑. To the right of the wire the fingers go ⊗ into the page.
+W: Size :: On a circle around the wire $B$ is the same everywhere: $B\times2\pi R=\mu_0I$.
+W: Horizontal half :: It points straight away from X. So $\dd\mathbf l$ is parallel to $\hat r$, and it gives nothing.
+W: Vertical half :: It is half of the old wire. By symmetry both halves gave the same, so it gives half the field: $B=\frac{\mu_0I}{4\pi R}$ ⊗.
+H: Wire | Field at X
+T: Straight | $\mu_0I/2\pi R$ ⊗
+T: Bent | $\mu_0I/4\pi R$ ⊗
+R: A wire that points right at you makes no field at your place.
+C: Ampère's circle trick needs the full straight wire. It fails for the bent one.
+
+=== em-m03
+I: Two rings lie almost on top of each other. Close up, each ring looks like a straight wire to the other.
+F: B=\frac{\mu_0I_0}{2\pi d},\qquad F=I_0B\times2\pi R
+P: $d$ | small distance between the rings
+P: $R$ | radius of the rings
+P: $2\pi R$ | length of wire in one ring
+U: Use the field of a straight wire.
+U: Force = current × field × length.
+U: Check the direction of the currents.
+W: Field :: Because $d\ll R$, only the piece right above matters: $B=\mu_0I_0/2\pi d$.
+W: Force :: $$F=I_0\times\frac{\mu_0I_0}{2\pi d}\times2\pi R=\frac{\mu_0I_0^2R}d$$
+W: Direction :: Same direction attracts →←, opposite direction repels ←→. Here they are opposite, so the rings push apart.
+T: Field | $\mu_0I_0/2\pi d$
+T: Force | $\mu_0I_0^2R/d$
+T: Direction | repulsive
+R: Twice the current gives 4 times the force, because it counts in both rings.
+C: The length of the wire is $2\pi R$, not $R$.
+
+=== em-m04
+I: Two charged plates pull each other. If you pull them apart, you do work, and this work is stored as energy.
+F: C=\frac{\varepsilon_0A}d,\qquad U=\frac{Q^2}{2C}=\tfrac12CV^2
+P: $C$ | capacitance. Double gap means half of it
+P: $Q$ | charge. Stays if the supply is off
+P: $V$ | voltage. Stays if the supply is on
+P: $U$ | stored energy
+U: Ask first: what stays the same?
+U: Supply off: use $Q^2/2C$. Supply on: use $\frac12CV^2$.
+W: New capacitance :: $C=C_0/2$.
+W: Supply off, voltage :: $Q$ stays, so $V=Q/(C_0/2)=2\,\Delta V$.
+W: Supply off, energy :: $U=Q^2/(2\times C_0/2)=2U_0$ with $U_0=\frac12C_0\Delta V^2$. So $U=C_0\Delta V^2$.
+W: Where from? :: From you. You pulled the plates apart against their attraction.
+W: Supply on :: $V$ stays: $U=\frac12\times\frac{C_0}2\Delta V^2=\frac12U_0$. Half of the charge went back into the supply.
+H: Supply | Voltage and energy
+T: Off | $2\Delta V$, $2U_0$
+T: On | $\Delta V$, $\frac12U_0$
+R: Same movement, opposite result. It all depends on what is held fixed.
+C: With the supply off, the voltage is no longer $\Delta V$.
+
+=== em-09
+I: A rod slides on rails through a magnetic field. Its motion makes a current, and the field brakes this current. Like running through water.
+F: v=v_0e^{-t/\tau},\qquad \tau=\frac{mR}{B^2l^2}
+P: $v_0$ | start speed
+P: $\tau$ | time in which it slows to $37\%$
+P: $l$ | length of the rod
+P: $R$ | resistance
+U: Motion → voltage → current → braking force.
+U: Put the force into Newton's law.
+U: Add up speed for the distance and power for the heat.
+W: Voltage and current :: $\mathcal E=Blv$, so $I=Blv/R$.
+W: Force :: $F=BIl=\frac{B^2l^2}Rv$, against the motion. Slower means less force.
+W: Newton :: $m\dot v=-\frac{B^2l^2}Rv$ is a decay. $\tau=\frac{0.10\times0.50}{0.25\times0.16}=1.25\U{s}$.
+W: Distance :: Adding up $v_0e^{-t/\tau}$ gives $v_0\tau=4.0\times1.25=5.0\U{m}$.
+W: Heat :: All the motion energy ends in the resistor: $\frac12\times0.10\times4.0^2=0.80\U{J}$.
+T: Speed | $4.0\,e^{-t/1.25}\U{m/s}$
+T: Distance | $5.0\U{m}$
+T: Heat | $0.80\U{J}$
+R: It never quite stops, but it goes only $5.0\U{m}$ in total.
+C: The braking is not constant. Don't use $v=v_0-at$.
+
+=== em-x04
+I: A coil turns in a magnetic field. The field through it goes up and down, and this makes a voltage. This is how power stations work.
+F: \mathcal E_0=NBA\,\omega
+P: $N$ | number of turns
+P: $A$ | area of the coil
+P: $\omega=2\pi f$ | turning speed in rad/s
+P: $\mathcal E_0$ | largest voltage
+U: Flux is $NBA\cos\omega t$.
+U: Its slope brings down $\omega$.
+W: Turning speed :: $2\pi\times50=314\U{rad/s}$.
+W: Multiply :: $50\times0.20\times0.010\times314=31.4\U{V}$.
+T: $\omega$ | $314\U{rad/s}$
+T: Peak voltage | $31.4\U{V}$
+R: The voltage is largest when the flux is zero, because it changes fastest there.
+C: Use $\omega$, not $f$. Without $2\pi$ you get $5\U{V}$.
+
+=== em-m05
+I: A wire loop falls ↓ through a zone with a field ⊗. Only while it enters or leaves does the field through it change. Only then is there a current.
+F: \mathcal E=-\frac{\dd\Phi}{\dd t},\qquad \Phi=B\times\text{(area inside the field)}
+P: $\Phi$ | field through the loop
+P: minus sign | the current fights the **change**
+U: Does the flux grow, stay or fall?
+U: The current makes field against a growth, or helps against a loss.
+U: Right hand: thumb along the current's own field.
+W: Flux :: Entering: more and more area, it grows. Inside: constant. Leaving: it falls.
+W: Entering :: More ⊗ comes in. The current must make ⊙, so it runs counter-clockwise ↺.
+W: Inside :: No change, no current.
+W: Leaving :: ⊗ gets lost. The current makes ⊗, so it runs clockwise ↻.
+W: Speed inside :: No current, so no brake. It falls freely and gains $9.8\U{m/s}$ every second.
+H: Stage | Flux and current
+T: I entering | grows, ↺
+T: II inside | constant, none
+T: III leaving | falls, ↻
+R: The force on the loop is ↑ both when it enters and when it leaves. It always brakes.
+C: Moving is not enough. Inside a uniform field the flux doesn't change, so there is no current.
+
+=== em-10
+I: A changing $\mathbf B$ makes $\mathbf E$, and a changing $\mathbf E$ makes $\mathbf B$. Put one law into the other and a wave comes out.
+F: \nabla^2\mathbf E=\mu_0\varepsilon_0\frac{\partial^2\mathbf E}{\partial t^2},\qquad c=\frac1{\sqrt{\mu_0\varepsilon_0}}
+P: $\nabla^2$ | how the field curves in space
+P: $\partial^2/\partial t^2$ | how it curves in time
+P: $\mu_0\varepsilon_0$ | equals $1/v^2$ of the wave
+U: No charges and no currents in empty space.
+U: Take the curl of Faraday's law.
+U: Compare with the wave equation.
+W: Curl of Faraday :: $\nabla\times(\nabla\times\mathbf E)=-\pd{}t(\nabla\times\mathbf B)=-\mu_0\varepsilon_0\pd{^2\mathbf E}{t^2}$. In the last step we used the fourth law.
+W: Left side :: The identity gives $\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E$. Without charges $\nabla\cdot\mathbf E=0$, so only $-\nabla^2\mathbf E$ stays.
+W: Speed :: Compare with $\nabla^2f=\frac1{v^2}\ddot f$: $v=1/\sqrt{\mu_0\varepsilon_0}=3.00\times10^8\U{m/s}$.
+W: Which way does it shake? :: For a plane wave $\nabla\cdot\mathbf E=0$ means $\mathbf k\cdot\mathbf E=0$. So $\mathbf E$ is at $90^\circ$ to the direction of travel: transverse. $\mathbf B=\frac1\omega\mathbf k\times\mathbf E$ is at $90^\circ$ to both.
+T: Speed | $3.00\times10^8\U{m/s}$
+T: $\mathbf E$ and $\mathbf k$ | at $90^\circ$
+T: $\mathbf B$ | at $90^\circ$ to both
+R: Two constants from electricity and magnetism give the speed of light.
+C: Keep the changing $\mathbf E$ in the fourth law (displacement current). Without it there is no wave.
+
+=== em-11
+I: Light hits glass straight on. Some comes back, some goes through. Two simple rules at the surface tell us how much.
+F: r=\frac{n_1-n_2}{n_1+n_2},\qquad t=\frac{2n_1}{n_1+n_2},\qquad T=\frac{n_2}{n_1}t^2
+P: $r$ | reflected field for an incoming field of 1
+P: $t$ | field that goes through
+P: $T$ | power that goes through
+U: The electric field has no jump: $1+r=t$.
+U: The magnetic field has no jump: $n_1(1-r)=n_2t$.
+U: Solve both.
+W: Why the minus? :: $B=nE/c$. The reflected wave runs backwards ←, so its $B$ is turned around.
+W: Solve :: Put $t=1+r$ into the second: $n_1-n_1r=n_2+n_2r$. So $r=\frac{n_1-n_2}{n_1+n_2}$.
+W: Power :: $R=r^2$ and $T=\frac{4n_1n_2}{(n_1+n_2)^2}$.
+W: Is all the energy there? :: $$R+T=\frac{(n_1-n_2)^2+4n_1n_2}{(n_1+n_2)^2}=1$$
+H: Air → glass ($1.5$) | Value
+T: $r$ | $-0.2$ (flipped)
+T: $R$ | $4\%$
+T: $T$ | $96\%$
+R: Minus means a phase flip of $\pi$. It happens when light goes to a higher index.
+C: $T$ is not $t^2$. Light in glass has a different speed, so you need $n_2/n_1$.
+
+=== em-12
+I: We go from the field of a light wave to its brightness, and back. Then we see that light even pushes a little.
+F: B_0=\frac{E_0}c,\qquad I=\tfrac12c\,\varepsilon_0E_0^2,\qquad p=\frac Ic
+P: $E_0,\ B_0$ | largest electric and magnetic field
+P: $I$ | intensity in $\mathrm{W/m^2}$
+P: $p$ | pressure on a black surface
+U: Field → brightness: square it.
+U: Brightness → field: take the root.
+W: Magnetic field :: $100/(2.998\times10^8)=3.34\times10^{-7}\U{T}$.
+W: Intensity :: $\frac12\times2.998\times10^8\times8.854\times10^{-12}\times100^2=13.3\U{W/m^2}$.
+W: Pressure :: $13.3/(2.998\times10^8)=4.43\times10^{-8}\U{Pa}$. Tiny!
+W: Laser, brightness :: Power over area: $5.0\times10^{-3}/[\pi(0.50\times10^{-3})^2]=6.37\times10^3\U{W/m^2}$.
+W: Laser, field :: $E_0=\sqrt{2I/c\varepsilon_0}=2.19\times10^3\U{V/m}$.
+T: $B_0$ | $0.334\U{\mu T}$
+T: Intensity | $13.3\U{W/m^2}$
+T: Pressure | $4.43\times10^{-8}\U{Pa}$
+T: Laser field | $2.19\U{kV/m}$
+R: A weak laser pointer has a strong field, because its spot is so small.
+C: Keep the $\frac12$. It is the average of $\cos^2$.
+
+=== em-13
+I: A wave tries to enter a metal. It drives currents, and they eat it up. Only a thin skin feels the wave.
+F: \delta=\sqrt{\frac2{\omega\mu_0\sigma}}
+P: $\delta$ | skin depth: field is down to $37\%$
+P: $\sigma$ | conductivity
+P: $\omega=2\pi f$ | frequency in rad/s
+U: Put $\mathbf J=\sigma\mathbf E$ into the wave equation.
+U: Try a plane wave and solve for $k$.
+U: The imaginary part of $k$ gives the decay.
+W: Equation in a metal :: The current term wins: $\nabla^2\mathbf E=\mu_0\sigma\pd{\mathbf E}t$.
+W: Plane wave :: $e^{i(kz-\omega t)}$ gives $k^2=i\omega\mu_0\sigma$.
+W: Root of $i$ :: $i$ is a turn by $90^\circ$, so its root is a turn by $45^\circ$: $\frac{1+i}{\sqrt2}$. Then $k=(1+i)/\delta$.
+W: Decay :: $e^{ikz}$ contains $e^{-z/\delta}$. That is the skin depth.
+W: Copper :: $50\U{Hz}$: $\delta=9.2\U{mm}$. $1\U{MHz}$: $\delta=65\U{\mu m}$.
+H: Frequency | Skin depth
+T: $50\U{Hz}$ | $9.2\U{mm}$
+T: $1\U{MHz}$ | $65\U{\mu m}$
+R: $20\,000$ times the frequency gives a skin $\sqrt{20\,000}=141$ times thinner.
+C: Use $\omega=2\pi f$ in the formula, not $f$.
+
+=== em-x08
+I: In light the electric field, the magnetic field and the direction of travel are like the three edges at the corner of a room.
+F: \mathbf E\times\mathbf B\ \text{points along the direction of travel}
+P: $\mathbf E$ | along $+x$
+P: travel | along $+z$
+P: $\mathbf B$ | what we look for
+U: Try a direction for $\mathbf B$ at $90^\circ$ to both.
+U: Check with the right hand.
+W: Two choices :: $\mathbf B$ must be at $90^\circ$ to $x$ and $z$, so it is $+y$ or $-y$.
+W: Test :: $\hat x\times\hat y=\hat z$. So $+y$ is right.
+H: $\mathbf B$ along | Light goes
+T: $+y$ | $+z$ (right)
+T: $-y$ | $-z$ (wrong way)
+R: First finger $\mathbf E$, middle finger $\mathbf B$, thumb shows the way of the light.
+C: The order matters. $\mathbf B\times\mathbf E$ points backwards.
+
+=== em-m06
+I: A light wave as strong as sunlight. From its power we find how strong its fields are.
+F: \frac{E_0}{H_0}=Z_0=377\U{\Omega},\qquad I=\frac{E_0^2}{2Z_0}
+P: $E_0,\ H_0$ | largest electric and magnetic field
+P: $Z_0$ | impedance of empty space
+P: $I$ | average power per area
+U: $kz-\omega t$ with a minus means it travels to $+z$.
+U: $\mathbf E\times\mathbf H$ must point that way.
+U: Solve the power formula for $E_0$.
+W: Direction :: To keep $kz-\omega t$ the same, $z$ must grow with time. So it goes along $+z$.
+W: Electric field :: $\hat x\times\hat y=\hat z$, so $\mathbf E$ is along $\hat x$: $\mathbf E=\hat xE_0\cos(kz-\omega t)$ with $E_0=377\U{\Omega}\times H_0$.
+W: Strength of E :: $$E_0=\sqrt{2\times376.7\times1366}=1014\U{V/m}$$
+W: Strength of H :: $H_0=1014/376.7=2.69\U{A/m}$.
+W: Check :: $\frac12\times1014\times2.69=1364\U{W/m^2}$. Close to $1366$, the rest is rounding.
+T: Travels along | $+z$
+T: $E_0$ | $1014\U{V/m}$
+T: $H_0$ | $2.69\U{A/m}$
+R: Sunlight has a field of about $1000$ volts per metre.
+C: Don't forget the $\frac12$ for the average.
+
+=== em-m07
+I: Radio waves meet a layer of free electrons high in the sky. Fast waves get through, slow ones are thrown back.
+F: k=\frac1c\sqrt{\omega^2-\omega_p^2},\qquad v_p=\frac cn,\qquad v_g=nc
+P: $\omega_p$ | plasma frequency: the border
+P: $n$ | index, here below 1
+P: $v_p,\ v_g$ | speed of the crests and of the signal
+U: Put $n$ into $k=n\omega/c$.
+U: Take the slope for the signal speed.
+U: See what happens when the root turns imaginary.
+W: Wave number :: $k=\frac\omega c\sqrt{1-\omega_p^2/\omega^2}=\frac1c\sqrt{\omega^2-\omega_p^2}$.
+W: Crest speed :: At $\omega=\sqrt2\,\omega_p$: $n=\sqrt{1-\frac12}=\frac1{\sqrt2}$, so $v_p=\sqrt2\,c$.
+W: Signal speed :: From $\omega^2=\omega_p^2+c^2k^2$ the slope is $v_g=c^2k/\omega=nc=c/\sqrt2$.
+W: Below the border :: The root is imaginary, $k=i\kappa$ with $\kappa=\frac1c\sqrt{\omega_p^2-\omega^2}$. The wave becomes $e^{-\kappa z}$. It dies out and is reflected.
+H: Frequency | What happens
+T: $\omega=\sqrt2\,\omega_p$ | $v_p=\sqrt2c$, $v_g=c/\sqrt2$
+T: $\omega<\omega_p$ | reflected
+T: $\omega\gg\omega_p$ | passes as in empty space
+R: That is why slow radio waves can travel around the Earth, and satellites use fast ones.
+C: $v_p>c$ is no problem. The signal travels at $v_g$, below $c$.

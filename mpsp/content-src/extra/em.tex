@@ -1,0 +1,81 @@
+\begin{prob}{Energy from a cyclotron}
+\meta{topic=motion; difficulty=2; value=17.24; tol=0.02; unit=MeV; idea=The largest orbit fixes the momentum: $p=qBr$.; mistake=Using the accelerating voltage. It sets the number of turns, not the final energy.}
+A cyclotron for protons has $B=1.2\U{T}$. The beam leaves at the radius $0.50\U{m}$. Find the kinetic energy in MeV and the frequency of the accelerating voltage.
+\sol
+\step{Momentum at the edge.} From $r=mv/qB$: $p=qBr$.
+\step{Kinetic energy.} \[K=\frac{p^2}{2m}=\frac{(qBr)^2}{2m}=\frac{(1.602\times10^{-19}\times1.2\times0.50)^2}{2\times1.673\times10^{-27}}=2.76\times10^{-12}\U{J}.\]
+Divide by $1.602\times10^{-13}\U{J}$ per MeV: $K=17.2\U{MeV}$.
+\step{Frequency.} \[f=\frac{qB}{2\pi m}=\frac{1.602\times10^{-19}\times1.2}{2\pi\times1.673\times10^{-27}}=1.83\times10^7\U{Hz}.\] It does not depend on the radius. This is why a fixed frequency works.
+\step{Check.} $v=\sqrt{2K/m}=5.75\times10^7\U{m/s}$, about 19\% of $c$. The formulas without relativity are still good to about 2\%.
+\ans{$K=17.2\U{MeV}$, $f=18.3\U{MHz}$.}
+\end{prob}
+
+\begin{prob}{A magnetic field as a lens}
+\meta{topic=motion; difficulty=3; idea=All electrons need the same time for one turn. For small angles they also have the same speed along the axis.; mistake=Thinking that electrons with larger angles come back later. The period does not depend on the speed or the angle.}
+Electrons with an energy of $1.0\U{keV}$ leave a point on the $z$ axis at small angles to the axis. A uniform field $B$ points along $z$. Show that they all meet again at one point. Find the smallest $B$ that puts this focus $10\U{cm}$ away.
+\sol
+\step{Motion across the axis.} The part $v_\perp$ gives a circle. After one period $T=2\pi m/eB$ every electron is back on the axis. $T$ does not depend on $v_\perp$.
+\step{Motion along the axis.} $v_\parallel=v\cos\theta\approx v$ for small $\theta$. So all electrons have gone the same distance after one period: they meet at \[z=vT=\frac{2\pi mv}{eB}.\]
+\step{Speed.} \[v=\sqrt{\frac{2K}m}=\sqrt{\frac{2\times1.602\times10^{-16}}{9.109\times10^{-31}}}=1.88\times10^7\U{m/s}.\]
+\step{Field.} \[B=\frac{2\pi mv}{ez}=\frac{2\pi\times9.109\times10^{-31}\times1.88\times10^7}{1.602\times10^{-19}\times0.10}=6.7\times10^{-3}\U{T}.\]
+Two or three turns also give a focus there, but they need two or three times this field.
+\ans{Focus after one turn at $z=2\pi mv/eB$. The smallest field is $B=6.7\U{mT}$. Electron microscopes use this kind of lens.}
+\end{prob}
+
+\begin{prob}{Hall effect}
+\meta{topic=motion; difficulty=2; idea=In the steady state the sideways electric force cancels the magnetic force on the moving carriers.; mistake=Using the width of the strip in the final formula. The width cancels and only the thickness stays.}
+A semiconductor strip of thickness $t=0.10\U{mm}$ carries $I=10\U{mA}$. A field $B=0.50\U{T}$ is perpendicular to the strip. The carrier density is $n=1.0\times10^{22}\U{m^{-3}}$. Derive the Hall voltage and find its value. What does its sign tell you?
+\sol
+\step{Balance of forces.} The magnetic force pushes carriers to one edge until the electric field of the collected charge stops it: $qE_H=qv_dB$, so $E_H=v_dB$.
+\step{Voltage.} For a strip of width $w$: $V_H=E_Hw=v_dBw$.
+\step{Drift speed.} The current is $I=nqv_d\,wt$, so $v_d=\dfrac I{nqwt}$. Put it in. The width cancels: \[V_H=\frac{IB}{nqt}.\]
+\step{Numbers.} \[V_H=\frac{0.010\times0.50}{1.0\times10^{22}\times1.602\times10^{-19}\times1.0\times10^{-4}}=0.0312\U{V}.\]
+\step{Sign.} For the same current direction, positive and negative carriers are pushed to the \emph{same} edge. So the sign of $V_H$ shows if the carriers are holes or electrons.
+\ans{$V_H=IB/(nqt)=31.2\U{mV}$. Its sign gives the type of the carriers.}
+\end{prob}
+
+\begin{prob}{Generator coil}
+\meta{topic=induction; difficulty=1; value=31.4; tol=0.02; unit=V; idea=Write the flux as $NBA\cos\omega t$ and differentiate.; mistake=Using $f$ where $\omega=2\pi f$ is needed.}
+A coil has 50 turns of area $0.010\U{m^2}$. It turns at 50 revolutions per second in a uniform field $B=0.20\U{T}$, about an axis perpendicular to $B$. Find the peak voltage in volts.
+\sol
+\step{Flux.} The angle between the normal of the coil and $\mathbf B$ is $\omega t$: $\Phi=NBA\cos\omega t$.
+\step{Voltage.} \[\mathcal E=-\dv\Phi t=NBA\,\omega\sin\omega t,\qquad\mathcal E_0=NBA\,\omega.\]
+\step{Numbers.} $\omega=2\pi\times50=314\U{rad/s}$, so $\mathcal E_0=50\times0.20\times0.010\times314=31.4\U{V}$.
+\ans{Peak voltage $31.4\U{V}$, at the moment when the flux is zero.}
+\end{prob}
+
+\begin{mcq}{Charge at rest in a magnetic field}
+\meta{topic=motion; difficulty=1; idea=Look at the velocity in $\mathbf F=q\mathbf v\times\mathbf B$.; mistake=Treating the magnetic field like an electric field, which does push a charge at rest.}
+A proton is placed at rest in a constant, uniform magnetic field. There is no electric field. What does it do?
+\opt{It accelerates along the field.}{An electric field would do this. The magnetic force is never along $\mathbf B$.}
+\opt{It moves in a circle.}{A circle needs a velocity across the field at the start.}
+\opt{It moves in a helix.}{A helix needs a start velocity with a part along the field and a part across it.}
+\correct{It stays at rest.}{The force is $q\mathbf v\times\mathbf B$. With $\mathbf v=0$ there is no force, so the velocity stays zero.}
+\end{mcq}
+
+\begin{mcq}{Same energy, different mass}
+\meta{topic=motion; difficulty=2; idea=Write the radius with the kinetic energy: $r=\sqrt{2mK}/qB$.; mistake=Using $r\propto m$. This is right for equal speed, not for equal energy.}
+A proton and an electron with the same kinetic energy (no relativity) move at right angles to the same magnetic field. The proton is 1836 times heavier. How do the radii compare?
+\opt{The radii are equal.}{The charges are equal in size, but the momentum $\sqrt{2mK}$ is larger for the proton.}
+\correct{The radius of the proton is about 43 times larger.}{$r=mv/qB=\sqrt{2mK}/qB$, so $r\propto\sqrt m$ and $\sqrt{1836}=42.8$.}
+\opt{The radius of the proton is 1836 times larger.}{This is true for equal speeds. For equal energies the proton is slower.}
+\opt{The radius of the electron is about 43 times larger.}{The electron is faster but has less momentum, so its circle is smaller.}
+\end{mcq}
+
+\begin{mcq}{Drift of two charges}
+\meta{topic=motion; difficulty=2; idea=The drift velocity is $\mathbf E\times\mathbf B/B^2$. There is no $q$ in it.; mistake=Expecting opposite drifts because the charges are opposite. That happens along $\mathbf E$ when there is no magnetic field.}
+A proton and an electron start at rest in the same crossed fields $\mathbf E\perp\mathbf B$. How do they drift?
+\correct{In the same direction at the same speed.}{$\mathbf v_d=\mathbf E\times\mathbf B/B^2$ contains no charge and no mass. Only the size of the loops is different.}
+\opt{In opposite directions at the same speed.}{Both the electric force and the turning direction change sign with $q$, so the drift stays the same.}
+\opt{In the same direction, but the electron is faster.}{The speed $E/B$ has no mass in it.}
+\opt{In opposite directions along $\mathbf E$.}{The drift is at right angles to $\mathbf E$, not along it.}
+\end{mcq}
+
+\begin{mcq}{Directions in a light wave}
+\meta{topic=maxwell; difficulty=1; idea=$\mathbf E\times\mathbf B$ points where the wave goes.; mistake=Taking $\mathbf B\times\mathbf E$, which gives the opposite direction.}
+A plane light wave travels along $+z$. At one moment the electric field at a point is along $+x$. Where does the magnetic field point there?
+\opt{Along $-y$}{Then $\mathbf E\times\mathbf B$ would point along $-z$. This is a wave that goes the other way.}
+\opt{Along $+z$}{In a plane wave in empty space, $\mathbf B$ is at right angles to the direction of travel.}
+\correct{Along $+y$}{$\hat x\times\hat y=\hat z$, so $\mathbf E\times\mathbf B$ points along $+z$, the direction of travel.}
+\opt{Along $-x$}{$\mathbf B$ is at right angles to $\mathbf E$, so it cannot be along the $x$ axis.}
+\end{mcq}

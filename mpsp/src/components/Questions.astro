@@ -1,0 +1,9 @@
+---
+import ProblemCard from './ProblemCard.astro';
+interface Props { title: string; ids: string[] }
+const { title, ids } = Astro.props;
+---
+<section class="topic-qs" aria-label={`Questions: ${title}`}>
+  <p class="font-bold">Questions: {title} <span class="muted font-normal">({ids.length})</span></p>
+  {ids.map((id) => <ProblemCard id={id} />)}
+</section>

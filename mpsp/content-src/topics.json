@@ -1,0 +1,41 @@
+{
+  "optics": [
+    { "id": "fibres", "title": "Refraction and fibres", "section": "refraction-total-internal-reflection-and-fibres" },
+    { "id": "lenses", "title": "Lenses and lens design", "section": "lenses-and-lens-design" },
+    { "id": "abcd", "title": "ABCD matrices", "section": "abcd-matrix-method" },
+    { "id": "interference", "title": "Interference and thin films", "section": "interference" },
+    { "id": "fabry-perot", "title": "Fabry–Perot cavities", "section": "fabryperot-cavity" },
+    { "id": "diffraction", "title": "Diffraction and resolution", "section": "diffraction-and-resolution" },
+    { "id": "polarisation", "title": "Polarisation and reflection", "section": "polarisation-and-reflection" },
+    { "id": "gaussian", "title": "Gaussian beams", "section": "gaussian-beams" }
+  ],
+  "fourier": [
+    { "id": "series", "title": "Fourier series", "section": "fourier-series" },
+    { "id": "transform", "title": "Fourier transform", "section": "fourier-transform-pairs-and-properties" },
+    { "id": "pulses", "title": "Line width and short pulses", "section": "line-width-and-short-pulses" },
+    { "id": "fourier-optics", "title": "Fourier optics", "section": "fourier-transforms-in-optics" },
+    { "id": "circuits", "title": "Filters, resonance and op-amps", "section": "circuits" },
+    { "id": "sampling", "title": "Sampling and aliasing", "section": "sampling-and-aliasing" }
+  ],
+  "waves": [
+    { "id": "ode", "title": "Differential equations", "section": "solving-the-differential-equations-you-will-meet" },
+    { "id": "shm", "title": "Harmonic motion and damping", "section": "damped-oscillator" },
+    { "id": "driven", "title": "Driven oscillator and resonance", "section": "driven-oscillator-and-resonance" },
+    { "id": "modes", "title": "Normal modes and eigenvalues", "section": "coupled-oscillators-matrices-and-eigenvalues" },
+    { "id": "waves", "title": "Waves, strings and dispersion", "section": "waves" },
+    { "id": "maths", "title": "Complex numbers and maths tools", "section": "complex-numbers-and-quick-maths-tools" }
+  ],
+  "em": [
+    { "id": "motion", "title": "Charged particles in E and B", "section": "motion-of-a-charged-particle" },
+    { "id": "statics", "title": "Electrostatics and magnetostatics", "section": "electrostatics-and-magnetostatics" },
+    { "id": "induction", "title": "Induction", "section": "induction" },
+    { "id": "maxwell", "title": "Maxwell’s equations and light", "section": "maxwells-equations-and-light" }
+  ],
+  "quantum": [
+    { "id": "photons", "title": "Photons and matter waves", "section": "photons-and-matter-waves" },
+    { "id": "schrodinger", "title": "Schrödinger equation", "section": "schrödinger-equation" },
+    { "id": "atoms", "title": "Quantum oscillator and hydrogen", "section": "quantum-oscillator-and-hydrogen" },
+    { "id": "lasers", "title": "Lasers", "section": "lasers" },
+    { "id": "devices", "title": "Semiconductors and devices", "section": "semiconductors-and-photonic-devices" }
+  ]
+}

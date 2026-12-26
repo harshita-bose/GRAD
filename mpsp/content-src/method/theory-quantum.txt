@@ -1,0 +1,342 @@
+## photons
+--- Photons: light in packets
+I: Water from a tap looks smooth, but it is made of drops. Light looks smooth too, but it comes in packets.
+S: Light arrives in packets called photons, and blue packets carry more energy than red ones.
+F: E=\frac{hc}\lambda=h\nu,\qquad E(\mathrm{eV})=\frac{1240}{\lambda(\mathrm{nm})},\qquad p=\frac h\lambda
+P: $E$ | energy of one photon
+P: $h$ | Planck's constant, $6.626\times10^{-34}\U{J\,s}$
+P: $\lambda,\ \nu$ | wavelength and frequency
+P: $p$ | momentum: how hard one photon pushes
+P: eV | electron volt, a small unit of energy. $1\U{eV}=1.602\times10^{-19}\U{J}$
+E: A $1.0\U{mW}$ laser shines at $620\U{nm}$. How many photons leave per second?
+W: Energy of one photon :: Use the shortcut. $1240/620=2.0\U{eV}$.
+W: Change to joule :: Power is in joule per second, so we need joule. $2.0\times1.602\times10^{-19}=3.2\times10^{-19}\U{J}$.
+W: Divide :: Total energy per second over the energy of one. $10^{-3}/(3.2\times10^{-19})$.
+A: 3.1\times10^{15}\ \text{photons per second}
+T: Double the power | Twice as many photons, each with the same energy
+T: Blue instead of red, same power | Fewer photons, but each one is stronger
+T: Microwaves | Each photon is tiny, so the number is huge
+C: Dividing watt by eV. Change eV to joule first.
+Q: What is the energy of a photon at $1240\U{nm}$?
+N: Use the shortcut.
+K: $1\U{eV}$.
+
+--- The photoelectric effect
+I: A drinks machine takes only one coin per drink. A thousand small coins won't help if each one is too small.
+S: One photon frees one electron, but only if this single photon is strong enough.
+F: K_{max}=h\nu-W
+P: $h\nu$ | energy of one photon
+P: $W$ | work function: the exit fee an electron pays to leave the metal
+P: $K_{max}$ | energy left for the fastest electron
+R: The stopping voltage $V_s$ just holds back the fastest electron: $eV_s=K_{max}$.
+E: Light of $250\U{nm}$ hits a metal with $W=2.30\U{eV}$. How much energy do the fastest electrons have?
+W: Photon energy :: $1240/250=4.96\U{eV}$.
+W: Pay the exit fee :: $4.96-2.30$.
+A: K_{max}=2.66\U{eV}
+T: Twice as much light | Twice as many electrons, **same** energy
+T: Shorter wavelength | Faster electrons
+T: Photon below $2.30\U{eV}$ | No electrons, however bright the light
+T: Longest wavelength that works | $1240/2.30=539\U{nm}$
+C: Thinking weak photons add up. An electron takes only one.
+Q: $W=3\U{eV}$ and each photon has $2\U{eV}$. You make the light 100 times brighter. Do electrons come out?
+N: Is one photon enough?
+K: No.
+
+--- Matter waves
+I: Throw a ball and it flies like a ball. Throw an electron and it also makes ripples, like water.
+S: Everything that moves has a wavelength. For big things it is far too small to notice.
+F: \lambda=\frac hp=\frac h{\sqrt{2mK}},\qquad \lambda(\mathrm{nm})=\frac{1.226}{\sqrt{V}}\ \text{(electron)}
+P: $p$ | momentum, mass times speed
+P: $K$ | kinetic energy
+P: $V$ | voltage that accelerated the electron, in volts
+E: An electron is accelerated by $100\U{V}$. What is its wavelength?
+W: Use the shortcut for electrons :: $\sqrt{100}=10$.
+W: Divide :: $1.226/10$.
+A: \lambda=0.123\U{nm}
+T: $4$ times the voltage | Half the wavelength
+T: Proton with the same energy | $43$ times shorter, because it is heavier
+T: Double slit with electrons | Stripes appear, spaced by $\lambda D/d$ as for light
+T: Electron at rest | Wavelength grows without limit
+C: Using $E=1240/\lambda$ for an electron. That is **only** for photons.
+Q: The kinetic energy becomes $9$ times larger. What happens to $\lambda$?
+N: The momentum goes with the root of the energy.
+K: It becomes one third.
+
+--- Uncertainty and hot bodies
+I: Take a photo of a fast car. A short flash shows where it is but not how fast. A long exposure shows the motion but not the place.
+S: You can't know place and momentum exactly at the same time.
+F: \Delta x\,\Delta p\ge\frac\hbar2,\qquad \lambda_{max}T=2.898\times10^{-3}\U{m\,K}
+P: $\Delta x$ | how unsure the place is
+P: $\Delta p$ | how unsure the momentum is
+P: $\hbar$ | $h/2\pi=1.055\times10^{-34}\U{J\,s}$
+P: $\lambda_{max}$ | the brightest colour of a hot body
+P: $T$ | temperature in **kelvin**
+R: A hot surface sends out the power $\sigma T^4$ per area.
+E: The surface of the Sun has $5778\U{K}$. What is its brightest wavelength?
+W: Solve for the wavelength :: $\lambda_{max}=2.898\times10^{-3}/T$.
+W: Put in :: $2.898\times10^{-3}/5778=5.02\times10^{-7}\U{m}$.
+A: \lambda_{max}=502\U{nm}
+T: Twice as hot | Half the wavelength and $16$ times the power
+T: A human ($310\U{K}$) | $9.3\U{\mu m}$. Heat light that we can't see
+T: Squeeze a particle into half the space | Its smallest possible momentum spread doubles
+C: Using degrees Celsius. Always use kelvin.
+Q: Star A is blue and star B is red. Which one is hotter?
+N: Hotter means a shorter wavelength.
+K: Star A.
+
+## schrodinger
+--- What the wave function tells you
+I: A weather map does not say where it will rain, only how likely it is in each place.
+S: The wave function is a map of chance. Its square tells where the particle probably is.
+F: P=\int_a^b|\psi|^2\,\dd x,\qquad \int_{-\infty}^\infty|\psi|^2\,\dd x=1
+G: quantum-fig-1
+P: $\psi(x)$ | wave function
+P: $|\psi|^2$ | chance per length to find the particle at $x$
+P: $P$ | chance to find it between $a$ and $b$
+P: second formula | the particle must be somewhere (normalisation)
+R: $\psi$ has no jumps. Where $E>V$ it is a wave. Where $E<V$ it dies away.
+E: $\psi=A$ is constant for $0<x<4\U{nm}$ and zero elsewhere. Find $A^2$.
+W: Total chance is 1 :: The area under $|\psi|^2$ is $A^2\times4\U{nm}$, and it must be 1.
+W: Solve :: $A^2=1/4$.
+A: A^2=0.25\U{nm^{-1}}
+T: Box twice as long | $A^2$ is halved. The chance is spread out
+T: Chance for the first $1\U{nm}$ | $0.25\times1=25\%$
+T: Multiply $\psi$ by $-1$ | Nothing you can measure changes
+C: Using $\psi$ itself as the chance. You must **square** it.
+Q: The chance to be in the left half is $30\%$. What is it for the right half?
+N: Everything adds up to 1.
+K: $70\%$.
+
+--- Particle in a box
+I: A guitar string can only play certain notes, because the wave must fit. An electron in a box has the same problem.
+S: Only whole numbers of half waves fit in the box, so only certain energies are allowed.
+F: E_n=\frac{n^2h^2}{8mL^2},\qquad \psi_n=\sqrt{\frac2L}\sin\frac{n\pi x}L
+G: quantum-chart-1
+P: $n$ | $1,2,3,\dots$, number of half waves
+P: $L$ | width of the box
+P: $m$ | mass of the particle
+R: For an electron: $E_1=0.376\U{eV}/L^2$ with $L$ in nm.
+E: An electron is in a box of $1.0\U{nm}$. Which light lifts it from $n=1$ to $n=2$?
+W: Ground energy :: $E_1=0.376\U{eV}$.
+W: Second level :: $n^2=4$, so $E_2=4\times0.376=1.504\U{eV}$.
+W: The photon pays the difference :: $1.504-0.376=1.128\U{eV}$, and $\lambda=1240/1.128$.
+A: \lambda=1100\U{nm}
+T: Box half as wide | Energies $4$ times larger
+T: Very wide box | Levels so close that you don't notice them
+T: Heavier particle | Lower energies
+T: Can $E$ be zero? | No. $n=0$ would mean no particle
+T: Walls not infinitely high | The wave leaks out a little, so the energies are lower
+C: Thinking all places in the box are equally likely. In $n=1$ the **middle** is most likely.
+Q: $E_1=1\U{eV}$. What is $E_3$?
+N: $n^2$.
+K: $9\U{eV}$.
+
+--- Mixed states and measuring
+I: A spinning coin is neither heads nor tails. When you catch it, it is one of them.
+S: A quantum state can be a mix, but a measurement always gives just one of the allowed values.
+F: \psi=\sum c_n\phi_n,\qquad P(E_n)=|c_n|^2,\qquad \langle E\rangle=\sum|c_n|^2E_n
+P: $\phi_n$ | state with the sharp energy $E_n$
+P: $c_n$ | how much of it is in the mix
+P: $P(E_n)$ | chance to measure $E_n$
+P: $\langle E\rangle$ | average over many measurements
+R: In time each part gets the factor $e^{-iE_nt/\hbar}$. A mix of two sloshes ⇄ with the frequency $(E_2-E_1)/h$.
+E: $\psi=\frac1{\sqrt2}(\phi_1+\phi_2)$ in a box. What is the average energy?
+W: Chances :: Square the numbers in front: $\frac12$ and $\frac12$.
+W: Energies :: $E_1$ and $4E_1$.
+W: Average :: $\frac12E_1+\frac12\times4E_1$.
+A: \langle E\rangle=2.5\,E_1
+T: What does one single measurement give? | $E_1$ or $4E_1$, never $2.5E_1$
+T: Measure again right after $4E_1$ | $4E_1$ again. The state has jumped to $\phi_2$
+T: Only one state, no mix | Nothing moves. The chance map stands still
+C: Using $c_n$ as the chance. Square it.
+Q: $c_1=0.6$ and $c_2=0.8$. What is the chance for $E_2$?
+N: $0.8^2$.
+K: $64\%$.
+
+--- Tunnelling
+I: Roll a ball at a hill that is too high and it always comes back. An electron sometimes appears on the other side.
+S: The electron's wave does not stop at a wall, it fades inside, and if the wall is thin a bit comes out behind it.
+F: T\approx\frac{16E(V-E)}{V^2}\,e^{-2\kappa a},\qquad \kappa=\frac{\sqrt{2m(V-E)}}\hbar
+P: $T$ | chance to get through
+P: $E$ | energy of the electron
+P: $V$ | height of the wall
+P: $a$ | thickness of the wall
+P: $\kappa$ | how fast the wave fades. For electrons $5.12\U{nm^{-1}}\times\sqrt{V-E}$ in eV
+R: Exact: $T=\left[1+\frac{V^2\sinh^2\kappa a}{4E(V-E)}\right]^{-1}$. The short formula is good when $\kappa a>1$.
+E: $E=1.0\U{eV}$, $V=2.0\U{eV}$, $a=0.50\U{nm}$. What is the chance?
+W: How fast does it fade? :: $V-E=1.0\U{eV}$, so $\kappa=5.12\U{nm^{-1}}$.
+W: Fading over the wall :: $2\kappa a=5.12$ and $e^{-5.12}=0.0060$.
+W: Number in front :: $16\times1\times1/4=4$.
+A: T\approx4\times0.0060=0.024
+T: Wall twice as thick | About $0.00014$. It falls exponentially, not by half
+T: Lower wall | Much easier to get through
+T: Proton instead of electron | Practically zero. Heavy things don't tunnel
+T: $E>V$ | It passes, but a part is still reflected. A ball would never do that
+C: Using $E$ in $\kappa$. It is the **missing** energy $V-E$.
+Q: A thick wall lets $1\%$ through. Now it is twice as thick. How much gets through, roughly?
+N: Square $0.01$.
+K: About $0.01\%$.
+
+## atoms
+--- The quantum spring
+I: A ladder has evenly spaced steps, and here the lowest step is not on the ground.
+S: A tiny mass on a spring has evenly spaced energies and can never stand completely still.
+F: E_n=\left(n+\tfrac12\right)\hbar\omega
+P: $n$ | $0,1,2,\dots$, number of the step
+P: $\hbar\omega$ | height of one step
+P: $\tfrac12\hbar\omega$ | zero-point energy, the lowest one
+R: Reason: standing still at one place would mean exact place **and** exact momentum. Uncertainty forbids that.
+E: A molecule has $\hbar\omega=0.266\U{eV}$. What are the two lowest energies?
+W: Lowest step :: $n=0$: $\frac12\times0.266=0.133\U{eV}$.
+W: Next step :: One full $\hbar\omega$ higher: $0.133+0.266$.
+A: 0.133\U{eV}\ \text{and}\ 0.399\U{eV}
+T: Which photon does it absorb? | $0.266\U{eV}$, exactly one step (infrared)
+T: Stiffer spring | Higher steps
+T: Heavier atoms | Smaller steps
+T: Absolute zero temperature | It still keeps $\frac12\hbar\omega$
+C: Setting the lowest energy to zero.
+Q: What is the step from $n=5$ to $n=6$?
+N: All steps are equal.
+K: $\hbar\omega$.
+
+--- Hydrogen
+I: A building with floors that get closer and closer near the top. The electron can stand on a floor, never between.
+S: The electron in hydrogen has fixed energy floors, and a jump down sends out a photon.
+F: E_n=-\frac{13.6\U{eV}}{n^2},\qquad h\nu=13.6\U{eV}\left(\frac1{n_f^2}-\frac1{n_i^2}\right)
+P: $n$ | number of the floor. $n=1$ is the lowest
+P: minus sign | the electron is bound. $0$ means it is free
+P: $n_i,\ n_f$ | floor before and after the jump
+R: Size of the atom: $n^2\times0.0529\U{nm}$. Number of states on floor $n$: $2n^2$.
+E: The electron jumps from $n=3$ to $n=2$. What colour is the light?
+W: The two fractions :: $\frac14-\frac19=0.1389$.
+W: Energy :: $13.6\times0.1389=1.89\U{eV}$.
+W: Wavelength :: $1240/1.89$.
+A: \lambda=656\U{nm}\ \text{(red)}
+T: Jump to $n=1$ | Ultraviolet. A much bigger step
+T: Free the electron from $n=1$ | Needs $13.6\U{eV}$
+T: Free it from $n=2$ | Only $3.4\U{eV}$. It is already halfway up
+T: Helium ion ($Z=2$) | All energies $4$ times larger
+C: Always using $13.6\U{eV}$ to free the electron. That is only for $n=1$.
+Q: What is $E_2$?
+N: $-13.6/4$.
+K: $-3.4\U{eV}$.
+
+## lasers
+--- How a laser works
+I: One person starts to clap, others join in the same rhythm, and soon the whole hall claps together.
+S: One photon makes an excited atom send out a perfect copy, and mirrors repeat this until there is a strong beam.
+F: I(z)=I_0e^{\gamma z},\qquad \gamma=\sigma(N_2-N_1)
+G: quantum-fig-2
+P: $N_2$ | atoms per volume in the upper level
+P: $N_1$ | atoms per volume in the lower level
+P: $\sigma$ | how big a target one atom is (cross section)
+P: $\gamma$ | gain per metre
+P: population inversion | more atoms up than down, $N_2>N_1$
+R: Three processes: absorption ↑, spontaneous emission ↓ (by chance), stimulated emission ↓ (a copy).
+R: In heat balance $N_2/N_1=e^{-h\nu/k_BT}$, always below 1. So a pump is needed.
+E: $\sigma=2.8\times10^{-23}\U{m^2}$ and $N_2-N_1=10^{23}\U{m^{-3}}$. What is the gain?
+W: Check the sign :: More atoms up than down, so the light grows.
+W: Multiply :: $2.8\times10^{-23}\times10^{23}$.
+A: \gamma=2.8\U{m^{-1}}
+T: $N_2=N_1$ | No gain. Copies made = photons eaten
+T: $N_2<N_1$ | The light gets weaker: absorption
+T: Only two levels | Light alone can never get above $N_2=N_1$. So no laser
+T: Four levels | Easy. The lower level is nearly empty, so a few atoms up are enough
+C: Thinking a hot gas could lase by itself. Heat always leaves more atoms **down**.
+Q: Is stimulated emission random in direction?
+N: It makes a copy.
+K: No. The copy has the same direction, colour and phase.
+
+--- Threshold: when the laser starts
+I: A bucket with a hole fills up only if you pour faster than it leaks.
+S: The laser starts when the gain in one round trip just makes up for the loss.
+F: \gamma_{th}=\alpha+\frac1{2L}\ln\frac1{R_1R_2}
+P: $\gamma_{th}$ | gain needed to start
+P: $\alpha$ | loss per metre inside
+P: $R_1,\ R_2$ | reflectivity of the two mirrors
+P: $L$ | length of the medium. One round trip is $2L$
+R: Above threshold the gain stays at this value. All extra pump power goes into the beam.
+R: The cavity allows only frequencies spaced by $c/2nL$. Many modes locked together make short pulses.
+E: $L=0.10\U{m}$, $R_1=1$, $R_2=0.95$, $\alpha=0$. What gain is needed?
+W: What leaks out? :: Only mirror 2. $\ln(1/0.95)=0.0513$.
+W: Spread it over the round trip :: $2L=0.20\U{m}$, so $0.0513/0.20$.
+A: \gamma_{th}=0.26\U{m^{-1}}
+T: Double the length | Half the gain is enough
+T: Better mirrors | Lower threshold, but less light comes out
+T: No mirrors | Needs a huge gain. Usually no laser
+T: Pump below threshold | Only weak light in all directions
+C: Using $L$ for the round trip. The light passes the medium **twice**.
+Q: Which needs less gain: $R_2=0.99$ or $R_2=0.90$?
+N: Which one leaks less?
+K: $0.99$.
+
+## devices
+--- Band gap: which light a chip can see
+I: To jump over a gap in the road you need enough speed. Half a jump does not count.
+S: An electron needs at least the gap energy to become free, and it gives this energy back as light when it falls.
+F: \lambda_g(\mathrm{nm})=\frac{1240}{E_g(\mathrm{eV})}
+P: $E_g$ | band gap: the energy step between bound and free electrons
+P: $\lambda_g$ | longest wavelength that can be absorbed, and about the colour an LED sends out
+P: hole | the empty place an electron leaves behind. It acts like a plus charge
+R: Direct gap (GaAs, GaN): good at making light. Indirect gap (silicon): bad at it, because a lattice vibration must help. Silicon still detects well.
+R: In a thin layer (quantum well) the box energies add to the gap, so the colour moves to blue.
+E: Can silicon ($1.12\U{eV}$) detect light at $1550\U{nm}$?
+W: Longest wavelength it sees :: $1240/1.12=1107\U{nm}$.
+W: Compare :: $1550\U{nm}$ is longer, so each photon is too weak ($0.80\U{eV}$).
+A: \text{No. Silicon is clear at }1550\U{nm}
+T: Light at $850\U{nm}$ | Yes. $1.46\U{eV}$ is enough
+T: Larger gap (GaN, $3.4\U{eV}$) | $365\U{nm}$: ultraviolet
+T: Much brighter light at $1550\U{nm}$ | Still no. Each photon is too weak
+C: Thinking longer wavelength means more energy. It means **less**.
+Q: A chip has $E_g=1.24\U{eV}$. What is its longest wavelength?
+N: Use the shortcut.
+K: $1000\U{nm}$.
+
+--- Doping and the p–n junction
+I: Two crowds meet at a door and mix. Soon so many stand at the door that nobody else gets through.
+S: Electrons and holes meet at the border, leave fixed charges behind, and these build a wall that stops the rest.
+F: V_{bi}=\frac{k_BT}e\ln\frac{N_AN_D}{n_i^2},\qquad np=n_i^2
+G: PnBands
+P: $N_D$ | donors: atoms that give an electron (n side)
+P: $N_A$ | acceptors: atoms that give a hole (p side)
+P: $n_i$ | carriers in the pure material
+P: $V_{bi}$ | built-in voltage: height of the wall
+P: $k_BT/e$ | $0.0259\U{V}$ at room temperature
+R: The zone without carriers is called the depletion region. Its width is $W=\sqrt{\frac{2\varepsilon V}e\left(\frac1{N_A}+\frac1{N_D}\right)}$, and it lies mostly on the side with **less** doping.
+E: Silicon has $n_i=10^{10}\U{cm^{-3}}$ and gets $10^{16}\U{cm^{-3}}$ donors. How many holes are left?
+W: Electrons :: Almost every donor gives one: $n=10^{16}$.
+W: Use the product rule :: $p=n_i^2/n=10^{20}/10^{16}$.
+A: p=10^4\U{cm^{-3}}
+T: Forward voltage (+ on p) | The wall gets lower and a large current flows →
+T: Reverse voltage | The wall gets higher, the zone wider, almost no current
+T: $10$ times more doping | $10$ times fewer holes
+T: Hotter | $n_i$ grows fast, so more of both
+C: Mixing cm and m. $1\U{cm^{-3}}=10^6\U{m^{-3}}$.
+Q: Which voltage makes the depletion region wider: forward or reverse?
+N: Which one makes the wall higher?
+K: Reverse.
+
+--- Light in, light out: photodiode, LED and laser diode
+I: A turnstile counts people. A photodiode counts photons: one photon in, about one electron out.
+S: A junction can turn light into current, or current into light.
+F: \mathcal R=\eta\,\frac{\lambda(\mathrm{nm})}{1240}\U{A/W},\qquad P=\eta_s(I-I_{th})
+G: quantum-chart-2
+P: $\mathcal R$ | responsivity: ampere per watt of light
+P: $\eta$ | quantum efficiency: electrons per photon
+P: $P$ | light power of a laser diode
+P: $I_{th}$ | threshold current. Below it there is almost no beam
+P: $\eta_s$ | slope: extra watt per extra ampere
+R: Shot noise $\sqrt{2eI\,\Delta f}$ exists because electrons come one by one, like rain on a roof.
+E: A photodiode with $\eta=0.80$ gets $1.0\U{\mu W}$ at $850\U{nm}$. How much current flows?
+W: Responsivity :: $0.80\times850/1240=0.55\U{A/W}$.
+W: Multiply by the light :: $0.55\times1.0\U{\mu W}$.
+A: I=0.55\U{\mu A}
+T: Twice the light | Twice the current
+T: Longer wavelength, same power | More current, because there are more photons. But only up to the band gap
+T: No light | Only a tiny dark current
+T: Laser diode below threshold | Acts like a weak LED
+T: Solar cell | Same junction without a battery. It gives power
+C: Using the full current for a laser diode. Take away the threshold first.
+Q: A laser diode has $I_{th}=10\U{mA}$, slope $1\U{W/A}$ and runs at $30\U{mA}$. What is $P$?
+N: $30-10$.
+K: $20\U{mW}$.

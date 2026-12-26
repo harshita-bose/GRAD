@@ -1,0 +1,134 @@
+% Questions adapted from MIT OpenCourseWare, CC BY-NC-SA 4.0. Every question carries its own credit in \mit{...}.
+\begin{prob}{Block between two springs}
+\mit{id=mit-803-f16-ps1-q3; course=8.03SC; ref=Problem Set 1, question 1.3; file=mit8_03scf16_problemset1; sol=site; changes=Part (d) on the complex form is joined with part (c). The drawing is made again.}
+\meta{topic=shm; difficulty=1; idea=Both springs push the block back in the same direction. So their constants add.; mistake=Using the formula for two springs in one line, $1/K_{eff}=1/K_1+1/K_2$. Here the block sits between them.}
+A block of mass $M$ slides without friction between two springs with the constants $K$ and $2K$. It moves only along the line of the springs.
+\fig{BlockSprings}{}
+\textbf{(a)} Find the angular frequency. \textbf{(b)} The speed at the equilibrium position is $v$. Find the amplitude. \textbf{(c)} Write the position $x(t)$ as a real function and as the real part of a complex function.
+\sol
+\step{Find the force.} Move the block by $x$ to the right. The left spring is longer by $x$ and pulls left with $Kx$. The right spring is shorter by $x$ and pushes left with $2Kx$. Together
+\[F=-Kx-2Kx=-3Kx .\]
+\step{Write Newton’s law.}
+\[M\ddot x=-3Kx\ \Rightarrow\ \ddot x+\frac{3K}Mx=0\ \Rightarrow\ \omega=\sqrt{\frac{3K}M}.\]
+\step{Use the energy.} At the equilibrium position all energy is kinetic. At the largest displacement $A$ all energy is in the springs:
+\[\tfrac12Mv^2=\tfrac12(3K)A^2\ \Rightarrow\ A=v\sqrt{\frac M{3K}}=\frac v\omega .\]
+\step{Write the motion.} Let the block pass $x=0$ at $t=0$ and move to the right. Then
+\[x(t)=\frac v\omega\sin\omega t=\mathrm{Re}\left[\frac v\omega e^{i(\omega t-\pi/2)}\right].\]
+\step{Check.} The speed is $\dot x=v\cos\omega t$. It is $v$ at $t=0$. The unit of $v/\omega$ is metre, as it should be.
+\ans{(a) $\omega=\sqrt{3K/M}$. (b) $A=v\sqrt{M/3K}$. (c) $x=A\sin\omega t=\mathrm{Re}\,[Ae^{i(\omega t-\pi/2)}]$.}
+\end{prob}
+
+\begin{prob}{Small oscillations in a potential}
+\mit{id=mit-803-f16-ps1-q4; course=8.03SC; ref=Problem Set 1, question 1.4 (a, b); file=mit8_03scf16_problemset1; sol=site; changes=Part (c) is left out.}
+\meta{topic=shm; difficulty=2; idea=Find the points with $V'=0$. Keep those with $V''>0$. There $V''$ is the spring constant.; mistake=Calling every point with $V'=0$ stable. At a maximum the particle runs away.}
+A particle of mass $m$ moves along $x$ with the potential energy
+\[V(x)=\frac{E_0}{a^4}\left(x^4+4ax^3-8a^2x^2\right),\qquad E_0>0,\ a>0 .\]
+\textbf{(a)} Find the positions of stable equilibrium. \textbf{(b)} Find the angular frequency of small oscillations about each of them.
+\sol
+\step{Set the force to zero.}
+\[V'(x)=\frac{E_0}{a^4}\left(4x^3+12ax^2-16a^2x\right)=\frac{4E_0}{a^4}\,x\left(x^2+3ax-4a^2\right).\]
+The bracket is $(x-a)(x+4a)$. So $V'=0$ at $x=0$, $x=a$ and $x=-4a$.
+\step{Take the second derivative.}
+\[V''(x)=\frac{E_0}{a^4}\left(12x^2+24ax-16a^2\right).\]
+\step{Test each point.}
+\begin{itemize}
+\item $x=0$: $V''=-16E_0/a^2<0$. This is a maximum, unstable.
+\item $x=a$: $V''=(12+24-16)E_0/a^2=20E_0/a^2>0$. Stable.
+\item $x=-4a$: $V''=(192-96-16)E_0/a^2=80E_0/a^2>0$. Stable.
+\end{itemize}
+\step{Find the frequencies.} Near a minimum $V\approx V_0+\frac12V''(x-x_0)^2$. This is a spring with $k=V''$, so $\omega=\sqrt{V''/m}$:
+\[\omega(a)=\sqrt{\frac{20E_0}{ma^2}},\qquad\omega(-4a)=\sqrt{\frac{80E_0}{ma^2}}=2\,\omega(a).\]
+\step{Check.} $E_0/(ma^2)$ has the unit $\mathrm{J/(kg\,m^2)=s^{-2}}$, so $\omega$ is in $\mathrm{s^{-1}}$.
+\ans{(a) $x=a$ and $x=-4a$. (b) $\sqrt{20E_0/(ma^2)}$ and $\sqrt{80E_0/(ma^2)}$.}
+\end{prob}
+
+\begin{prob}{Traffic light in a storm}
+\mit{id=mit-803-f16-ps2-q3; course=8.03SC; ref=Problem Set 2, question 2.3; file=mit8_03scf16_problemset2; sol=site; changes=The story is shorter.}
+\meta{topic=shm; difficulty=2; value=1.58; tol=0.02; unit=Hz; idea=The jump of the equilibrium position tells you $k$ in units of the mass.; mistake=Using the old mass for the new oscillator. After the break only half of the mass moves.}
+A traffic light hangs on elastic wires. It acts like a damped mass on a spring. A disturbance decays to $1/e$ of its amplitude in $4\U{s}$. Suddenly the lower half breaks off. The new equilibrium position of the remaining half is $0.1\U{m}$ higher than before.
+
+\textbf{(a)} What is the undamped natural frequency (in Hz) after the break? (Type this one.)
+\textbf{(b)} The friction is only in the wires. What is the new $1/e$ decay time of the amplitude?
+\textbf{(c)} Write the displacement $y(t)$ from the new equilibrium. At $t=0$ the light was at rest at the old equilibrium position. Use $g=9.8\U{m/s^2}$.
+\sol
+\step{Find the spring constant.} Let the full mass be $M$. The force that is missing after the break is $\frac M2g$. The spring gets shorter by $0.1\U{m}$:
+\[k\times0.1\U{m}=\frac M2g .\]
+\step{Natural frequency.} The new mass is $m=M/2$. So $k/m=g/0.1\U{m}=98\U{s^{-2}}$:
+\[\omega_0=\sqrt{98}=9.90\U{rad/s},\qquad f_0=\frac{\omega_0}{2\pi}=1.58\U{Hz}.\]
+\step{New decay time.} The amplitude goes as $e^{-\gamma t/2}$ with $\gamma=b/m$. The decay time is $\tau=2/\gamma=2m/b$. The friction $b$ is the same and the mass is half. So $\tau$ is half: $\tau=2\U{s}$.
+\step{Frequency with damping.} $\gamma/2=1/\tau=0.5\U{s^{-1}}$, so
+\[\omega_d=\sqrt{98-0.25}=9.89\U{rad/s}.\]
+The damping hardly changes the frequency.
+\step{Initial conditions.} Take $y$ upwards. The light starts $0.1\U{m}$ \emph{below} the new equilibrium, at rest. Use $y=e^{-t/\tau}(A\cos\omega_dt+B\sin\omega_dt)$. Then $A=-0.1\U{m}$. From $\dot y(0)=-A/\tau+\omega_dB=0$:
+\[B=\frac A{\tau\omega_d}=\frac{-0.1}{2\times9.89}=-0.005\U{m}.\]
+\step{Check.} The ratio $B/A=0.05$ is small, as expected for weak damping. A spring that is stretched by $0.1\U{m}$ under a weight has $T=2\pi\sqrt{0.1/9.8}=0.63\U{s}$, and $1/0.63=1.58\U{Hz}$.
+\ans{(a) $1.58\U{Hz}$. (b) $2\U{s}$. (c) $y(t)=-e^{-t/2\U{s}}\left[0.1\cos(9.89t)+0.005\sin(9.89t)\right]\U{m}$, with $t$ in seconds and $y$ upwards.}
+\end{prob}
+
+\begin{prob}{Two beads on a string}
+\mit{id=mit-803-f16-ps3-q5; course=8.03SC; ref=Problem Set 3, question 3.5 (a, b); file=mit8_03scf16_problemset3; sol=site; changes=Part (c) with the driven end is left out. The drawing is made again.}
+\meta{topic=modes; difficulty=2; idea=The system is symmetric. So one mode has both beads moving together, and one has them moving in opposite directions.; mistake=Forgetting the middle piece of string. It pulls only when $y_1$ and $y_2$ are different.}
+Two beads of mass $m$ sit on a massless string of length $3a$ with fixed ends. The tension is $T$. The beads make small oscillations at right angles to the string.
+\fig{TwoBeads}{}
+\textbf{(a)} Find the equations of motion for $y_1(t)$ and $y_2(t)$. \textbf{(b)} Find the normal modes and their frequencies.
+\sol
+\step{Force on bead 1.} For small angles a piece of string with the slope $s$ pulls sideways with $Ts$. The left piece has the slope $y_1/a$ and pulls back. The middle piece has the slope $(y_2-y_1)/a$ and pulls towards bead 2:
+\[m\ddot y_1=-\frac Tay_1+\frac Ta(y_2-y_1)=\frac Ta(y_2-2y_1).\]
+\step{Force on bead 2.} By symmetry
+\[m\ddot y_2=\frac Ta(y_1-2y_2).\]
+\step{Add and subtract.} Let $\omega_0^2=T/(ma)$. Add the two equations:
+\[\ddot y_1+\ddot y_2=-\omega_0^2(y_1+y_2).\]
+Subtract them:
+\[\ddot y_1-\ddot y_2=-3\omega_0^2(y_1-y_2).\]
+Each one is a simple harmonic oscillator.
+\step{Read the modes.}
+\begin{itemize}
+\item Slow mode: $y_1=y_2$, $\omega_1=\sqrt{\dfrac T{ma}}$. The middle piece stays flat.
+\item Fast mode: $y_1=-y_2$, $\omega_2=\sqrt{\dfrac{3T}{ma}}$. The middle piece is steep and pulls more.
+\end{itemize}
+\step{Check with the matrix.} The eigenvalues of $\begin{pmatrix}2&-1\\-1&2\end{pmatrix}$ follow from $(2-\lambda)^2=1$, so $\lambda=1$ and $\lambda=3$. The same result.
+\ans{(a) $m\ddot y_1=\frac Ta(y_2-2y_1)$, $m\ddot y_2=\frac Ta(y_1-2y_2)$. (b) Together: $\omega_1=\sqrt{T/(ma)}$. Opposite: $\omega_2=\sqrt{3T/(ma)}$.}
+\end{prob}
+
+\begin{prob}{Organ pipe}
+\mit{id=mit-803-f16-ps6-q1; course=8.03SC; ref=Problem Set 6, question 6.1; file=mit8_03scf16_problemset6; sol=site; changes=The sketches are replaced by formulas and words.}
+\meta{topic=waves; difficulty=1; value=50; tol=0.01; unit=Hz; idea=At the closed end the air cannot move. At the open end it moves most. So a quarter wave fits in the pipe.; mistake=Using $L=n\lambda/2$ for a pipe with one closed end.}
+Sound in an organ pipe obeys
+\[\pd{^2\psi}{t^2}=A\pd{^2\psi}{x^2},\qquad A=90\,000\U{m^2/s^2},\]
+where $\psi$ is the displacement of the air. The pipe is closed at $x=0$ and open at $x=L=1.5\U{m}$.
+
+\textbf{(a)} Find the shapes and the frequencies of the first three normal modes. (Type the lowest frequency.)
+\textbf{(b)} Where is the pressure change largest?
+\textbf{(c)} Now the pipe is open at both ends. How long must it be to keep the same lowest frequency?
+\sol
+\step{Find the speed.} Compare with the wave equation: $A=v^2$. So $v=\sqrt{90\,000}=300\U{m/s}$.
+\step{Use the ends.} Closed end: $\psi(0)=0$, so $\psi=\sin kx$. Open end: the pressure change is zero. Pressure change is proportional to $\pd\psi x$, so $\cos kL=0$:
+\[k_nL=(2n-1)\frac\pi2\ \Rightarrow\ L=(2n-1)\frac{\lambda_n}4 .\]
+\step{Calculate the frequencies.}
+\[f_n=\frac v{\lambda_n}=(2n-1)\frac v{4L}=(2n-1)\frac{300}{6}=(2n-1)\,50\U{Hz}.\]
+So $f=50,\ 150,\ 250\U{Hz}$. The shapes are $\sin\frac{\pi x}{2L}$, $\sin\frac{3\pi x}{2L}$ and $\sin\frac{5\pi x}{2L}$: one, three and five quarter waves.
+\step{Pressure.} The pressure change goes as $-\pd\psi x\propto\cos k_nx$. It is largest at the closed end and zero at the open end. So pressure and displacement are opposite: where one has a node, the other has a maximum.
+\step{Open pipe.} With two open ends half a wave fits: $f_1=\dfrac v{2L'}$. For $f_1=50\U{Hz}$
+\[L'=\frac{300}{2\times50}=3\U{m}.\]
+\step{Check.} $L'=2L$. A closed pipe sounds one octave lower than an open pipe of the same length. This is a known fact about organs.
+\ans{(a) $50$, $150$ and $250\U{Hz}$. (b) At the closed end. (c) $3\U{m}$.}
+\end{prob}
+
+\begin{prob}{Long and short water waves}
+\mit{id=mit-803-f16-ps7-q1; course=8.03SC; ref=Problem Set 7, question 7.1 (b, c); file=mit8_03scf16_problemset7; sol=site; changes=Only the two parts without surface tension are used.}
+\meta{topic=waves; difficulty=2; idea=Simplify $\tanh(kh)$ first. It is $kh$ when $kh$ is small and 1 when $kh$ is large.; mistake=Calculating $v_g$ as $\dd v_p/\dd k$. The group velocity is $\dd\omega/\dd k$ with $\omega=v_pk$.}
+Without surface tension, waves on water of depth $h$ have the phase velocity
+\[v_p^2=\frac gk\tanh(kh).\]
+Find the phase velocity and the group velocity \textbf{(a)} in shallow water ($\lambda\gg h$) and \textbf{(b)} in deep water ($\lambda\ll h$). In which case are the waves dispersive?
+\sol
+\step{Shallow water.} $kh=2\pi h/\lambda$ is small. For small $u$ we have $\tanh u\approx u$. So
+\[v_p^2=\frac gk\,kh=gh\ \Rightarrow\ v_p=\sqrt{gh}.\]
+Then $\omega=v_pk=\sqrt{gh}\,k$ and $v_g=\dv\omega k=\sqrt{gh}$. Both are equal and do not depend on $k$. There is no dispersion.
+\step{Deep water.} $kh$ is large and $\tanh u\to1$. So $v_p=\sqrt{g/k}$. The frequency is
+\[\omega=v_pk=\sqrt{gk}.\]
+\step{Group velocity.}
+\[v_g=\dv\omega k=\frac{\sqrt g}{2\sqrt k}=\frac12\sqrt{\frac gk}=\frac{v_p}2 .\]
+Long waves are faster than short waves. So deep-water waves are dispersive.
+\step{Check.} In water of $h=1\U{m}$ long waves have $v=\sqrt{9.8}=3.1\U{m/s}$, a sensible speed. In deep water you can see the result with your eyes: single crests run forward through a group and disappear at its front.
+\ans{(a) $v_p=v_g=\sqrt{gh}$, no dispersion. (b) $v_p=\sqrt{g/k}$, $v_g=\frac12v_p$, dispersive.}
+\end{prob}

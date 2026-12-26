@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+const O = 'https://ocw.mit.edu/courses/';
+const groups: [string, [string, string][]][] = [
+  ['Official information', [['MPSP study-phase application', 'https://photonics.maxplanckschools.org/323130/Application-Study-Phase'], ['MPSP questions and answers', 'https://photonics.maxplanckschools.org/faq']]],
+  ['Optics', [['MIT 2.71 homework with solutions', O + 'mechanical-engineering/2-71-optics-spring-2009/assignments/'], ['MIT 2.71 lecture slides', O + '2-71-optics-spring-2009/pages/lecture-slides']]],
+  ['Oscillations and waves', [['MIT 8.03SC full index', O + '8-03sc-physics-iii-vibrations-and-waves-fall-2016/pages/resource-index/'],
+    ['MIT 8.03SC practice exam 1 (PDF)', 'https://www.ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/dd15066b749fce14270d09be78348024_MIT8_03SCF16_PracticeExam1.pdf'],
+    ['Practice exam 1 solutions (PDF)', 'https://www.ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/938e2d2238cc36601b4ec82c0418366e_MIT8_03SCF16_PracticeExam1_Solutions.pdf']]],
+  ['Charged particles', [['MIT 22.611J, chapter 2 notes (PDF)', O + '22-611j-introduction-to-plasma-physics-i-fall-2006/e3c1e305c4afea8754681bf9f8bba057_chap2.pdf']]],
+  ['Fourier transforms', [['MIT signals and systems, problem set 8 (PDF)', O + 'res-6-007-signals-and-systems-spring-2011/f6a14de1d6c3b5579ddc8216a9f59449_MITRES_6_007S11_hw08.pdf'], ['Set 8 solutions (PDF)', O + 'res-6-007-signals-and-systems-spring-2011/e51acadc431ffca5d005c4cbdc2954bc_MITRES_6_007S11_hw08_sol.pdf'],
+    ['Problem set 9 (PDF)', O + 'res-6-007-signals-and-systems-spring-2011/3eda274513d541c44c8f8e1820810bc7_MITRES_6_007S11_hw09.pdf'], ['Set 9 solutions (PDF)', O + 'res-6-007-signals-and-systems-spring-2011/5644da4d019dc13df5474608ba1a86d5_MITRES_6_007S11_hw09_sol.pdf']]],
+  ['Lasers and photonics', [['MIT 6.974 final exam (PDF)', O + '6-974-fundamentals-of-photonics-quantum-electronics-spring-2006/846b76abd92ee18c2223c6a57844622f_final_exam.pdf']]],
+  ['Multiple-choice practice', [['ETS GRE Physics practice book (PDF)', 'https://www.cn.ets.org/content/dam/ets-org/pdfs/gre/practice-book-physics.pdf'], ['ETS preparation page', 'https://www.ets.org/gre/test-takers/subject-tests/prepare.html']]],
+];
+---
+<Base title="Resources">
+  <h1 class="title">Resources</h1>
+  <p class="muted mt-1 mb-5 max-w-[70ch]">You can study everything on this site alone. These links are extra practice. They open on the sites of their owners.</p>
+  <div class="cards">{groups.map(([g, l]) => <section class="card p-5"><h2 class="mb-2 text-[17px]">{g}</h2><ul class="grid gap-2">{l.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></section>)}</div>
+</Base>

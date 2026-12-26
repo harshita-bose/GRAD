@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import Blocks from '../../components/Blocks.astro';
+import Calculator from '../../components/Calculator';
+import Md from '../../components/Md.astro';
+import MockRunner from '../../components/MockRunner';
+import Solution from '../../components/Solution.astro';
+import Base from '../../layouts/Base.astro';
+import { chapters, url } from '../../lib/site';
+import { plain } from '../../lib/markdown';
+export async function getStaticPaths() { return (await getCollection('mocks')).map((m) => ({ params: { n: String(m.data.n) }, props: { m } })); }
+const { m } = Astro.props;
+const cs = await chapters();
+const topic = (c: string, t: string) => cs.find((x) => x.id === c)!.data.topics.find((x) => x.id === t)!;
+const info = (p: (typeof m.data.written)[number]) => ({ n: p.n, title: plain(p.title), topic: topic(p.chapter, p.topic).title, link: url(`learn/${p.chapter}/#${p.section}`) });
+---
+<Base title={`Mock test ${m.data.n}`}>
+  <h1 class="title mb-4">Mock test {m.data.n}</h1>
+  <noscript><p class="card p-5">The mock test needs JavaScript for the clock and the marking.</p></noscript>
+  <MockRunner client:load id={m.id} minutes={m.data.minutes} n={m.data.n} mcqs={m.data.mcqs.map((q) => ({ ...info(q), correct: q.options!.findIndex((o) => o.correct) }))} written={m.data.written.map(info)} />
+  <div id="mock-body" hidden>
+    <section data-panel="1" hidden aria-label="Problem 1">
+      <h2 class="mb-1 text-[22px]">Problem 1: multiple choice</h2><p class="muted mb-5">10 marks. One option is right in each question. No marks are taken away for a wrong answer.</p>
+      {m.data.mcqs.map((q, i) => <fieldset class="card mb-4 min-w-0 p-5" data-q={i}>
+        <legend class="sr">Question {i + 1}</legend><div class="prose mb-4"><strong>Question {i + 1}</strong><Blocks blocks={q.question} /></div>
+        <div class="max-w-[70ch]">{q.options!.map((o, j) => <label class="opt cursor-pointer"><input type="radio" name={`q${i}`} value={j} /><b>{'ABCD'[j]}</b><span class="min-w-0"><Md text={o.text} inline /><span class="why" data-after hidden><span class="verdict">{o.correct ? 'Right. ' : 'Wrong. '}</span><Md text={o.why} inline /></span></span></label>)}</div>
+        <details class="mt-4" data-after hidden><summary class="cursor-pointer font-semibold">Explain this question</summary><div class="prose mt-3"><Solution p={q} guide /></div></details>
+      </fieldset>)}
+    </section>
+    {m.data.written.map((p) => <section data-panel={p.n} hidden aria-label={`Problem ${p.n}`}>
+      <div class="card p-5 sm:p-7"><h2 class="text-[22px]">Problem {p.n}: <Md text={p.title} inline /></h2><p class="muted mb-4">10 marks</p><div class="prose"><Blocks blocks={p.question} /></div>
+      <div class="prose mt-6" data-after hidden><h3>Model solution and marking guide</h3><Solution p={p} guide /></div></div>
+    </section>)}
+  </div>
+  <Calculator client:idle />
+</Base>

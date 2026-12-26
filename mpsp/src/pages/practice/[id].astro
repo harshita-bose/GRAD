@@ -1,0 +1,44 @@
+---
+import Blocks from '../../components/Blocks.astro';
+import Calculator from '../../components/Calculator';
+import Credit from '../../components/Credit.astro';
+import Filters from '../../components/Filters';
+import IndexData from '../../components/IndexData.astro';
+import Md from '../../components/Md.astro';
+import Player from '../../components/Player';
+import { QuestionGrid } from '../../components/QuestionNav';
+import Solution from '../../components/Solution.astro';
+import Base from '../../layouts/Base.astro';
+import { chapters, LEVEL, ORIGIN, problems, TYPE, url } from '../../lib/site';
+import { plain } from '../../lib/markdown';
+export async function getStaticPaths() {
+  const cs = await chapters();
+  return (await problems()).map((e) => ({ params: { id: e.id }, props: { id: e.id, p: e.data, c: cs.find((c) => c.id === e.data.chapter)!, all: cs } }));
+}
+const { id, p, c, all } = Astro.props;
+const topic = c.data.topics.find((t) => t.id === p.topic)!;
+const lesson = url(`learn/${c.id}/#${p.section}`);
+const list = all.map((x) => ({ id: x.id, title: x.data.title, topics: x.data.topics }));
+---
+<Base title={plain(p.title)} ch={c.id}>
+  <IndexData />
+  <div class="practice">
+    <Filters client:load chapters={list} />
+    <article class="card min-w-0 p-5 sm:p-7" data-pagefind-body>
+      <div class="flex flex-wrap items-center gap-2" data-no-index><span class="tag">{TYPE[p.type]}</span><span class={`tag d${p.difficulty}`}>{LEVEL[p.difficulty]}</span><span class="tag">{ORIGIN[p.origin]}</span></div>
+      <h1 class="title mt-3"><Md text={p.title} inline /></h1>
+      <p class="mt-1 mb-5 text-[14.5px]" data-no-index><a href={url(`learn/${c.id}/`)}>{c.data.title}</a> <span class="muted">/</span> <a href={lesson}>{topic.title}</a></p>
+      <div class="prose"><Blocks blocks={p.question} /></div>
+      {p.source && <Credit s={p.source} />}
+      {p.options && <div class="mt-5 max-w-[70ch]" role="group" aria-label="Options">{p.options.map((o, i) => <button type="button" class="opt"><b>{'ABCD'[i]}</b><span class="min-w-0"><Md text={o.text} inline /><span class="after" hidden><span class="verdict">{o.correct ? 'Right. ' : 'Wrong. '}</span>{!o.correct && <span class="why"><Md text={o.why} inline /></span>}</span></span></button>)}</div>}
+      <Player client:load id={id} title={plain(p.title)} base={url()} type={p.type} steps={p.steps.length + 3} correct={p.options?.findIndex((o) => o.correct) ?? -1} value={p.value} tolerance={p.tolerance} unit={p.unit} />
+      <section class="prose" aria-label="Solution" data-no-index>
+        {p.idea && <div class="box idea" data-reveal="idea" hidden><h4>Idea</h4><p><Md text={p.idea} inline /></p></div>}
+        <Solution p={p} />
+        <p data-reveal="end" hidden>Theory: <a href={lesson}>{topic.title}</a></p>
+      </section>
+    </article>
+    <QuestionGrid client:load base={url()} current={id} />
+  </div>
+  <Calculator client:idle />
+</Base>

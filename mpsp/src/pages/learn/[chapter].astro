@@ -1,0 +1,52 @@
+---
+import { getEntry, render } from 'astro:content';
+import Demo from '../../components/Demo.astro';
+import Figure from '../../components/Figure.astro';
+import FormulaBox from '../../components/FormulaBox.astro';
+import { ReadButton } from '../../components/HomePanel';
+import Md from '../../components/Md.astro';
+import Mistakes from '../../components/Mistakes.astro';
+import Note from '../../components/Note.astro';
+import Questions from '../../components/Questions.astro';
+import Table from '../../components/Table.astro';
+import Base from '../../layouts/Base.astro';
+import { chapters, url } from '../../lib/site';
+export async function getStaticPaths() {
+  const l = await chapters();
+  return l.map((c, i) => ({ params: { chapter: c.id }, props: { c, prev: l[i - 1], next: l[i + 1] } }));
+}
+const { c, prev, next } = Astro.props;
+const { Content, headings } = await render((await getEntry('lessons', c.id))!);
+const topics = new Set(c.data.topics.map((t) => t.section));
+const toc = headings.filter((h) => h.depth === 2 || topics.has(h.slug));
+---
+<Base title={c.data.title} description={c.data.summary} ch={c.id}>
+  <div class="lesson">
+    <details class="toc no-print" open>
+      <summary>In this chapter</summary>
+      <nav aria-label="In this chapter">{toc.map((h) => <a href={`#${h.slug}`} class:list={[h.depth === 3 && 'sub']}>{h.text}</a>)}</nav>
+    </details>
+    <article class="min-w-0" data-pagefind-body>
+      <header class="mb-7 max-w-[70ch]">
+        <p class="font-semibold" style="color:var(--accent)">Chapter {c.data.order}</p>
+        <h1 class="title mt-1">{c.data.title}</h1>
+        <p class="muted mt-2 text-[17px]"><Md text={c.data.summary} inline /></p>
+      </header>
+      <div class="prose">
+        <Content components={{ Demo, Figure, FormulaBox, Mistakes, Note, Questions, Table }} />
+      </div>
+      <div class="mt-10 flex max-w-[70ch] flex-wrap items-center justify-between gap-3" data-no-index>
+        <ReadButton client:visible id={c.id} title={c.data.title} />
+        <span class="flex flex-wrap gap-2">{prev && <a class="btn" href={url(`learn/${prev.id}/`)}>Previous: {prev.data.title}</a>}{next && <a class="btn" href={url(`learn/${next.id}/`)}>Next: {next.data.title}</a>}</span>
+      </div>
+    </article>
+  </div>
+  <script>
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')], heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))!);
+    const wide = matchMedia('(min-width: 961px)');
+    if (!wide.matches) document.querySelector<HTMLDetailsElement>('.toc')!.open = false;
+    let wait = false;
+    const spy = () => { wait = false; let k = 0; heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 120) k = i; }); links.forEach((a, i) => (i === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); };
+    addEventListener('scroll', () => { if (!wait) { wait = true; requestAnimationFrame(spy); } }, { passive: true }); spy();
+  </script>
+</Base>

@@ -1,0 +1,115 @@
+\topic{motion}
+\subsection{Motion in an electric field}
+The force $q\mathbf E$ is constant in a uniform field. So this is the same as throwing a stone.
+
+\textbf{Between plates.} A particle enters along $x$ with the speed $v_0$. The field $E$ is along $y$, and the plates have the length $L$.
+\begin{enumerate}
+\item Along $x$ there is no force: $t=L/v_0$.
+\item Along $y$: $a=qE/m$. At the end $y=\dfrac12\dfrac{qE}m\dfrac{L^2}{v_0^2}$ and $v_y=\dfrac{qE}m\dfrac L{v_0}$.
+\item The angle is $\tan\theta=v_y/v_0=\dfrac{qEL}{mv_0^2}$. Behind the plates the path is a straight line. It seems to come from the middle of the plates.
+\end{enumerate}
+\textbf{Speed from a voltage.} $\frac12mv^2=qV$, so $v=\sqrt{2qV/m}$. An electron after $100\U{V}$ has $5.9\times10^6\U{m/s}$. If $qV$ is not small compared with $mc^2$ ($511\U{keV}$ for an electron), use $K=(\gamma_r-1)mc^2$ with $\gamma_r=1/\sqrt{1-v^2/c^2}$.
+
+\subsection{Motion in a magnetic field}
+The force is at right angles to the velocity. It cannot change the speed, only the direction. For $\mathbf v\perp\mathbf B$ it keeps the particle on a circle:
+\[qvB=\frac{mv^2}r\ \Rightarrow\ r=\frac{mv}{qB}.\]
+A part of the velocity along $\mathbf B$ feels no force. Together they make a \textbf{helix}: split $\mathbf v$ into $v_\perp=v\sin\alpha$ and $v_\parallel=v\cos\alpha$. The radius uses $v_\perp$, the pitch uses $v_\parallel$.
+
+\textbf{Which way round?} Use $\mathbf F=q\mathbf v\times\mathbf B$ once at the start point. The centre of the circle lies in the direction of $\mathbf F$. For electrons turn the result around.
+
+\subsection{Crossed fields}
+In a \textbf{velocity filter} the two forces cancel: $qE=qvB$, so $v=E/B$. Charge and mass do not matter. If a second magnetic field follows, the radius $r=mv/(qB)$ then depends only on $m/q$. This is a mass spectrometer.
+
+A particle that starts at rest in crossed fields moves on a cycloid. It is a circle that rolls with the drift speed $v_d=E/B$. The top speed is $2E/B$, the height is $2mE/(qB^2)$.
+
+\subsection{The drift, for any start velocity}
+Let $\mathbf E$ and $\mathbf B$ be constant and at right angles. Split the velocity in two parts: $\mathbf v=\mathbf v_d+\mathbf u$, with a constant $\mathbf v_d$ that we can choose. Then
+\[m\dot{\mathbf u}=q(\mathbf E+\mathbf v_d\times\mathbf B)+q\,\mathbf u\times\mathbf B.\]
+Choose $\mathbf v_d$ so that the first bracket is zero. Try $\mathbf v_d=\mathbf E\times\mathbf B/B^2$. For $\mathbf E\perp\mathbf B$ we have $(\mathbf E\times\mathbf B)\times\mathbf B=-B^2\mathbf E$, so $\mathbf v_d\times\mathbf B=-\mathbf E$. This works. What is left is
+\[m\dot{\mathbf u}=q\,\mathbf u\times\mathbf B,\]
+which is a circle. So the full motion is \textbf{a circle plus a constant drift}. The drift does not depend on the charge, the mass or the start velocity.
+
+\topic{statics}
+\subsection{How to use Gauss’s law}
+Gauss’s law is always true. It helps to find $E$ only if there is symmetry.
+\begin{enumerate}
+\item Find the direction of $\mathbf E$ from the symmetry.
+\item Choose a closed surface on which $E$ is constant, or parallel to the surface: a sphere, a cylinder or a flat box.
+\item Write $E\times$ (area with flux) $=Q_{in}/\varepsilon_0$.
+\end{enumerate}
+\textbf{Charged ball}, radius $R$, total charge $Q$, uniform. Outside: $E\,4\pi r^2=Q/\varepsilon_0$, like a point charge. Inside only the charge up to $r$ counts, $Qr^3/R^3$, so $E=\dfrac{Qr}{4\pi\varepsilon_0R^3}$. It grows in a straight line and has its maximum at the surface.
+
+\textbf{Large plate} with the charge per area $\sigma$. A flat box with area $A$ has flux through both lids: $2EA=\sigma A/\varepsilon_0$, so $E=\sigma/2\varepsilon_0$. Two plates with opposite charge add up between them: $E=\sigma/\varepsilon_0$. Outside they cancel.
+
+\subsection{Potential and energy}
+$V(r)=-\int_\infty^r\mathbf E\cdot\dd\mathbf l$. For a point charge $V=q/(4\pi\varepsilon_0r)$. Potentials add as numbers, which is easier than adding field vectors. In a conductor at rest $\mathbf E=0$, so the potential is the same everywhere. All charge sits on the surface.
+
+\textbf{Capacitor, derived.} $E=\sigma/\varepsilon_0=Q/(\varepsilon_0A)$ and $V=Ed$. So $C=Q/V=\varepsilon_0A/d$. To charge it, each small charge $\dd q$ is lifted by the voltage $q/C$: $U=\int_0^Q\frac qC\dd q=\frac{Q^2}{2C}=\frac12CV^2$.
+
+\textbf{With a dielectric.} The material makes the field smaller by $\varepsilon_r$. If the battery is \emph{disconnected}, $Q$ stays, and $V$ and $U$ fall by $\varepsilon_r$. If it stays \emph{connected}, $V$ stays, and $Q$ and $U$ grow by $\varepsilon_r$.
+
+\subsection{How to use Ampère’s law}
+Choose a loop along which $B$ is constant. \textbf{Long wire:} a circle gives $B\,2\pi r=\mu_0I$. \textbf{Inside a thick wire} only the part $r^2/R^2$ of the current counts: $B=\mu_0Ir/(2\pi R^2)$. \textbf{Long coil} with $n$ turns per metre: a rectangle with the side $l$ in the coil gives $Bl=\mu_0nlI$, so $B=\mu_0nI$.
+
+Without enough symmetry use Biot--Savart, $\dd\mathbf B=\dfrac{\mu_0I}{4\pi}\dfrac{\dd\mathbf l\times\hat r}{r^2}$. In the centre of a loop every piece has the same distance and is at right angles to $\hat r$: $B=\dfrac{\mu_0I}{4\pi R^2}2\pi R=\dfrac{\mu_0I}{2R}$.
+
+\textbf{Forces.} On a wire $F=BIL\sin\theta$. Two parallel wires: $F/L=\mu_0I_1I_2/(2\pi d)$. Equal directions attract.
+
+\topic{induction}
+\subsection{Three ways to change the flux}
+$\Phi=BA\cos\theta$. A voltage appears if $B$ changes (transformer), if the area changes (moving rod) or if the angle changes (generator).
+\begin{itemize}
+\item \textbf{Moving rod} of length $l$ on rails: $\dd A/\dd t=lv$, so $\mathcal E=Blv$. You also get this from the force on the charges in the rod, $qvB$ over the length $l$.
+\item \textbf{Generator} with $N$ turns: $\Phi=NBA\cos\omega t$, so $\mathcal E=NBA\omega\sin\omega t$. The peak is $NBA\omega$.
+\end{itemize}
+
+\subsection{How to find the direction}
+\begin{enumerate}
+\item In which direction does the field go through the loop?
+\item Does the flux grow or fall?
+\item If it grows, the field of the induced current points \emph{against} the outer field. If it falls, it points in the \emph{same} direction.
+\item Right hand: thumb along the field of the current, the fingers show the current.
+\end{enumerate}
+
+\subsection{Energy balance: rod on rails}
+The current is $I=Blv/R$. The force on the rod is $BIl=B^2l^2v/R$ and brakes it. To keep the speed you must pull with this force. Your power is $Fv=B^2l^2v^2/R$. The heat in the resistor is $I^2R=B^2l^2v^2/R$. Both are equal. Lenz’s law is energy conservation. If the rod falls under its weight, it reaches the constant speed $v=mgR/(B^2l^2)$, where the brake force is equal to the weight.
+
+\subsection{Coils}
+A coil with $N$ turns, length $l$ and area $A$ has the flux $N\Phi=N\mu_0\frac NlIA=LI$, so $L=\mu_0N^2A/l$. A changing current gives $V=L\,\dd I/\dd t$. The stored energy is $\frac12LI^2$. With $B=\mu_0NI/l$ this is $\frac{B^2}{2\mu_0}Al$: the energy per volume is $B^2/2\mu_0$.
+
+\topic{maxwell}
+\subsection{The four equations in words}
+\begin{enumerate}
+\item Electric field lines start and end on charges.
+\item Magnetic field lines have no start and no end. There are no single magnetic poles.
+\item A changing magnetic field makes an electric field around it.
+\item A current \emph{or a changing electric field} makes a magnetic field around it.
+\end{enumerate}
+The last part was Maxwell’s new idea. Think of a capacitor that is being charged. No current flows through the gap, but there is a magnetic field around it. The changing $\mathbf E$ takes the place of the current.
+
+\subsection{From the equations to light}
+In empty space $\rho=0$ and $\mathbf J=0$. Take the curl of the third equation and put in the fourth:
+\[\nabla\times(\nabla\times\mathbf E)=-\pd{}t(\nabla\times\mathbf B)=-\mu_0\varepsilon_0\pd{^2\mathbf E}{t^2}.\]
+The left side is $\nabla(\nabla\cdot\mathbf E)-\nabla^2\mathbf E=-\nabla^2\mathbf E$. So
+\[\nabla^2\mathbf E=\mu_0\varepsilon_0\pd{^2\mathbf E}{t^2}.\]
+This is a wave equation with the speed $1/\sqrt{\mu_0\varepsilon_0}=2.998\times10^8\U{m/s}$. Light is an electromagnetic wave. In a material the speed is $c/n$ with $n=\sqrt{\varepsilon_r}$ for $\mu_r=1$.
+
+\subsection{Why B = E/c, and why the fields are at right angles}
+Take $\mathbf E=\hat xE_0\cos(kz-\omega t)$. Gauss’s law $\nabla\cdot\mathbf E=0$ forbids a part along $z$, so the wave is transverse. Faraday’s law gives $\pd{B_y}t=-\pd{E_x}z=kE_0\sin(kz-\omega t)$. Integrate over time: $B_y=\frac k\omega E_0\cos(kz-\omega t)$. So $B_0=E_0k/\omega=E_0/c$, in phase with $E$, and along $\hat y$. The vector $\mathbf E\times\mathbf B$ points in the direction of the wave.
+
+\subsection{Intensity of a light wave}
+In a plane wave in vacuum $B=E/c$. The size of the Poynting vector is
+\[S=\frac{EB}{\mu_0}=\frac{E^2}{\mu_0c}=c\,\varepsilon_0E^2,\]
+because $1/\mu_0=\varepsilon_0c^2$. For $E=E_0\cos\omega t$ the average of $\cos^2$ is $\frac12$. So $I=\frac12c\,\varepsilon_0E_0^2$. The electric and the magnetic part hold equal energy: $\frac12\varepsilon_0E^2=B^2/2\mu_0$.
+
+\textbf{Example.} A laser of $5\U{mW}$ with a spot of $1\U{mm^2}$ has $I=5000\U{W/m^2}$. Then $E_0=\sqrt{2I/(c\varepsilon_0)}=1.9\U{kV/m}$. The pressure on a black surface is $I/c=1.7\times10^{-5}\U{Pa}$.
+
+\subsection{Boundary conditions}
+Draw a flat box across the surface between two materials. Make it very thin. Gauss’s law for $\mathbf D$ then gives $D_{1\perp}-D_{2\perp}=\sigma_{\text{free}}$, and $\nabla\cdot\mathbf B=0$ gives $B_{1\perp}=B_{2\perp}$.
+
+Now draw a narrow rectangular loop across the surface. Its area goes to zero, so no flux passes through it. Faraday’s law gives $E_{1\parallel}=E_{2\parallel}$. In the same way Amp\`ere’s law gives $H_{1\parallel}=H_{2\parallel}$ if there is no surface current.
+
+\subsection{Reflection and absorption}
+At normal incidence the two boundary conditions $E_i+E_r=E_t$ and $n_1(E_i-E_r)=n_2E_t$ give $r=\dfrac{n_1-n_2}{n_1+n_2}$ and $t=\dfrac{2n_1}{n_1+n_2}$. The powers are $R=r^2$ and $T=\dfrac{n_2}{n_1}t^2$, and $R+T=1$.
+
+In an absorbing material the intensity falls as $I=I_0e^{-\alpha z}$ (Beer’s law). In a metal the field goes in only by the skin depth $\delta=\sqrt{2/(\mu_0\sigma\omega)}$, where $\sigma$ is the conductivity. In copper this is about $9\U{mm}$ at $50\U{Hz}$ and $2\U{\mu m}$ at $1\U{GHz}$.

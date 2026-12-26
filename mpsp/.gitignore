@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+src/content/generated/
+public/data/
+test-results/
+playwright-report/
+.lighthouseci/
+source/mit/*
+!source/mit/SOURCES.md
+__pycache__/
