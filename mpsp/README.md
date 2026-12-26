@@ -2,7 +2,7 @@
 
 An unofficial study site for the MPSP study-phase selection test. It is not made or supported by the Max Planck School of Photonics.
 
-**Credit.** This is a version of [Photonics Prep by jatin-29](https://github.com/jatin-29/mpsp). The design, code, topics, questions, demos and formula boxes come from there. The theory and the explanation of every question were rewritten here. 34 questions come from MIT OpenCourseWare (CC BY-NC-SA 4.0, credit on each question), so those and their explanations stay under the same licence and the site stays non-commercial.
+34 questions come from MIT OpenCourseWare (CC BY-NC-SA 4.0, credit on each question), so those and their explanations stay under the same licence and the site stays non-commercial.
 
 ## Where things are
 
