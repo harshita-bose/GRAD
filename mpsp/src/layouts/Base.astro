@@ -15,6 +15,9 @@ const on = (p: string) => (p ? here.startsWith(url(p)) : here === url() || here.
     <title>{title} | Photonics Prep</title>
     <meta name="description" content={description} />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="manifest" href={url('app.webmanifest')} />
+    <link rel="apple-touch-icon" href={url('icon-180.png')} />
+    <meta name="theme-color" content="#0b0b12" />
     <script is:inline>try { const t = localStorage.getItem('photonics-theme'); if (t === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
     <noscript><style is:inline>[data-reveal][hidden] { display: block !important; } .js { display: none !important; }</style></noscript>
   </head>
@@ -33,10 +36,21 @@ const on = (p: string) => (p ? here.startsWith(url(p)) : here === url() || here.
     </div></header>
     <main id="main" tabindex="-1" style="outline:none"><slot /></main>
     <footer class="footer"><div>
-      <p>Unofficial study site. Not affiliated with the Max Planck School of Photonics.</p>
+      <div><p>Unofficial study site. Not affiliated with the Max Planck School of Photonics.</p><p id="offline" role="status" data-sw={import.meta.env.PROD ? url('sw.js') : undefined} data-pagefind-ignore></p></div>
       <nav aria-label="More" class="flex gap-5"><a href={url('resources/')}>Resources</a><a href={url('about/')}>About</a></nav>
     </div></footer>
     <script>
+      const note = document.getElementById('offline')!, sw = note.dataset.sw;
+      if (sw && 'serviceWorker' in navigator) {
+        const ready = () => { note.textContent = '✓ Saved on this device. Works without internet.'; };
+        navigator.serviceWorker.addEventListener('message', ({ data }) => {
+          if (data?.offline === 'ready') ready();
+          else if (navigator.serviceWorker.controller) return; // an update is saved quietly
+          else if (data?.offline === 'saving') note.textContent = `Saving for offline use: ${data.percent}%`;
+          else if (data?.offline === 'failed') note.textContent = 'Not saved for offline use yet. Open the site again with internet.';
+        });
+        navigator.serviceWorker.register(sw).then((r) => { if (r.active) ready(); }).catch(() => {});
+      }
       document.getElementById('theme')!.addEventListener('click', () => {
         const r = document.documentElement, light = r.dataset.theme !== 'light';
         if (light) r.dataset.theme = 'light'; else delete r.dataset.theme;
