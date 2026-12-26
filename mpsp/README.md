@@ -10,6 +10,10 @@ An unofficial study site for the MPSP study-phase selection test. It is not made
 - `content-src/method/<chapter>.txt`, `mock-*.txt`: explanation of every question
 - `../docs/mpsp`: the built site, published at https://harshita-bose.github.io/GRAD/mpsp/
 
+## Offline
+
+After the first visit the whole site is saved in the browser and works without internet. `scripts/sw.js` does this, and `npm run build` fills in the list of files. When a new version is published, only changed files are downloaded, and the new version shows after the site is closed and opened again.
+
 ## Change something
 
 Edit a file in `content-src/method`, then:

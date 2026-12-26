@@ -125,3 +125,15 @@ test('every internal link and anchor works, and no page has a script error', asy
   for (const p of ['', 'learn/waves/', 'learn/quantum/', 'mock/2/', 'resources/', 'about/']) await page.goto(p);
   expect(errors).toEqual([]);
 });
+
+test('the whole site works without internet after one visit', async ({ page, context }) => {
+  test.setTimeout(90_000);
+  await page.goto('./');
+  await expect(page.locator('#offline')).toContainText('Works without internet', { timeout: 60_000 });
+  await context.setOffline(true);
+  for (const [path, text] of [['learn/quantum/', 'Big picture'], ['practice/em-01/', 'Electron between'], ['practice/?topic=optics/lenses', ''], ['mock/1/', ''], ['formulas/', ''], ['progress/', '']]) {
+    await page.goto(path); await expect(page.locator('main h1').first()).toBeVisible(); if (text) await expect(page.locator('main')).toContainText(text);
+  }
+  await page.goto('practice/em-01/'); await page.getByRole('button', { name: 'Show all' }).click(); await expect(page.locator('.answer')).toBeVisible();
+  await page.goto('search/'); await page.locator('main input').first().fill('polariser'); await expect(page.locator('main a').first()).toBeVisible();
+});

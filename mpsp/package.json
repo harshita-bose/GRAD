@@ -9,7 +9,7 @@
   "scripts": {
     "convert": "node scripts/convert.ts",
     "dev": "npm run convert && astro dev",
-    "build": "npm run convert && astro build && pagefind --site dist --exclude-selectors \".katex, nav, [data-no-index]\"",
+    "build": "npm run convert && astro build && pagefind --site dist --exclude-selectors \".katex, nav, [data-no-index]\" && node scripts/offline.ts",
     "preview": "astro preview",
     "check": "npm run convert && astro check",
     "test": "npm run convert && vitest run --dir tests",
